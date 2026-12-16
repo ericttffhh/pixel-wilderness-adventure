@@ -178,6 +178,13 @@ h1 .hl{color:var(--yellow);text-shadow:4px 4px 0 #7a5b00}
 .btn.ghost{background:rgba(26,56,38,.94);color:var(--ink);border-color:var(--line)}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.6)}
 .btn.full{width:100%;margin:0 auto 11px}
+.btn.export{background:linear-gradient(180deg,#8ff5b8,#3ddc6e 55%,#1e9e4a);color:#06280f;font-size:18.5px;padding:17px 12px;box-shadow:0 7px 0 #147a38,0 12px 24px rgba(0,0,0,.5)}
+.btn.export:active{box-shadow:0 2px 0 #147a38}
+.btn:disabled{opacity:.65;cursor:wait}
+.export-preview{background:rgba(18,41,28,.94);border:3px solid var(--line);box-shadow:5px 5px 0 rgba(0,0,0,.55);padding:14px;margin:0 auto 16px;text-align:center}
+.export-preview img{display:block;width:100%;height:auto;border:3px solid #fff;-webkit-touch-callout:default;touch-action:pan-y;user-select:auto;-webkit-user-select:auto}
+.export-hint{margin:12px 0 10px;font-size:15px;font-weight:900;color:var(--yellow)}
+.export-close{background:rgba(26,56,38,.94);color:var(--ink);border:3px solid var(--line);padding:10px 22px;font-size:14.5px;font-weight:900;box-shadow:0 4px 0 rgba(0,0,0,.6)}
 
 /* ---- chapter banner / cinematic ---- */
 .chapter-banner{position:fixed;left:50%;top:calc(var(--sat) + 30dvh);transform:translateX(-50%);z-index:55;text-align:center;pointer-events:none;background:linear-gradient(180deg,rgba(8,24,14,.88),rgba(8,24,14,.72));border:3px solid rgba(255,214,10,.9);box-shadow:0 8px 28px rgba(0,0,0,.55);padding:10px 26px 12px;animation:cbIn .45s ease-out}
@@ -375,7 +382,7 @@ h1{font-size:clamp(30px,10dvh,44px);margin-top:8px}
 <div class="result-head">
 <span class="badge" id="resultBadge">冒險完成</span>
 <h2 id="resultHead">星光寶石奪回來了！</h2>
-<p>截圖這張卡，丟到留言區挑戰朋友</p>
+<p>匯出通關照片，丟到留言區挑戰朋友</p>
 </div>
 <div class="result-card" id="resultCard">
 <div class="ssr-ribbon hidden" id="ssrRibbon">傳說稱號！</div>
@@ -398,9 +405,15 @@ h1{font-size:clamp(30px,10dvh,44px);margin-top:8px}
 <div class="rc-foot" id="rcFoot"></div>
 </div>
 <div class="ending-story" id="endingStory"></div>
+<button class="btn export full" id="exportBtn" type="button">📷 匯出通關照片</button>
 <div class="btn-row">
 <button class="btn primary" id="copyBtn" type="button">複製結果去脆發文</button>
 <button class="btn ghost" id="shareBtn" type="button">分享結果</button>
+</div>
+<div class="export-preview hidden" id="exportPreview">
+<img id="exportImg" alt="像素野外大冒險通關照片，含稱號與通關數據" />
+<p class="export-hint">長按圖片儲存到相簿，或分享到 Threads</p>
+<button class="export-close" id="exportClose" type="button">收起照片</button>
 </div>
 <button class="btn ghost full" id="galleryBtn2" type="button">看怪物圖鑑</button>
 <button class="big-btn" id="replayBtn" type="button">再冒險一次，挑戰零倒下通關 →</button>
@@ -5011,6 +5024,7 @@ $("continueBtn").addEventListener("click",continueGame);
 $("replayBtn").addEventListener("click",startGame);
 
 var resultData=null;
+var resultPhotoFile=null,resultPhotoUrl=null,resultPhotoPromise=null;
 function fmtTime(sec){
 var m=Math.floor(sec/60),s=Math.floor(sec%60);
 return m+" 分 "+(s<10?"0":"")+s+" 秒";
@@ -5036,7 +5050,9 @@ else if(S.kills>=18){title="野外獵手";bg="linear-gradient(160deg,#14532d,#3d
 desc="草原到森林的怪物都被你清了一輪，哥布林聽到你的腳步聲就先跑。";}
 else{title="村莊守護者";bg="linear-gradient(160deg,#5a3a1a,#c98d4b)";
 desc="跌跌撞撞也沒關係，你還是把星光寶石帶回來了。營火旁的位置，永遠留給你。";}
-resultData={title:title,desc:desc,elapsed:elapsed,kills:S.kills,deaths:S.deaths,gems:S.gems,dex:dexCount,ssr:ssr,shards:shards,collect:collect};
+resultData={title:title,desc:desc,elapsed:elapsed,kills:S.kills,deaths:S.deaths,gems:S.gems,dex:dexCount,ssr:ssr,shards:shards,collect:collect,side:sideDoneCount(),sideTotal:Object.keys(SIDE_QUESTS).length,finishedAt:Date.now()};
+resultPhotoFile=null;resultPhotoUrl=null;resultPhotoPromise=null;
+$("exportPreview").classList.add("hidden");
 $("resultCard").style.background=bg;
 $("ssrRibbon").classList.toggle("hidden",!ssr);
 $("rcIcon").innerHTML="";$("rcIcon").appendChild(spriteCanvas(ssr?"crown":"gem",96));
@@ -5056,6 +5072,7 @@ $("endingStory").innerHTML=
 "<p>星光寶石回到村莊廣場，夜裡的光比以前更亮。村長在營火旁烤了野菇，說你的故事要講一整個冬天。</p>"+
 "<p>森林恢復安靜，洞窟深處只剩巨人的鼾聲——這次，牠睡得很安穩。</p>";
 saveGame();
+prepareResultPhoto().catch(function(){});
 setTimeout(function(){
 playCine(endingScenes("通關時間 "+fmtTime(elapsed)+"・擊殺 "+S.kills+"・碎片 "+shards+"/12・收集率 "+collect+"%"),function(){
 $("screenGame").classList.add("idle");
@@ -5094,6 +5111,230 @@ var text=resultText();
 if(navigator.share)navigator.share({title:"像素野外大冒險",text:text}).catch(function(){});
 else copyText(text,"結果已複製，貼到脆上挑戰朋友吧！");
 });
+
+/* ================= export clear photo (1080x1350) ================= */
+function photoDateText(ts){
+var d=new Date(ts||Date.now());
+function p(n){return (n<10?"0":"")+n;}
+return d.getFullYear()+"/"+p(d.getMonth()+1)+"/"+p(d.getDate());
+}
+function resultPhotoName(){
+var d=new Date((resultData&&resultData.finishedAt)||Date.now());
+function p(n){return (n<10?"0":"")+n;}
+return "pixel-wilderness-clear-"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+".png";
+}
+function buildResultPhoto(){
+if(!resultData)throw new Error("尚未通關");
+var r=resultData;
+var cv=document.createElement("canvas");cv.width=1080;cv.height=1350;
+var g=cv.getContext("2d");
+var FONT='"Noto Sans TC","PingFang TC",sans-serif';
+function font(weight,size,family){g.font=weight+" "+size+"px "+(family||FONT);}
+function fitText(text,weight,size,maxWidth,family){
+var s=size;
+font(weight,s,family);
+while(g.measureText(text).width>maxWidth&&s>16){s-=2;font(weight,s,family);}
+return s;
+}
+function centerText(text,x,y,fill,shadow,shadowDy){
+g.textAlign="center";g.textBaseline="alphabetic";
+if(shadow){g.fillStyle=shadow;g.fillText(text,x,y+(shadowDy||5));}
+g.fillStyle=fill;g.fillText(text,x,y);
+}
+/* deep-green wilderness backdrop */
+var bg=g.createLinearGradient(0,0,0,1350);
+bg.addColorStop(0,"#071a10");bg.addColorStop(0.45,"#12351f");bg.addColorStop(1,"#1d4d2b");
+g.fillStyle=bg;g.fillRect(0,0,1080,1350);
+g.fillStyle="rgba(255,255,255,.045)";
+for(var cy=0;cy<30;cy++)for(var cx=0;cx<24;cx++)if((cx+cy)%2===0)g.fillRect(cx*45,cy*45,45,45);
+/* starlight sparkles (deterministic, so re-exports look the same) */
+for(var i=0;i<110;i++){
+var sx=64+hash(i,7)%952,sy=60+hash(i,13)%1180,ss=hash(i,29)%3===0?7:4;
+g.fillStyle=hash(i,41)%4===0?"rgba(255,214,10,.75)":"rgba(255,255,255,.5)";
+g.fillRect(sx,sy,ss,ss);
+if(ss===7){g.fillRect(sx-5,sy+2,17,3);g.fillRect(sx+2,sy-5,3,17);}
+}
+/* pine silhouettes framing the hero */
+function pine(x,y,s){
+g.fillStyle="rgba(8,32,18,.88)";
+g.fillRect(x-7*s,y-46*s,14*s,46*s);
+for(var t=0;t<3;t++){
+var w=(86-t*20)*s,top=y-(210-t*52)*s;
+g.beginPath();g.moveTo(x-w/2,y-(52+t*52)*s);g.lineTo(x,top);g.lineTo(x+w/2,y-(52+t*52)*s);g.closePath();g.fill();
+}
+}
+pine(104,580,1.05);pine(976,580,1.05);pine(66,596,0.72);pine(1014,596,0.72);
+/* rolling hills along the bottom */
+g.fillStyle="rgba(6,26,14,.55)";
+g.beginPath();g.ellipse(180,1420,560,190,0,0,Math.PI*2);g.fill();
+g.beginPath();g.ellipse(930,1440,580,210,0,0,Math.PI*2);g.fill();
+/* gold certificate border */
+g.strokeStyle="#ffd60a";g.lineWidth=9;g.strokeRect(26,26,1028,1298);
+g.strokeStyle="rgba(255,214,10,.55)";g.lineWidth=3;g.strokeRect(48,48,984,1254);
+g.fillStyle="#ffd60a";
+[[26,26],[1036,26],[26,1306],[1036,1306]].forEach(function(p){g.fillRect(p[0]-9,p[1]-9,18,18);});
+/* heading */
+try{g.letterSpacing="5px";}catch(e){}
+fitText("PIXEL WILDERNESS ADVENTURE",400,27,900,'"Press Start 2P",monospace');
+centerText("PIXEL WILDERNESS ADVENTURE",540,108,"#8ff5b8","rgba(0,0,0,.65)",4);
+try{g.letterSpacing="0px";}catch(e){}
+fitText("《像素野外大冒險》",900,66,920);
+centerText("《像素野外大冒險》",540,182,"#ffffff","#14532d",6);
+fitText("通關！",900,142,760);
+centerText("通關！",540,322,"#ffd60a","#7a5b00",9);
+/* hero, fairy and the starlight gem */
+var glow=g.createRadialGradient(540,455,30,540,455,300);
+glow.addColorStop(0,"rgba(255,214,10,.34)");glow.addColorStop(1,"rgba(255,214,10,0)");
+g.fillStyle=glow;g.fillRect(240,155,600,420);
+g.fillStyle="rgba(0,0,0,.4)";
+g.beginPath();g.ellipse(540,562,128,20,0,0,Math.PI*2);g.fill();
+g.beginPath();g.ellipse(752,540,72,13,0,0,Math.PI*2);g.fill();
+drawSprite(g,SPRITES.gem,252,378,10.5,false);
+drawSprite(g,SPRITES.playerDown,432,338,18,false);
+drawSprite(g,SPRITES.fairy,684,352,13,false);
+if(r.ssr){drawSprite(g,SPRITES.crown,82,76,8.5,false);drawSprite(g,SPRITES.crown,896,76,8.5,false);}
+/* pixel grass platform */
+for(var px2=0;px2<30;px2++){
+g.fillStyle=px2%2?"#2e9e4f":"#3ddc6e";
+g.fillRect(240+px2*20,556,20,12);
+g.fillStyle="#14532d";g.fillRect(240+px2*20,568,20,10);
+}
+/* title earned */
+font(900,35);
+centerText(r.ssr?"✦ 我拿到的傳說稱號是 ✦":"我拿到的稱號是",540,632,r.ssr?"#ffd60a":"#cfe6c8","rgba(0,0,0,.6)",4);
+fitText(r.title,900,108,900);
+centerText(r.title,540,738,"#ffffff",r.ssr?"#b8860b":"rgba(0,0,0,.55)",8);
+/* description, wrapped to at most two lines */
+font(700,32);
+var lines=[],line="";
+for(var ci=0;ci<r.desc.length;ci++){
+var ch=r.desc.charAt(ci);
+if(g.measureText(line+ch).width>872&&line){lines.push(line);line=ch;}
+else line+=ch;
+}
+if(line)lines.push(line);
+if(lines.length>2){lines=lines.slice(0,2);lines[1]=lines[1].slice(0,-1)+"…";}
+lines.forEach(function(ln,li){centerText(ln,540,792+li*44,"#e6f2dd","rgba(0,0,0,.55)",3);});
+/* stats grid: the player's actual clear data */
+var side=(typeof r.side==="number")?r.side:sideDoneCount();
+var sideTotal=r.sideTotal||Object.keys(SIDE_QUESTS).length;
+var stats=[
+["通關時間",fmtTime(r.elapsed)],
+["擊殺怪物",r.kills+" 隻"],
+["星光碎片",r.shards+" / 12"],
+["收集率",r.collect+"%"],
+["支線任務",side+" / "+sideTotal],
+["倒下次數",r.deaths+" 次"]
+];
+var gx=108,gy=872,gw=420,gh=78,ggap=24;
+stats.forEach(function(st,si){
+var x=gx+(si%2)*(gw+ggap),y=gy+Math.floor(si/2)*(gh+12);
+g.fillStyle="rgba(6,26,14,.78)";g.fillRect(x,y,gw,gh);
+g.strokeStyle="rgba(255,214,10,.75)";g.lineWidth=3;g.strokeRect(x,y,gw,gh);
+font(900,25);centerText(st[0],x+gw/2,y+31,"#a9c4a4",null,0);
+fitText(st[1],900,42,gw-36);
+centerText(st[1],x+gw/2,y+68,"#ffffff","rgba(0,0,0,.55)",3);
+});
+/* date, challenge and game link */
+font(700,31);
+centerText("通關日期 "+photoDateText(r.finishedAt),540,1168,"#cfe6c8","rgba(0,0,0,.55)",3);
+font(900,37);
+centerText("你能零倒下通關嗎？",540,1222,"#ffd60a","rgba(0,0,0,.6)",4);
+fitText("ericttffhh.github.io/pixel-wilderness-adventure",900,31,920);
+centerText("ericttffhh.github.io/pixel-wilderness-adventure",540,1272,"#8ec5ff","rgba(0,0,0,.6)",3);
+return cv;
+}
+function prepareResultPhoto(){
+if(resultPhotoFile)return Promise.resolve(resultPhotoFile);
+if(resultPhotoPromise)return resultPhotoPromise;
+var fonts=(document.fonts&&document.fonts.load)?
+Promise.all([
+document.fonts.load('900 108px "Noto Sans TC"'),
+document.fonts.load('700 32px "Noto Sans TC"'),
+document.fonts.load('27px "Press Start 2P"')
+]).catch(function(){return null;}):Promise.resolve(null);
+resultPhotoPromise=fonts.then(function(){
+return new Promise(function(resolve,reject){
+var cv;
+try{cv=buildResultPhoto();}catch(e){reject(e);return;}
+try{resultPhotoUrl=cv.toDataURL("image/png");}catch(e){resultPhotoUrl=null;}
+if(!cv.toBlob){resolve(null);return;}
+cv.toBlob(function(blob){
+if(!blob){resolve(null);return;}
+try{resultPhotoFile=new File([blob],resultPhotoName(),{type:"image/png"});}
+catch(e){
+resultPhotoFile=blob;
+try{Object.defineProperty(resultPhotoFile,"name",{value:resultPhotoName()});}catch(e2){}
+}
+resolve(resultPhotoFile);
+},"image/png");
+});
+}).catch(function(e){resultPhotoPromise=null;throw e;});
+return resultPhotoPromise;
+}
+function showExportPreview(){
+if(!resultPhotoUrl)return false;
+$("exportImg").src=resultPhotoUrl;
+var box=$("exportPreview");
+box.classList.remove("hidden");
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+setTimeout(function(){box.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});},60);
+return true;
+}
+function downloadResultPhoto(){
+if(!("download" in document.createElement("a")))return false;
+var url=resultPhotoFile?URL.createObjectURL(resultPhotoFile):resultPhotoUrl;
+if(!url)return false;
+var a=document.createElement("a");
+a.href=url;a.download=resultPhotoName();
+document.body.appendChild(a);a.click();document.body.removeChild(a);
+if(resultPhotoFile)setTimeout(function(){URL.revokeObjectURL(url);},4000);
+return true;
+}
+function exportResultPhoto(){
+var btn=$("exportBtn");
+if(btn.disabled)return;
+btn.disabled=true;btn.textContent="產生通關照片中…";
+function done(msg){
+btn.disabled=false;btn.textContent="📷 匯出通關照片";
+if(msg)toast(msg);
+}
+function fallback(msg){
+var downloaded=false;
+try{downloaded=downloadResultPhoto();}catch(e){downloaded=false;}
+var shown=showExportPreview();
+if(downloaded)done("通關照片已下載，也可長按下方圖片儲存");
+else if(shown)done(msg||"長按下方圖片即可儲存到相簿");
+else done("匯出失敗，請截圖這張結算卡分享");
+}
+function shareOrFallback(file){
+if(file&&navigator.share&&navigator.canShare){
+var data={files:[file],title:"像素野外大冒險・通關！",
+text:"我在《像素野外大冒險》通關了，稱號「"+resultData.title+"」！你能零倒下通關嗎？"};
+var can=false;
+try{can=navigator.canShare(data);}catch(e){can=false;}
+if(can){
+navigator.share(data).then(function(){done("通關照片已分享！");})
+.catch(function(err){
+if(err&&err.name==="AbortError"){
+if(showExportPreview())done("已取消分享，可長按下方圖片儲存");
+else done("已取消分享");
+}else fallback("分享失敗，長按下方圖片儲存");
+});
+return;
+}
+}
+fallback();
+}
+if(resultPhotoFile)shareOrFallback(resultPhotoFile);
+else prepareResultPhoto().then(function(file){shareOrFallback(file);})
+.catch(function(){
+if(showExportPreview())done("照片產生好了，長按圖片儲存");
+else done("照片產生失敗，請截圖這張結算卡分享");
+});
+}
+$("exportBtn").addEventListener("click",exportResultPhoto);
+$("exportClose").addEventListener("click",function(){$("exportPreview").classList.add("hidden");});
 
 /* ================= gallery ================= */
 function renderGallery(){
@@ -5138,6 +5379,9 @@ warp:function(map,x,y){enterMap(map,x,y,"down",Math.PI/2);},
 playing:function(){return playing;},
 save:saveGame,load:continueGame,shards:shardCount,
 skipCine:function(){if(cine)cine.end();},
+finish:finishGame,
+result:function(){return resultData;},
+exportPhoto:function(){var cv=buildResultPhoto();return{width:cv.width,height:cv.height,dataUrlLength:cv.toDataURL("image/png").length};},
 chapter:function(){return chapterInfo();},
 music:function(){return musicState();},
 setMusic:function(name){musicScene=name;startMusic();}
