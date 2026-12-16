@@ -1161,7 +1161,20 @@ t.set(8,14,"F");t.set(14,14,"S");t.set(3,7,"B");t.set(20,10,"B");
 t.set(2,2,"c");t.set(21,2,"c");t.set(2,14,"c");t.set(21,14,"c");
 t.set(11,15,"C");
 t.scatter("r",6,113);
+sanitizeCastleGrid(g);
 return g;
+}
+/* Random castle rocks must never seal off the campfire/portal corridor,
+   the door column, or a chest/door approach. Also applied to loaded saves
+   so an old grid cannot keep the player boxed in. */
+function sanitizeCastleGrid(g){
+for(var y=0;y<g.length;y++)for(var x=0;x<g[y].length;x++){
+if(g[y][x]!=="r")continue;
+var nearKey=(Math.abs(x-3)<=1&&Math.abs(y-7)<=1)||(Math.abs(x-20)<=1&&Math.abs(y-10)<=1)||
+(Math.abs(x-11)<=1&&Math.abs(y-5)<=1);
+if(y>=12||(x>=10&&x<=12)||nearKey)
+g[y][x]=(y===8||y===13||x===11)?"P":".";
+}
 }
 var MAP_SIZE={world:{w:WORLD_W,h:WORLD_H},cave:{w:CAVE_W,h:CAVE_H},
 lake:{w:LAKE_W,h:LAKE_H},snow:{w:SNOW_W,h:SNOW_H},castle:{w:CASTLE_W,h:CASTLE_H}};
@@ -1268,6 +1281,138 @@ if(map==="cave"&&Math.floor(x)===S.block.x&&Math.floor(y)===S.block.y)return fal
 if(map==="cave"&&dist(x,y,S.block.x+0.5,S.block.y+0.5)<0.72)return false;
 }
 return true;
+}
+
+/* ================= anti-stuck =================
+   Movement is destination-checked, so once the player somehow overlaps a
+   solid (bad respawn/checkpoint, save made while embedded, monster pile-up)
+   every small step destination is still invalid and all four directions
+   lock forever. The helpers below make overlap always recoverable:
+   depenetrate along the smallest push, search the nearest legal spot,
+   validate every landing (load / respawn / teleport), and rescue a player
+   who holds a direction but cannot move at all. */
+var stuckT=0,stuckX=0,stuckY=0,rescueCdUntil=0;
+function resetStuckTracker(){stuckT=0;if(S){stuckX=S.x;stuckY=S.y;}}
+/* Escape means a full 0.85-tile step out, so shuffling inside a sealed
+   one-tile pocket does not count as having a way out. */
+function hasEscape(map,x,y){
+var dirs=[[1,0],[-1,0],[0,1],[0,-1],[0.7071,0.7071],[0.7071,-0.7071],[-0.7071,0.7071],[-0.7071,-0.7071]];
+for(var i=0;i<dirs.length;i++){
+var dx=dirs[i][0],dy=dirs[i][1];
+if(canStand(map,x+dx*0.42,y+dy*0.42)&&canStand(map,x+dx*0.85,y+dy*0.85))return true;
+}
+return false;
+}
+function nearestValidSpot(map,x,y,forMonster,maxR,needEscape){
+if(canStand(map,x,y,forMonster)&&(!needEscape||hasEscape(map,x,y)))return{x:x,y:y};
+var limit=maxR||3;
+for(var r=0.05;r<=limit;r+=0.05){
+var n=Math.max(12,Math.min(64,Math.ceil(2*Math.PI*r/0.05)));
+for(var i=0;i<n;i++){
+var a=i/n*Math.PI*2,nx=x+Math.cos(a)*r,ny=y+Math.sin(a)*r;
+if(canStand(map,nx,ny,forMonster)&&(!needEscape||hasEscape(map,nx,ny)))return{x:nx,y:ny};
+}
+}
+return null;
+}
+function resolvePlayerOverlap(){
+if(!S||canStand(S.map,S.x,S.y))return false;
+var r=0.30,eps=0.003,moved=false,iter,tx,ty;
+for(iter=0;iter<12;iter++){
+if(canStand(S.map,S.x,S.y))break;
+var corr=null;
+for(ty=Math.floor(S.y-r);ty<=Math.floor(S.y+r)&&!corr;ty++)
+for(tx=Math.floor(S.x-r);tx<=Math.floor(S.x+r);tx++){
+var solid=isSolidTile(S.map,tx,ty)||
+(S.map==="cave"&&tx===S.block.x&&ty===S.block.y);
+if(!solid)continue;
+var opts=[
+{dx:tx-(S.x+r)-eps,dy:0},{dx:(tx+1)-(S.x-r)+eps,dy:0},
+{dx:0,dy:ty-(S.y+r)-eps},{dx:0,dy:(ty+1)-(S.y-r)+eps}];
+opts.sort(function(a,b){return Math.abs(a.dx+a.dy)-Math.abs(b.dx+b.dy);});
+corr=opts[0];break;
+}
+if(!corr){
+var circles=[];
+if(S.map==="world")circles.push({x:7.5,y:24.5,r:0.62});
+NPCS.forEach(function(n){if(n.map===S.map)circles.push({x:n.x,y:n.y,r:0.62});});
+S.pots.forEach(function(pt){if(pt.alive&&pt.map===S.map)circles.push({x:pt.x,y:pt.y,r:0.58});});
+if(S.map==="cave")circles.push({x:S.block.x+0.5,y:S.block.y+0.5,r:0.72});
+for(var ci=0;ci<circles.length;ci++){
+var c=circles[ci],dx=S.x-c.x,dy=S.y-c.y,d=Math.sqrt(dx*dx+dy*dy);
+if(d<c.r){
+if(d<0.001)corr={dx:0,dy:c.r+eps};
+else corr={dx:dx/d*(c.r-d+eps),dy:dy/d*(c.r-d+eps)};
+break;
+}
+}
+}
+if(!corr)break;
+S.x+=corr.dx;S.y+=corr.dy;moved=true;
+}
+if(!canStand(S.map,S.x,S.y)){
+var spot=nearestValidSpot(S.map,S.x,S.y,false,3.5,false);
+if(spot){S.x=spot.x;S.y=spot.y;moved=true;}
+}
+if(moved)resetStuckTracker();
+return moved;
+}
+function resolveMonsterOverlap(m){
+if(canStand(m.map,m.x,m.y,true))return false;
+var spot=nearestValidSpot(m.map,m.x,m.y,true,3,false);
+if(spot){m.x=spot.x;m.y=spot.y;return true;}
+return false;
+}
+/* Swept, axis-separated movement in small substeps: knockback and rolls
+   slide along walls instead of being stuffed into them. */
+function movePlayerBy(dx,dy){
+resolvePlayerOverlap();
+var steps=Math.max(1,Math.ceil(Math.max(Math.abs(dx),Math.abs(dy))/0.08));
+var sx=dx/steps,sy=dy/steps,i;
+for(i=0;i<steps;i++){
+if(sx&&canStand(S.map,S.x+sx,S.y))S.x+=sx;
+if(sy&&canStand(S.map,S.x,S.y+sy))S.y+=sy;
+}
+}
+function placePlayer(map,x,y){
+S.map=map;S.x=x;S.y=y;
+if(!canStand(map,x,y)){
+var spot=nearestValidSpot(map,x,y,false,3.5,false);
+if(spot){S.x=spot.x;S.y=spot.y;}
+}
+resetStuckTracker();
+}
+function validateCheckpoint(){
+var cp=S.checkpoint;
+if(!cp||!MAP_SIZE[cp.map]){S.checkpoint={map:"world",x:6.5,y:26.8};return;}
+if(typeof cp.x!=="number"||typeof cp.y!=="number"||!isFinite(cp.x)||!isFinite(cp.y)){
+S.checkpoint={map:"world",x:6.5,y:26.8};return;}
+if(!canStand(cp.map,cp.x,cp.y)){
+var spot=nearestValidSpot(cp.map,cp.x,cp.y,false,3.5,false);
+if(spot){cp.x=spot.x;cp.y=spot.y;}
+}
+}
+/* Safety net: holding a direction for ~0.8s with almost no displacement
+   AND no way out (invalid spot, or every exit blocked) moves the player
+   to the nearest legal spot that has an exit. Holding toward a wall with
+   open space behind never triggers it. No HP or progress loss. */
+function updateStuckWatch(dt,v){
+var mag=Math.sqrt(v.x*v.x+v.y*v.y);
+if(isRolling()||mag<0.25){stuckT=0;stuckX=S.x;stuckY=S.y;return;}
+if(dist(S.x,S.y,stuckX,stuckY)>=0.15){stuckT=0;stuckX=S.x;stuckY=S.y;return;}
+stuckT+=dt;
+if(stuckT<0.8)return;
+stuckT=0;stuckX=S.x;stuckY=S.y;
+if(gt<rescueCdUntil)return;
+if(canStand(S.map,S.x,S.y)&&hasEscape(S.map,S.x,S.y))return;
+var spot=nearestValidSpot(S.map,S.x,S.y,false,3.2,true);
+if(!spot)return;
+S.x=spot.x;S.y=spot.y;stuckX=S.x;stuckY=S.y;
+rescueCdUntil=gt+2;
+S.invulnUntil=Math.max(S.invulnUntil,gt+0.8);
+burst(S.x,S.y,"#8ec5ff",18,2.6,0.6,4);
+toast("小星：幫你脫困了！");
+saveGame();
 }
 
 function zoneName(){
@@ -2517,7 +2662,7 @@ clearTimeout(showChapterBanner._t);
 showChapterBanner._t=setTimeout(function(){b.classList.add("hidden");},2800);
 }
 function enterMap(map,x,y,dir,face,msg){
-S.map=map;S.x=x;S.y=y;S.dir=dir;S.face=face;
+placePlayer(map,x,y);S.dir=dir;S.face=face;
 S.bossActive=false;bossMusic=false;
 projectiles=[];clouds=[];bombs=[];
 camPos=null;
@@ -2534,7 +2679,8 @@ saveGame();renderHUD();updatePrompt();
 }
 function restCampfire(x,y){
 S.hearts=S.maxHearts;S.stamina=100;
-S.checkpoint={map:S.map,x:x,y:y};
+var spot=nearestValidSpot(S.map,x,y,false,2.5,false);
+S.checkpoint={map:S.map,x:spot?spot.x:x,y:spot?spot.y:y};
 playEmote("sit",1.9);
 sfx("heart");burst(S.x,S.y,"#ff8a5c",20,2.4,0.8,4);
 toast("在營火休息：愛心全回復，存檔點已更新。");saveGame();
@@ -2576,7 +2722,7 @@ saveGame();renderHUD();return;
 }
 if(id==="campfireLake")return restCampfire(4.5,9.6);
 if(id==="campfireSnow")return restCampfire(4.5,9.6);
-if(id==="campfireCastle")return restCampfire(8.5,14.6);
+if(id==="campfireCastle")return restCampfire(8.5,15.35);
 if(id==="signLake"){say([sysSay("告示牌：『湖畔沼澤。史萊姆王在東邊，漁夫阿海在營火旁。湖底沉著星光碎片。』")]);return;}
 if(id==="signSnow"){say([sysSay("告示牌：『雪山。冰湖可以走但很滑——其實不會滑，放心。霜石巨像在東邊。』")]);return;}
 if(id==="signCastle"){say([sysSay("石碑：『魔王城。星辰劍在西邊寶箱，守衛之魂仍在巡邏。大門之後，即是決戰。』")]);return;}
@@ -2633,9 +2779,8 @@ if(!playing||dialogue||isInvuln()||S.hearts<=0)return false;
 S.hearts-=dmg;
 S.invulnUntil=gt+1.1;
 var a=Math.atan2(S.y-fromY,S.x-fromX);
-var nx=S.x+Math.cos(a)*0.85,ny=S.y+Math.sin(a)*0.85;
-if(canStand(S.map,nx,S.y))S.x=nx;
-if(canStand(S.map,S.x,ny))S.y=ny;
+movePlayerBy(Math.cos(a)*0.85,Math.sin(a)*0.85);
+resolvePlayerOverlap();
 burst(S.x,S.y,"#ff416c",14,3,0.5,4);
 floater(S.x,S.y-0.9,"-"+(dmg/2)+" ♥","#ff8fab",true);
 addShake(5);hitstop(45);sfx("hurt");
@@ -2652,7 +2797,8 @@ say([
 sysSay("眼前一黑……你倒下了。"),
 sysSay("營火的暖意把你喚醒。裝備和進度都還在，再試一次吧！")
 ],function(){
-S.map=S.checkpoint.map;S.x=S.checkpoint.x;S.y=S.checkpoint.y;
+validateCheckpoint();
+placePlayer(S.checkpoint.map,S.checkpoint.x,S.checkpoint.y);
 S.hearts=S.maxHearts;S.stamina=100;S.invulnUntil=gt+2;
 projectiles=[];clouds=[];bombs=[];
 playing=true;renderHUD();saveGame();
@@ -2688,7 +2834,7 @@ m.summonedMinions=true;sfx("roar");
 toast("史萊姆王召喚了小史萊姆！用旋風斬一次掃掉。");
 [-1.6,1.6].forEach(function(off){
 var sm=makeMonster("slime","lake",Math.floor(m.x+off),Math.floor(m.y)+1);
-sm.summoned=true;sm.seen=true;S.monsters.push(sm);
+sm.summoned=true;sm.seen=true;resolveMonsterOverlap(sm);S.monsters.push(sm);
 burst(sm.x,sm.y,"#8ff5b8",14,3,0.5,4);
 });
 }
@@ -2882,10 +3028,36 @@ hurtPlayer(2,b.x,b.y);
 
 /* ================= enemy AI ================= */
 function moveMonster(m,dx,dy,dt){
-var nx=m.x+dx*dt,ny=m.y+dy*dt;
-if(canStand(m.map,nx,m.y,true))m.x=nx;
-if(canStand(m.map,m.x,ny,true))m.y=ny;
+if(!canStand(m.map,m.x,m.y,true))resolveMonsterOverlap(m);
+var totalX=dx*dt,totalY=dy*dt;
+var steps=Math.max(1,Math.ceil(Math.max(Math.abs(totalX),Math.abs(totalY))/0.08));
+var sx=totalX/steps,sy=totalY/steps,i;
+for(i=0;i<steps;i++){
+if(sx&&canStand(m.map,m.x+sx,m.y,true))m.x+=sx;
+if(sy&&canStand(m.map,m.x,m.y+sy,true))m.y+=sy;
+}
 if(dx)m.dir=dx<0?-1:1;
+}
+/* Monsters may not sit on top of the player or pin them against a wall:
+   push the monster out first; only if it has nowhere to go (backed into
+   a wall) nudge the player away, with clamped movement + depenetration. */
+function separateMonstersFromPlayer(){
+S.monsters.forEach(function(m,idx){
+if(!m.alive||m.map!==S.map)return;
+var base=MONSTERS[m.type];
+var minD=base.boss?0.85:(base.mini?0.78:0.55);
+var dx=m.x-S.x,dy=m.y-S.y,d=Math.sqrt(dx*dx+dy*dy);
+if(d>=minD)return;
+var ang=d>0.001?Math.atan2(dy,dx):idx*2.39996;
+var push=Math.min(minD-d,0.14);
+moveMonster(m,Math.cos(ang)*push,Math.sin(ang)*push,1);
+dx=m.x-S.x;dy=m.y-S.y;d=Math.sqrt(dx*dx+dy*dy);
+if(d<minD-0.02){
+var back=Math.min(minD-d,0.10);
+movePlayerBy(-Math.cos(ang)*back,-Math.sin(ang)*back);
+resolvePlayerOverlap();
+}
+});
 }
 function enemyContact(m){
 var base=MONSTERS[m.type];
@@ -2904,6 +3076,7 @@ m.alive=true;m.hp=m.maxHp;m.x=m.homeX;m.y=m.homeY;
 return;
 }
 if(m.map!==S.map)return;
+if(!canStand(m.map,m.x,m.y,true))resolveMonsterOverlap(m);
 var d=dist(m.x,m.y,S.x,S.y);
 var aggro=base.boss?99:7.5;
 if(d>aggro&&m.type!=="golem"){
@@ -3033,8 +3206,8 @@ m.summonStage++;m.state="summon";m.stateT=0.8;
 sfx("roar");addShake(6);
 toast("石頭巨人召喚了小怪！先清小怪，或用旋風斬一次掃掉。");
 [-1.8,1.8].forEach(function(off){
-var s=makeMonster("slime","cave",Math.floor(m.x+off),Math.floor(m.y)+1);
-s.summoned=true;s.seen=true;
+var s=makeMonster("slime",m.map,Math.floor(m.x+off),Math.floor(m.y)+1);
+s.summoned=true;s.seen=true;resolveMonsterOverlap(s);
 S.monsters.push(s);
 burst(s.x,s.y,"#8ec5ff",16,3,0.6,4);
 });
@@ -4559,12 +4732,11 @@ renderHUD();
 return true;
 }
 function updatePlayer(dt){
+resolvePlayerOverlap();
 var v=inputVector();
 S.moving=!!(v.x||v.y);
 if(isRolling()){
-var nx=S.x+S.rollDx*9.2*dt,ny=S.y+S.rollDy*9.2*dt;
-if(canStand(S.map,nx,S.y))S.x=nx;
-if(canStand(S.map,S.x,ny))S.y=ny;
+movePlayerBy(S.rollDx*9.2*dt,S.rollDy*9.2*dt);
 if(Math.random()<0.5)burst(S.x,S.y+0.35,"#d9e8c9",1,0.7,0.35,3);
 }else if(S.moving){
 S.face=Math.atan2(v.y,v.x);
@@ -4580,9 +4752,10 @@ if(!canStand(S.map,S.x,S.y+my)){
 if(Math.abs(v.y)>0.6)tryPushBlock(0,v.y>0?1:-1);
 my=0;
 }
-S.x+=mx;S.y+=my;
+movePlayerBy(mx,my);
 S.walkT+=dt;
 }
+updateStuckWatch(dt,v);
 /* stamina regen */
 if(gt>S.staminaDelay&&S.stamina<100){
 S.stamina=clamp(S.stamina+38*dt,0,100);
@@ -4600,7 +4773,7 @@ if(S.swing.t>=S.swing.dur)S.swing=null;
 }
 /* cave exit */
 if(S.map==="cave"&&S.y>13.55&&S.x>9.4&&S.x<11.6){
-S.map="world";S.x=34.5;S.y=8.6;S.dir="down";S.face=Math.PI/2;
+placePlayer("world",34.5,8.6);S.dir="down";S.face=Math.PI/2;
 S.bossActive=false;bossMusic=false;
 projectiles=[];clouds=[];bombs=[];
 toast("回到山腳。營火在森林小路旁，可以回復存檔。");
@@ -4633,6 +4806,7 @@ moveMonster(a,-Math.cos(ang)*push/dt*dt,-Math.sin(ang)*push/dt*dt,1);
 moveMonster(b,Math.cos(ang)*push/dt*dt,Math.sin(ang)*push/dt*dt,1);
 }
 }
+separateMonstersFromPlayer();
 updateProjectiles(dt);
 updateClouds(dt);
 updateBombs(dt);
@@ -4718,6 +4892,20 @@ mm.phase=m.phase||1;mm.summonStage=m.summonStage||0;
 return mm;
 });
 }
+if(S.grids.castle)sanitizeCastleGrid(S.grids.castle);
+if(!MAP_SIZE[S.map])S.map="world";
+if(typeof S.x!=="number"||typeof S.y!=="number"||!isFinite(S.x)||!isFinite(S.y)){
+S.map="world";S.x=6.5;S.y=26.8;}
+if(!S.block||typeof S.block.x!=="number"||typeof S.block.y!=="number"||
+(tileAt("cave",S.block.x,S.block.y)!=="."&&tileAt("cave",S.block.x,S.block.y)!=="o"))
+S.block={x:13,y:7};
+validateCheckpoint();
+if(!canStand(S.map,S.x,S.y)){
+var loadSpot=nearestValidSpot(S.map,S.x,S.y,false,3.5,false);
+if(loadSpot){S.x=loadSpot.x;S.y=loadSpot.y;}
+}
+S.monsters.forEach(function(m){resolveMonsterOverlap(m);});
+resetStuckTracker();
 gt=0;particles=[];floaters=[];projectiles=[];clouds=[];drops=[];bombs=[];
 shake=0;bossMusic=false;dialogue=null;camPos=null;gridVersion++;
 startedAt=Date.now()-(d.elapsed||0)*1000;
@@ -5383,6 +5571,9 @@ finish:finishGame,
 result:function(){return resultData;},
 exportPhoto:function(){var cv=buildResultPhoto();return{width:cv.width,height:cv.height,dataUrlLength:cv.toDataURL("image/png").length};},
 chapter:function(){return chapterInfo();},
+canStand:function(x,y){return canStand(S.map,x,y);},
+unstick:function(){return resolvePlayerOverlap();},
+hurt:function(dmg,fx,fy){S.invulnUntil=0;return hurtPlayer(dmg,fx,fy);},
 music:function(){return musicState();},
 setMusic:function(name){musicScene=name;startMusic();}
 };
