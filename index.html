@@ -1315,8 +1315,77 @@ if(canStand(map,nx,ny,forMonster)&&(!needEscape||hasEscape(map,nx,ny)))return{x:
 }
 return null;
 }
+/* Nearest legal spot that also has a way out; fall back to any legal
+   spot so a landing is never left inside a solid. */
+function nearestLegalSpot(map,x,y,maxR){
+return nearestValidSpot(map,x,y,false,maxR||3.5,true)||
+nearestValidSpot(map,x,y,false,maxR||3.5,false);
+}
+/* ================= campfires: never standable =================
+   Every campfire tile ("F", solid) has seats on its four sides. Resting,
+   checkpoints, respawns and overlap recovery all use a seat beside the
+   fire — never the fire tile itself — on every map. */
+var CAMPFIRES=[
+{map:"world",x:6,y:24},{map:"world",x:24,y:17},
+{map:"lake",x:4,y:8},{map:"snow",x:4,y:8},
+{map:"castle",x:8,y:14}
+];
+var resting=false,restingUntil=0;
+function cancelRest(){
+resting=false;restingUntil=0;
+if(typeof heroEmote!=="undefined"&&heroEmote&&heroEmote.type==="sit")heroEmote=null;
+}
+/* Seat = the side of the fire with the most open directions (a full
+   0.85-tile step), nearest first on ties. Openness beats pure distance:
+   the castle fire's south side is a one-tile corridor against the border
+   wall, so seating there would leave the player barely able to move
+   south and feel stuck again; its north/east seats are wide open. */
+function campfireSeat(map,fx,fy,refX,refY){
+var cx=fx+0.5,cy=fy+0.5;
+var cands=[{x:cx,y:cy+1},{x:cx,y:cy-1},{x:cx+1,y:cy},{x:cx-1,y:cy}];
+var rx=(typeof refX==="number")?refX:cx,ry=(typeof refY==="number")?refY:cy+1;
+var dirs=[[1,0],[-1,0],[0,1],[0,-1]];
+var scored=[];
+for(var i=0;i<cands.length;i++){
+var c=cands[i];
+if(!canStand(map,c.x,c.y)||!hasEscape(map,c.x,c.y))continue;
+var open=0;
+for(var j=0;j<dirs.length;j++)
+if(canStand(map,c.x+dirs[j][0]*0.85,c.y+dirs[j][1]*0.85))open++;
+scored.push({x:c.x,y:c.y,open:open,d:dist(c.x,c.y,rx,ry)});
+}
+scored.sort(function(a,b){return (b.open-a.open)||(a.d-b.d);});
+if(scored.length)return{x:scored[0].x,y:scored[0].y};
+return nearestLegalSpot(map,cx,cy+1,3.5)||{x:cx,y:cy+1};
+}
+/* Which campfire (if any) does the player's body overlap right now? */
+function overlappedCampfire(map,x,y){
+var r=0.30;
+for(var i=0;i<CAMPFIRES.length;i++){
+var f=CAMPFIRES[i];
+if(f.map!==map)continue;
+if(x+r>f.x&&x-r<f.x+1&&y+r>f.y&&y-r<f.y+1)return f;
+}
+return null;
+}
+/* Immediate, unconditional: if the player is on a fire for any reason
+   (old save, respawn, knockback, monster pile-up), move them to the
+   nearest seat beside it. Runs before input and even while a dialogue,
+   mini-game, rest pose or interact prompt is up, so no state can veto it. */
+function resolveCampfireOverlap(){
+if(!S)return false;
+var f=overlappedCampfire(S.map,S.x,S.y);
+if(!f)return false;
+var seat=campfireSeat(f.map,f.x,f.y,S.x,S.y);
+S.x=seat.x;S.y=seat.y;
+cancelRest();
+resetStuckTracker();
+return true;
+}
 function resolvePlayerOverlap(){
-if(!S||canStand(S.map,S.x,S.y))return false;
+if(!S)return false;
+if(resolveCampfireOverlap())return true;
+if(canStand(S.map,S.x,S.y))return false;
 var r=0.30,eps=0.003,moved=false,iter,tx,ty;
 for(iter=0;iter<12;iter++){
 if(canStand(S.map,S.x,S.y))break;
@@ -1351,7 +1420,7 @@ if(!corr)break;
 S.x+=corr.dx;S.y+=corr.dy;moved=true;
 }
 if(!canStand(S.map,S.x,S.y)){
-var spot=nearestValidSpot(S.map,S.x,S.y,false,3.5,false);
+var spot=nearestLegalSpot(S.map,S.x,S.y,3.5);
 if(spot){S.x=spot.x;S.y=spot.y;moved=true;}
 }
 if(moved)resetStuckTracker();
@@ -1375,9 +1444,11 @@ if(sy&&canStand(S.map,S.x,S.y+sy))S.y+=sy;
 }
 }
 function placePlayer(map,x,y){
+cancelRest();
 S.map=map;S.x=x;S.y=y;
-if(!canStand(map,x,y)){
-var spot=nearestValidSpot(map,x,y,false,3.5,false);
+if(resolveCampfireOverlap())return;
+if(!canStand(map,x,y)||!hasEscape(map,x,y)){
+var spot=nearestLegalSpot(map,x,y,3.5);
 if(spot){S.x=spot.x;S.y=spot.y;}
 }
 resetStuckTracker();
@@ -1387,8 +1458,15 @@ var cp=S.checkpoint;
 if(!cp||!MAP_SIZE[cp.map]){S.checkpoint={map:"world",x:6.5,y:26.8};return;}
 if(typeof cp.x!=="number"||typeof cp.y!=="number"||!isFinite(cp.x)||!isFinite(cp.y)){
 S.checkpoint={map:"world",x:6.5,y:26.8};return;}
-if(!canStand(cp.map,cp.x,cp.y)){
-var spot=nearestValidSpot(cp.map,cp.x,cp.y,false,3.5,false);
+/* A checkpoint on (or overlapping) a campfire becomes that fire's seat,
+   so death/respawn can never drop the player onto the flames. */
+var f=overlappedCampfire(cp.map,cp.x,cp.y);
+if(f){
+var seat=campfireSeat(f.map,f.x,f.y,cp.x,cp.y);
+cp.x=seat.x;cp.y=seat.y;return;
+}
+if(!canStand(cp.map,cp.x,cp.y)||!hasEscape(cp.map,cp.x,cp.y)){
+var spot=nearestLegalSpot(cp.map,cp.x,cp.y,3.5);
 if(spot){cp.x=spot.x;cp.y=spot.y;}
 }
 }
@@ -2677,14 +2755,25 @@ showChapterBanner();
 }
 saveGame();renderHUD();updatePrompt();
 }
-function restCampfire(x,y){
+/* Resting sits the player on a seat beside the fire (the side they
+   approached from), facing the flames. The checkpoint is that same seat.
+   The sit pose is purely cosmetic: pushing a direction, rolling or
+   attacking cancels it instantly (see updatePlayer/doRoll/startCharge),
+   and it also ends on its own after the pose duration. */
+function restCampfire(fx,fy){
 S.hearts=S.maxHearts;S.stamina=100;
-var spot=nearestValidSpot(S.map,x,y,false,2.5,false);
-S.checkpoint={map:S.map,x:spot?spot.x:x,y:spot?spot.y:y};
+var seat=campfireSeat(S.map,fx,fy,S.x,S.y);
+S.x=seat.x;S.y=seat.y;
+S.face=Math.atan2(fy+0.5-S.y,fx+0.5-S.x);
+if(Math.abs(Math.cos(S.face))>Math.abs(Math.sin(S.face)))S.dir=Math.cos(S.face)<0?"left":"right";
+else S.dir=Math.sin(S.face)<0?"up":"down";
+S.checkpoint={map:S.map,x:seat.x,y:seat.y};
+resting=true;restingUntil=gt+1.9;
+resetStuckTracker();
 playEmote("sit",1.9);
 sfx("heart");burst(S.x,S.y,"#ff8a5c",20,2.4,0.8,4);
 toast("在營火休息：愛心全回復，存檔點已更新。");saveGame();
-renderHUD();
+renderHUD();updatePrompt();
 }
 function interact(){
 if(dialogue){advanceDialogue();return;}
@@ -2701,8 +2790,8 @@ if(id.indexOf("quest_")===0||id.indexOf("tablet_")===0){questObjectInteract(id);
 if(id==="elder"){playEmote("wave",1.1);return talkElder();}
 if(id.indexOf("npc_")===0){playEmote("wave",1.1);talkNPC(id.slice(4));return;}
 if(id.indexOf("sign")===0)playEmote("nod",0.9);
-if(id==="campfire")return restCampfire(6.5,25.6);
-if(id==="campfire2")return restCampfire(24.5,18.6);
+if(id==="campfire")return restCampfire(6,24);
+if(id==="campfire2")return restCampfire(24,17);
 if(id==="signVillage"){say([sysSay("告示牌：『往北是綠草原。砍草、砸陶罐會掉愛心和寶石；受傷就回營火休息。』")]);return;}
 if(id==="signGrass"){say([sysSay("告示牌：『揮劍：點按。旋風斬：長按蓄力後放開。翻滾有無敵幀，野狼撲過來時滾開！』")]);return;}
 if(id==="signRiver"){say([sysSay("告示牌：『過橋就是幽暗森林。哥布林會丟長矛——長矛可以用劍砍掉。』")]);return;}
@@ -2720,9 +2809,9 @@ burst(S.x,S.y,"#8ec5ff",26,3.4,0.8,4);
 toast("星光碎片 "+shardCount()+" / 12！"+(shardCount()>=12?"全部收集完成，傳說勇者的證明！":"小星感覺星光變亮了一點。"));
 saveGame();renderHUD();return;
 }
-if(id==="campfireLake")return restCampfire(4.5,9.6);
-if(id==="campfireSnow")return restCampfire(4.5,9.6);
-if(id==="campfireCastle")return restCampfire(8.5,15.35);
+if(id==="campfireLake")return restCampfire(4,8);
+if(id==="campfireSnow")return restCampfire(4,8);
+if(id==="campfireCastle")return restCampfire(8,14);
 if(id==="signLake"){say([sysSay("告示牌：『湖畔沼澤。史萊姆王在東邊，漁夫阿海在營火旁。湖底沉著星光碎片。』")]);return;}
 if(id==="signSnow"){say([sysSay("告示牌：『雪山。冰湖可以走但很滑——其實不會滑，放心。霜石巨像在東邊。』")]);return;}
 if(id==="signCastle"){say([sysSay("石碑：『魔王城。星辰劍在西邊寶箱，守衛之魂仍在巡邏。大門之後，即是決戰。』")]);return;}
@@ -2954,6 +3043,7 @@ swingHitCheck(false);
 }
 function startCharge(){
 if(!playing||dialogue)return;
+cancelRest();
 startSwing();
 S.charging=true;S.chargeStart=gt;S.chargedReady=false;
 }
@@ -2974,6 +3064,7 @@ renderHUD();
 }
 function doRoll(){
 if(!playing||dialogue||isRolling())return;
+cancelRest();
 if(S.stamina<26){toast("體力不夠翻滾了，等一下再滾。");return;}
 var v=inputVector();
 if(v.x||v.y){S.rollDx=v.x;S.rollDy=v.y;}
@@ -2989,6 +3080,7 @@ renderHUD();
 }
 function placeBomb(){
 if(!playing||dialogue||gt<S.bombCdUntil)return;
+cancelRest();
 if(S.bombs<=0){toast("沒有炸彈了——砍草、砸罐、打怪都有機會掉，或找村長買。");return;}
 S.bombs--;S.bombCdUntil=gt+0.45;
 var bx=S.x+Math.cos(S.face)*0.75,by=S.y+Math.sin(S.face)*0.75;
@@ -4734,6 +4826,10 @@ return true;
 function updatePlayer(dt){
 resolvePlayerOverlap();
 var v=inputVector();
+/* Resting never locks movement: any direction input stands the player
+   up and moves in the same frame; the pose also expires on its own. */
+if(resting&&(v.x||v.y||gt>=restingUntil))cancelRest();
+else if(!resting&&heroEmote&&heroEmote.type==="sit"&&(v.x||v.y))cancelRest();
 S.moving=!!(v.x||v.y);
 if(isRolling()){
 movePlayerBy(S.rollDx*9.2*dt,S.rollDy*9.2*dt);
@@ -4833,6 +4929,9 @@ if(!flag("hintSword")){
 var near=S.monsters.some(function(m){return m.alive&&m.map===S.map&&dist(m.x,m.y,S.x,S.y)<3.2;});
 if(near){setFlag("hintSword");toast("怪物來了！走到旁邊按「劍」（J／Z）揮砍牠！");}
 }
+/* A frame never ends with the player embedded in a solid or on a fire,
+   whatever monsters/projectiles/bombs did during it. */
+resolvePlayerOverlap();
 $("placeTag").textContent=zoneName();
 updatePrompt();
 }
@@ -4842,6 +4941,11 @@ updatePrompt();
 var SAVE_KEY="pixelWildAdventureSaveV1",lastSaveAt=0;
 function saveGame(){
 if(!S)return;
+/* Never persist an on-fire / embedded position or checkpoint: a refresh
+   (beforeunload save included) must always reload somewhere movable. */
+resolveCampfireOverlap();
+if(!canStand(S.map,S.x,S.y))resolvePlayerOverlap();
+validateCheckpoint();
 try{
 var data={
 v:1,map:S.map,x:S.x,y:S.y,dir:S.dir,face:S.face,
@@ -4893,15 +4997,26 @@ return mm;
 });
 }
 if(S.grids.castle)sanitizeCastleGrid(S.grids.castle);
+/* Campfires are permanent fixtures: restore their tiles in case an old
+   save's grid lost one, so the fire is visible, solid, and seatable. */
+CAMPFIRES.forEach(function(f){
+var g=S.grids[f.map];
+if(g&&g[f.y]&&f.x<g[f.y].length)g[f.y][f.x]="F";
+});
+gridVersion++;
 if(!MAP_SIZE[S.map])S.map="world";
 if(typeof S.x!=="number"||typeof S.y!=="number"||!isFinite(S.x)||!isFinite(S.y)){
 S.map="world";S.x=6.5;S.y=26.8;}
 if(!S.block||typeof S.block.x!=="number"||typeof S.block.y!=="number"||
 (tileAt("cave",S.block.x,S.block.y)!=="."&&tileAt("cave",S.block.x,S.block.y)!=="o"))
 S.block={x:13,y:7};
+cancelRest();heroEmote=null;
 validateCheckpoint();
-if(!canStand(S.map,S.x,S.y)){
-var loadSpot=nearestValidSpot(S.map,S.x,S.y,false,3.5,false);
+/* Existing saves stuck on a campfire (or embedded anywhere) reload onto
+   the seat beside it / nearest legal spot with an exit; progress,
+   inventory and flags are untouched. */
+if(!resolveCampfireOverlap()&&!canStand(S.map,S.x,S.y)){
+var loadSpot=nearestLegalSpot(S.map,S.x,S.y,3.5);
 if(loadSpot){S.x=loadSpot.x;S.y=loadSpot.y;}
 }
 S.monsters.forEach(function(m){resolveMonsterOverlap(m);});
@@ -5151,6 +5266,12 @@ rafId=requestAnimationFrame(loop);
 if(!S)return;
 var dt=Math.min(0.05,(ts-lastTs)/1000||0.016);
 lastTs=ts;
+/* Overlap (campfire first, then any solid/NPC/pot) is resolved
+   unconditionally, before any state gate (dialogue / mini-game /
+   hitstop / rest pose / interact prompt / death), so a player on the
+   flames or inside an object is freed on the very next frame. A legal
+   position is never touched. */
+resolvePlayerOverlap();
 if(playing&&!dialogue&&!miniGame&&performance.now()>=hitstopUntil)updateWorld(dt);
 else{
 particles.forEach(function(p){p.t+=dt;});
@@ -5165,6 +5286,7 @@ $("screenStart").classList.add("hidden");
 $("screenResult").classList.add("hidden");
 $("screenGame").classList.remove("idle");
 playing=true;
+resolvePlayerOverlap();
 musicScene=null;
 resizeCanvas();
 ac();startMusic();
@@ -5573,6 +5695,8 @@ exportPhoto:function(){var cv=buildResultPhoto();return{width:cv.width,height:cv
 chapter:function(){return chapterInfo();},
 canStand:function(x,y){return canStand(S.map,x,y);},
 unstick:function(){return resolvePlayerOverlap();},
+resting:function(){return resting;},
+campfires:function(){return CAMPFIRES;},
 hurt:function(dmg,fx,fy){S.invulnUntil=0;return hurtPlayer(dmg,fx,fy);},
 music:function(){return musicState();},
 setMusic:function(name){musicScene=name;startMusic();}
