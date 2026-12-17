@@ -6,11 +6,11 @@
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
 <title>像素野外大冒險｜即時揮劍打怪</title>
-<meta name="description" content="七大章節像素冒險 RPG：即時揮劍打怪、劇情支線、釣魚打靶小遊戲，手機點連結直接玩，不用下載不用登入。" />
+<meta name="description" content="十大章節像素冒險 RPG：即時揮劍打怪、裝備配裝、連擊暴擊、劇情支線與小遊戲，手機點連結直接玩，不用下載不用登入。" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="像素野外大冒險" />
 <meta property="og:title" content="像素野外大冒險｜即時揮劍打怪" />
-<meta property="og:description" content="七大章節像素冒險 RPG：即時揮劍打怪、劇情支線、釣魚打靶小遊戲，手機點連結直接玩，不用下載不用登入。" />
+<meta property="og:description" content="十大章節像素冒險 RPG：即時揮劍打怪、裝備配裝、連擊暴擊、劇情支線與小遊戲，手機點連結直接玩，不用下載不用登入。" />
 <meta property="og:url" content="https://ericttffhh.github.io/pixel-wilderness-adventure/" />
 <meta property="og:image" content="https://ericttffhh.github.io/pixel-wilderness-adventure/og-cover.png" />
 <meta property="og:image:width" content="1080" />
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="像素野外大冒險遊戲封面" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="像素野外大冒險｜即時揮劍打怪" />
-<meta name="twitter:description" content="七大章節像素冒險 RPG：即時揮劍打怪、劇情支線、釣魚打靶小遊戲，手機點連結直接玩，不用下載不用登入。" />
+<meta name="twitter:description" content="十大章節像素冒險 RPG：即時揮劍打怪、裝備配裝、連擊暴擊、劇情支線與小遊戲，手機點連結直接玩，不用下載不用登入。" />
 <meta name="twitter:image" content="https://ericttffhh.github.io/pixel-wilderness-adventure/og-cover.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -44,11 +44,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .pill-btn{display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;width:100%;height:var(--pill-h);min-height:var(--pill-h);background:rgba(18,41,28,.86);border:3px solid var(--line);color:var(--ink);font-weight:900;font-size:12.5px;padding:0 2px;box-shadow:0 4px 0 rgba(0,0,0,.65);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
 .pill-btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.65)}
 #fullscreenBtn{border-color:#fff;color:var(--yellow)}
+#equipBtn{border-color:var(--yellow);color:var(--yellow)}
+.hud-nums #comboBox{color:#ffd60a;border-color:rgba(255,214,10,.8);background:rgba(80,50,0,.55)}
 /* ---- game stage: always full viewport, behind every overlay ---- */
 #screenGame{position:fixed;inset:0;width:100vw;height:100dvh;overflow:hidden;z-index:0}
 .stage{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:#1d4d2b}
 .stage canvas#gameCanvas{display:block;width:100%;height:100%;touch-action:none}
-.stage canvas.minimap{position:absolute;top:calc(var(--sat) + var(--rail-pad) + 3*var(--pill-h) + 3*var(--rail-gap));right:calc(var(--sar) + var(--rail-pad));width:var(--rail-w);height:calc(var(--rail-w)*0.714);border:3px solid rgba(255,255,255,.9);box-shadow:3px 3px 0 rgba(0,0,0,.6);pointer-events:none;z-index:12;background:#12351f;opacity:.96;border-radius:6px}
+.stage canvas.minimap{position:absolute;top:calc(var(--sat) + var(--rail-pad) + 4*var(--pill-h) + 4*var(--rail-gap));right:calc(var(--sar) + var(--rail-pad));width:var(--rail-w);height:calc(var(--rail-w)*0.714);border:3px solid rgba(255,255,255,.9);box-shadow:3px 3px 0 rgba(0,0,0,.6);pointer-events:none;z-index:12;background:#12351f;opacity:.96;border-radius:6px}
 #screenGame.idle .hud,#screenGame.idle .controls,#screenGame.idle .minimap,#screenGame.idle .prompt,#screenGame.idle .boss-bar{display:none!important}
 /* ---- HUD overlay ---- */
 .hud{border-radius:10px;position:absolute;top:calc(var(--sat) + 6px);left:calc(var(--sal) + 8px);z-index:12;width:min(430px,calc(100vw - var(--sal) - var(--sar) - var(--rail-w) - 2*var(--rail-pad) - 8px));background:rgba(8,20,12,.16);border:none;box-shadow:none;padding:5px 8px 6px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);pointer-events:none}
@@ -68,11 +70,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .hud-nums #placeTag{color:#bfe9ff}
 .objective{margin:4px 0 0;font-size:12px;line-height:1.45;color:#eef6e4;font-weight:700;text-shadow:1px 1px 0 rgba(0,0,0,.85),0 0 6px rgba(0,0,0,.55);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .objective b{color:var(--yellow)}
-.prompt{position:absolute;width:max-content;left:50%;bottom:calc(var(--sab) + var(--ctrl-pad) + 2*var(--cell) + var(--gap-c) + 14px);transform:translateX(-50%);background:#fff;color:#141414;font-weight:900;font-size:14px;padding:7px 14px;border:3px solid #141414;box-shadow:4px 4px 0 rgba(0,0,0,.6);white-space:nowrap;pointer-events:none;animation:bob .7s steps(2) infinite alternate;z-index:14;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
+.prompt{position:absolute;width:max-content;left:50%;bottom:calc(var(--sab) + var(--ctrl-pad) + 2*var(--cell) + var(--gap-c) + 8px);transform:translateX(-50%);background:rgba(7,18,11,.68);color:#f2f7e9;font-weight:700;font-size:12px;line-height:1.35;padding:4px 11px;border:1px solid rgba(255,255,255,.45);border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.35);white-space:nowrap;pointer-events:none;z-index:14;max-width:min(70vw,340px);overflow:hidden;text-overflow:ellipsis;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.prompt::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:6px;vertical-align:1px}
 @keyframes bob{from{margin-bottom:0}to{margin-bottom:4px}}
-.boss-bar{position:absolute;left:50%;bottom:calc(var(--sab) + var(--ctrl-pad) + 2*var(--cell) + var(--gap-c) + 58px);transform:translateX(-50%);width:min(440px,86vw);z-index:13;background:rgba(10,6,18,.88);border:3px solid #fff;padding:6px 10px 8px;box-shadow:4px 4px 0 rgba(0,0,0,.6);pointer-events:none}
-.boss-bar .boss-name{font-weight:900;font-size:13px;text-align:center;color:#ffb3c2;letter-spacing:.08em}
-.boss-track{height:13px;background:#2b0a14;border:2px solid #fff;margin-top:4px;position:relative;overflow:hidden}
+.boss-bar{position:absolute;left:50%;bottom:calc(var(--sab) + var(--ctrl-pad) + 2*var(--cell) + var(--gap-c) + 40px);transform:translateX(-50%);width:min(360px,70vw);z-index:13;background:rgba(10,6,18,.72);border:2px solid rgba(255,255,255,.8);border-radius:10px;padding:4px 9px 6px;box-shadow:0 3px 10px rgba(0,0,0,.4);pointer-events:none;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.boss-bar .boss-name{font-weight:900;font-size:12px;text-align:center;color:#ffb3c2;letter-spacing:.08em}
+.boss-track{height:10px;background:#2b0a14;border:2px solid #fff;margin-top:4px;position:relative;overflow:hidden}
 .boss-track i{position:absolute;inset:0;background:linear-gradient(90deg,#ff416c,#ff8a5c);transform-origin:left;transition:transform .25s steps(6)}
 /* ---- touch controls overlay ---- */
 .controls{position:absolute;left:0;right:0;bottom:0;z-index:12;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:0 calc(var(--sar) + var(--ctrl-pad)) calc(var(--sab) + var(--ctrl-pad)) calc(var(--sal) + var(--ctrl-pad));pointer-events:none}
@@ -187,9 +190,9 @@ h1 .hl{color:var(--yellow);text-shadow:4px 4px 0 #7a5b00}
 .export-close{background:rgba(26,56,38,.94);color:var(--ink);border:3px solid var(--line);padding:10px 22px;font-size:14.5px;font-weight:900;box-shadow:0 4px 0 rgba(0,0,0,.6)}
 
 /* ---- chapter banner / cinematic ---- */
-.chapter-banner{position:fixed;left:50%;top:calc(var(--sat) + 30dvh);transform:translateX(-50%);z-index:55;text-align:center;pointer-events:none;background:linear-gradient(180deg,rgba(8,24,14,.88),rgba(8,24,14,.72));border:3px solid rgba(255,214,10,.9);box-shadow:0 8px 28px rgba(0,0,0,.55);padding:10px 26px 12px;animation:cbIn .45s ease-out}
-.cb-chapter{color:var(--yellow);font-size:12.5px;font-weight:900;letter-spacing:.34em}
-.cb-title{font-size:clamp(22px,6vw,32px);font-weight:900;text-shadow:3px 3px 0 rgba(0,0,0,.6);margin-top:2px}
+.chapter-banner{position:fixed;left:50%;top:calc(var(--sat) + 17dvh);transform:translateX(-50%);z-index:55;text-align:center;pointer-events:none;background:rgba(8,24,14,.62);border:2px solid rgba(255,214,10,.75);border-radius:12px;box-shadow:0 5px 18px rgba(0,0,0,.4);padding:6px 20px 8px;max-width:min(78vw,420px);animation:cbIn .35s ease-out;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.cb-chapter{color:var(--yellow);font-size:11px;font-weight:900;letter-spacing:.34em}
+.cb-title{font-size:clamp(19px,5vw,26px);font-weight:900;text-shadow:3px 3px 0 rgba(0,0,0,.6);margin-top:2px}
 @keyframes cbIn{from{opacity:0;transform:translate(-50%,-16px)}to{opacity:1;transform:translate(-50%,0)}}
 .cine{position:fixed;inset:0;z-index:90;background:#04070f;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:manipulation}
 .cine canvas{width:100%;height:auto;max-height:calc(100dvh - 128px);object-fit:contain;background:#0a1428}
@@ -212,10 +215,41 @@ h1 .hl{color:var(--yellow);text-shadow:4px 4px 0 #7a5b00}
 .g-card.locked{opacity:.62}.g-card.locked .g-name{color:#7d9a7a;letter-spacing:.18em}
 .g-card.unlocked{border-color:#fff}
 .g-check{float:right;background:#fff;color:#141414;font-size:11px;font-weight:900;padding:3px 8px}
-.toast{position:fixed;width:max-content;left:50%;bottom:calc(var(--sab) + var(--ctrl-pad) + 2*var(--cell) + var(--gap-c) + 54px);transform:translate(-50%,80px);z-index:80;background:#fff;color:#141414;font-weight:900;font-size:14.5px;padding:13px 20px;border:3px solid #141414;box-shadow:5px 5px 0 rgba(0,0,0,.6);opacity:0;transition:.3s steps(6);max-width:calc(100vw - 34px);text-align:center;pointer-events:none}
+.toast{position:fixed;width:max-content;left:50%;bottom:calc(var(--sab) + var(--ctrl-pad) + 2*var(--cell) + var(--gap-c) + 86px);transform:translate(-50%,6px);z-index:80;background:rgba(7,18,11,.72);color:#f2f7e9;font-weight:700;font-size:12px;line-height:1.45;padding:6px 13px;border:1px solid rgba(255,255,255,.45);border-radius:14px;box-shadow:0 3px 10px rgba(0,0,0,.35);opacity:0;transition:opacity .22s ease,transform .22s ease;max-width:min(70vw,380px);text-align:center;pointer-events:none;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .toast.show{transform:translate(-50%,0);opacity:1}
 .fade-in{animation:fadeIn .3s steps(5)}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ---- equipment sheet ---- */
+.equip-sheet{max-width:680px}
+.equip-stats{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.equip-stats span{background:rgba(26,56,38,.95);border:2px solid var(--line);padding:5px 9px;font-size:13px;font-weight:900}
+.equip-stats b{color:var(--yellow)}
+.equip-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.equip-slot{border:3px solid #fff;background:var(--panel2);padding:10px;min-width:0}
+.equip-slot small{display:block;color:var(--muted);font-weight:900;font-size:11px;letter-spacing:.08em}
+.equip-slot b{display:block;font-size:15px;margin:3px 0;line-height:1.35}
+.equip-slot span{font-size:12px;font-weight:700;color:#cfe6c8;line-height:1.5;display:block}
+.equip-h{font-size:16px;font-weight:900;margin:14px 0 8px;color:var(--yellow)}
+.equip-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gear-card{border:3px solid var(--line);background:var(--panel2);padding:10px;min-width:0;text-align:left;color:var(--ink)}
+.gear-card.equipped{border-color:#fff;box-shadow:3px 3px 0 rgba(0,0,0,.5)}
+.gear-name{font-weight:900;font-size:15px;line-height:1.35}
+.gear-rarity{font-size:11px;font-weight:900;letter-spacing:.06em}
+.gear-desc{color:var(--muted);font-size:12px;font-weight:700;line-height:1.5;margin:3px 0}
+.gear-stat{font-size:12.5px;font-weight:900;line-height:1.55}
+.gear-diff{font-size:12px;font-weight:900;line-height:1.5}
+.gear-diff .up{color:#3ddc6e}.gear-diff .down{color:#ff8fab}
+.gear-act{margin-top:8px;width:100%;border:3px solid #fff;background:var(--yellow);color:#141414;font-weight:900;font-size:14px;padding:9px 6px;box-shadow:0 4px 0 rgba(0,0,0,.55)}
+.gear-act.unequip{background:rgba(26,56,38,.95);color:var(--ink);border-color:var(--line)}
+.gear-act:disabled{opacity:.5;cursor:not-allowed}
+@media (max-width:430px){.equip-grid{grid-template-columns:1fr 1fr;gap:7px}.gear-card{padding:8px}.gear-name{font-size:14px}.equip-slots{gap:6px}.equip-slot{padding:8px}.equip-slot b{font-size:13.5px}}
+@media (orientation:landscape) and (max-height:500px){.equip-grid{grid-template-columns:repeat(3,1fr)}.sheet{max-height:96dvh}}
+/* start/result screens: keep copy clear of the right utility rail */
+@media (max-width:700px){
+#screenStart h1,#screenStart .sub{max-width:calc(100vw - var(--rail-w) - var(--rail-pad) - 34px);margin-left:0;margin-right:auto}
+#screenResult{padding-top:calc(var(--sat) + 4*var(--pill-h) + 4*var(--rail-gap) + 26px)}
+}
 /* ---- small portrait phones ---- */
 @media (max-width:430px){
 #screenStart{padding-top:calc(var(--sat) + 14px)}
@@ -241,9 +275,9 @@ h1{font-size:40px;margin:12px auto 6px}
 .hud-nums{font-size:11px}
 .dialogue{max-height:calc(100dvh - var(--sat) - var(--sab) - 20px);bottom:calc(var(--sab) + 10px);left:calc(50% - 18px);width:min(520px,calc(100vw - 320px));min-height:0;padding:10px 13px 9px}
 .dlg-text{font-size:15px;min-height:0;line-height:1.55}
-.prompt{bottom:calc(var(--sab) + 14px)}
-.boss-bar{bottom:calc(var(--sab) + 58px);width:min(400px,44vw)}
-.toast{bottom:calc(var(--sab) + 108px)}
+.prompt{bottom:calc(var(--sab) + 10px);max-width:max(180px,min(70vw,calc(100vw - var(--joy) - 2*var(--cell) - var(--gap-c) - 2*var(--ctrl-pad) - 24px)))}
+.boss-bar{bottom:calc(var(--sab) + 42px);width:min(360px,42vw)}
+.toast{bottom:calc(var(--sab) + 88px);max-width:max(200px,min(70vw,calc(100vw - var(--joy) - 2*var(--cell) - var(--gap-c) - 2*var(--ctrl-pad) - 24px)))}
 h1{font-size:clamp(34px,9vh,52px);margin-top:10px}
 .sub{font-size:14.5px;line-height:1.6}
 .start-art{width:min(460px,calc(100vw - 40px),52dvh)}
@@ -289,15 +323,15 @@ h1{font-size:clamp(34px,9vh,52px);margin-top:10px}
 .act-btn{font-size:14px;border-width:3px;box-shadow:0 4px 0 rgba(0,0,0,.6)}
 .act-btn small{font-size:9px;margin-top:1px}
 .act-attack{font-size:20px}
-.prompt{font-size:13px;padding:5px 11px;border-width:2px;bottom:calc(var(--sab) + 12px)}
-.boss-bar{bottom:calc(var(--sab) + 50px);width:min(380px,42vw);padding:4px 8px 6px;border-width:2px}
+.prompt{font-size:11.5px;padding:3px 10px;bottom:calc(var(--sab) + 9px)}
+.boss-bar{bottom:calc(var(--sab) + 40px);width:min(340px,40vw);padding:3px 8px 5px}
 .boss-bar .boss-name{font-size:12px}
 .boss-track{height:10px}
-.toast{font-size:13px;padding:9px 14px;bottom:calc(var(--sab) + 96px)}
+.toast{font-size:11.5px;padding:5px 11px;bottom:calc(var(--sab) + 84px)}
 .dialogue{left:50%;width:min(500px,calc(100vw - 300px));padding:9px 12px 8px;border-width:3px}
 .dlg-text{font-size:14.5px;line-height:1.5}
-.chapter-banner{top:calc(var(--sat) + 24dvh);padding:7px 20px 9px}
-.cb-title{font-size:clamp(20px,7dvh,28px)}
+.chapter-banner{top:calc(var(--sat) + 15dvh);padding:5px 16px 7px}
+.cb-title{font-size:clamp(17px,6dvh,23px)}
 .cine-sub{font-size:16px;min-height:58px;padding-top:8px}
 #screenStart,#screenResult{padding-top:calc(var(--sat) + 12px)}
 h1{font-size:clamp(30px,10dvh,44px);margin-top:8px}
@@ -314,6 +348,7 @@ h1{font-size:clamp(30px,10dvh,44px);margin-top:8px}
 <div class="wrap">
 <div class="topbar">
 <div class="top-actions">
+<button class="pill-btn" id="equipBtn" type="button">⚔ 裝備</button>
 <button class="pill-btn" id="galleryBtn" type="button">怪物圖鑑</button>
 <button class="pill-btn" id="soundBtn" type="button" aria-pressed="true">音效開</button>
 <button class="pill-btn" id="fullscreenBtn" type="button" aria-pressed="false">⛶ 全螢幕</button>
@@ -323,16 +358,16 @@ h1{font-size:clamp(30px,10dvh,44px);margin-top:8px}
 <section id="screenStart">
 <span class="badge">像素風・即時揮劍打怪</span>
 <h1>像素野外<br /><span class="hl">大冒險</span></h1>
-<p class="sub">星光寶石被石頭巨人搶走，村莊的夜晚熄了燈。跟著小妖精<b>小星</b>，穿越草原、森林、洞窟、湖畔沼澤與雪山，闖進魔王城——<b>直接揮劍、翻滾、蓄力旋風斬</b>，把星光帶回來！</p>
+<p class="sub">星光寶石被石頭巨人搶走，村莊的夜晚熄了燈。跟著小妖精<b>小星</b>，穿越草原、森林、洞窟、湖畔沼澤與雪山，闖進魔王城，再踏入星空遺跡、熔岩地心與天界——<b>配裝備、連擊暴擊、翻滾突進斬</b>，把星光帶回來！</p>
 <div class="start-art"><canvas id="startCanvas" width="1024" height="600" aria-label="像素風勇者揮劍打史萊姆，遠處有森林、河流與山洞"></canvas></div>
 <div class="how">
-<div><span>七大章節</span><p>村莊一路打到魔王城<small>每區新地形、新怪物、小 Boss 與機關</small></p></div>
-<div><span>即時戰鬥</span><p>揮劍・翻滾・炸彈<small>長按蓄力旋風斬，翻滾有無敵幀</small></p></div>
+<div><span>十大章節</span><p>村莊一路打到天界決戰<small>魔王城傳送門通往星空遺跡、熔岩地心</small></p></div>
+<div><span>裝備與連擊</span><p>武器・防具・飾品配裝<small>暴擊、精英怪、寶藏哥布林、翻滾突進斬</small></p></div>
 <div><span>支線與小遊戲</span><p>7 條 NPC 支線任務<small>找貓、趕羊、石碑解謎、送信…還有釣魚／射箭／記憶翻牌</small></p></div>
 </div>
 <button class="big-btn hidden" id="continueBtn" type="button">▶ 繼續冒險</button>
 <button class="big-btn" id="startBtn" type="button">▶ 新冒險・拔劍出發</button>
-<p class="fineprint">不用登入、手機點開就能玩 ・ 主線一輪約 <b>30–60 分鐘</b>，進度自動存檔可中斷續玩<br />電腦：WASD／方向鍵移動 ・ J／Z 揮劍（長按蓄力）・ K／X 翻滾 ・ L／C 炸彈 ・ E 互動 ・ F 全螢幕<br />手機：左手搖桿移動，右手按「劍／翻滾／炸彈／互動」，右上角可切換全螢幕<br />小遊戲：村莊西邊射箭打靶／記憶翻牌，河邊與湖畔可釣魚；頭上有「！」的 NPC 有支線任務</p>
+<p class="fineprint">不用登入、手機點開就能玩 ・ 主線一輪約 <b>45–90 分鐘</b>，進度自動存檔可中斷續玩<br />電腦：WASD／方向鍵移動 ・ J／Z 揮劍（長按蓄力、翻滾中按＝突進斬）・ K／X 翻滾 ・ L／C 炸彈 ・ E 互動 ・ I 裝備 ・ F 全螢幕<br />手機：左手搖桿移動，右手按「劍／翻滾／炸彈／互動」，右上角「裝備」可配裝與兌換裝備<br />小遊戲：村莊西邊射箭打靶／記憶翻牌，河邊與湖畔可釣魚；頭上有「！」的 NPC 有支線任務</p>
 </section>
 
 <section id="screenGame" class="idle">
@@ -343,7 +378,7 @@ h1{font-size:clamp(30px,10dvh,44px);margin-top:8px}
 <div class="stamina-lab" id="staminaLab">體力（翻滾消耗）</div>
 <div class="stamina" id="staminaBar"><i id="staminaFill"></i></div>
 </div>
-<div class="hud-nums"><span id="gemBox">寶石 0</span><span id="bombBox">炸彈 0</span><span id="killBox">擊殺 0</span><span id="weaponTag">木劍</span><span id="placeTag">小村莊</span></div>
+<div class="hud-nums"><span id="gemBox">寶石 0</span><span id="bombBox">炸彈 0</span><span id="killBox">擊殺 0</span><span id="weaponTag">木劍</span><span id="comboBox" class="hidden">連擊 0</span><span id="placeTag">小村莊</span></div>
 </div>
 <p class="objective" id="objective"></p>
 </div>
@@ -375,7 +410,7 @@ h1{font-size:clamp(30px,10dvh,44px);margin-top:8px}
 <button type="button" class="act-btn act-attack" id="btnAttack"><span class="act-label">劍</span><small>J / Z</small></button>
 </div>
 </div>
-<p class="ctrl-hint">搖桿／WASD 移動 ・ 劍：點按揮劍、長按放開＝旋風斬 ・ 翻滾有無敵幀 ・ 炸彈可炸裂牆與群怪 ・ 靠近村長、寶箱、營火按「互動」</p>
+<p class="ctrl-hint">搖桿／WASD 移動 ・ 劍：點按揮劍、長按放開＝旋風斬、翻滾中按劍＝突進斬 ・ 右上角「裝備」配裝 ・ 靠近寶箱、營火按「互動」</p>
 </section>
 
 <section id="screenResult" class="hidden">
@@ -397,7 +432,7 @@ h1{font-size:clamp(30px,10dvh,44px);margin-top:8px}
 <div><small>倒下次數</small><b id="rcDeaths">0</b></div>
 <div><small>寶石</small><b id="rcGems">0</b></div>
 <div><small>怪物圖鑑</small><b id="rcGallery">0 / 10</b></div>
-<div><small>星光碎片</small><b id="rcShards">0 / 12</b></div>
+<div><small>星光碎片</small><b id="rcShards">0 / 18</b></div>
 <div><small>收集率</small><b id="rcCollect">0%</b></div>
 <div><small>支線任務</small><b id="rcSide">0 / 7</b></div>
 <div><small>小遊戲最高分</small><b id="rcMini">—</b></div>
@@ -415,6 +450,7 @@ h1{font-size:clamp(30px,10dvh,44px);margin-top:8px}
 <p class="export-hint">長按圖片儲存到相簿，或分享到 Threads</p>
 <button class="export-close" id="exportClose" type="button">收起照片</button>
 </div>
+<button class="btn primary full hidden" id="continueChapterBtn" type="button">▶ 繼續第八章・星空遺跡（魔王城傳送門）</button>
 <button class="btn ghost full" id="galleryBtn2" type="button">看怪物圖鑑</button>
 <button class="big-btn" id="replayBtn" type="button">再冒險一次，挑戰零倒下通關 →</button>
 </section>
@@ -432,6 +468,19 @@ h1{font-size:clamp(30px,10dvh,44px);margin-top:8px}
 <p class="sheet-sub" id="gallerySub"></p>
 <div class="gallery-grid" id="galleryGrid"></div>
 <button class="big-btn" id="galleryClose" type="button">關閉圖鑑</button>
+</div>
+</div>
+<div class="overlay hidden" id="equipOverlay" role="dialog" aria-modal="true" aria-label="裝備配裝">
+<div class="sheet equip-sheet">
+<h3>⚔ 裝備配裝</h3>
+<p class="sheet-sub">遊戲已暫停。點「裝備」換上、點「卸下」脫下；數值比較是和目前同欄位裝備比。防禦每 2 點少受 1 點傷害（半顆心），暴擊造成雙倍傷害。</p>
+<div class="equip-stats" id="equipStats"></div>
+<div class="equip-slots" id="equipSlots"></div>
+<div class="equip-h">背包</div>
+<div class="equip-grid" id="equipGrid"></div>
+<div class="equip-h">寶石兌換（商店）</div>
+<div class="equip-grid" id="shopGrid"></div>
+<button class="big-btn" id="equipClose" type="button" style="margin-top:16px">關閉裝備，繼續冒險</button>
 </div>
 </div>
 <div class="mini-overlay hidden" id="miniOverlay" role="dialog" aria-modal="true" aria-label="小遊戲">
@@ -471,10 +520,140 @@ golem:{name:"石頭巨人・魔王",hp:52,dmg:2,speed:1.2,sprite:"golem",zone:"�
 slimeking:{name:"史萊姆王",hp:24,dmg:2,speed:1.35,sprite:"slimeKing",zone:"湖畔沼澤",mini:true,scale:4.6,desc:"沼澤的王，跳躍壓頂範圍大；半血會召喚小史萊姆。"},
 frostwolf:{name:"霜原野狼",hp:7,dmg:2,speed:2.7,sprite:"frostWolf",zone:"雪山",desc:"比普通野狼更快，撲咬前一樣會壓低身體發抖。"},
 ember:{name:"熔火哥布林",hp:8,dmg:2,speed:2.15,sprite:"emberGoblin",zone:"雪山／魔王城",desc:"丟出的熔火矛又快又痛，貼身打斷牠。"},
-frostgolem:{name:"霜石巨像",hp:34,dmg:2,speed:1.05,sprite:"frostGolem",zone:"雪山之巔",mini:true,scale:4.5,desc:"守著魔王城鑰匙的巨像，砸地衝擊波範圍比石頭巨人小，但更頻繁。"}
+frostgolem:{name:"霜石巨像",hp:34,dmg:2,speed:1.05,sprite:"frostGolem",zone:"雪山之巔",mini:true,scale:4.5,desc:"守著魔王城鑰匙的巨像，砸地衝擊波範圍比石頭巨人小，但更頻繁。"},
+starghost:{name:"星塵幽靈",hp:14,dmg:2,speed:1.9,sprite:"starghost",zone:"星空遺跡",desc:"會瞬移到你身邊。牠消失時先翻滾，或等牠現身立刻揮劍。"},
+ruinguard:{name:"遺跡守衛",hp:22,dmg:2,speed:1.35,sprite:"ruinguard",zone:"星空遺跡",desc:"紅線是雷射預警，線一出現就橫移或翻滾，別站在線上。"},
+ruinguardking:{name:"遺跡守衛長",hp:38,dmg:2,speed:1.25,sprite:"ruinguard",zone:"星空遺跡深處",mini:true,scale:4.4,desc:"守著熔岩傳送門的守衛長，雷射又快又準，貼身打斷牠蓄力。"},
+lavaslime:{name:"熔岩史萊姆",hp:16,dmg:2,speed:1.45,sprite:"lavaslime",zone:"熔岩地心",desc:"被打倒會分裂成兩隻小熔岩史萊姆，旋風斬一次清掉。"},
+firebat:{name:"火焰蝙蝠",hp:10,dmg:2,speed:2.7,sprite:"firebat",zone:"熔岩地心",desc:"飛得快又會吐火球，火球可以用劍砍掉。"},
+magmagolem:{name:"熔岩巨像",hp:48,dmg:2,speed:1.05,sprite:"magmagolem",zone:"熔岩地心深處",mini:true,scale:4.6,desc:"守著天界傳送門。砸地衝擊波加召喚熔岩史萊姆，紅圈出現就翻滾。"},
+trueboss:{name:"魔王真身・星骸君王",hp:95,dmg:2,speed:1.35,sprite:"trueboss",zone:"天界決戰",boss:true,scale:5.3,desc:"三階段：召喚、星彈彈幕、狂暴。看準預警翻滾，連擊別斷。"},
+treasuregoblin:{name:"寶藏哥布林",hp:7,dmg:1,speed:3.35,sprite:"treasuregoblin",zone:"隨機出現",desc:"背著寶袋逃跑！打中掉寶石，打倒必掉裝備，別讓牠跑掉。"}
 };
-var MONSTER_ORDER=["slime","wolf","mushroom","goblin","mushroom2","skeleton","slimeking","frostwolf","ember","frostgolem","golem"].filter(function(k){return MONSTERS[k];});
+var MONSTER_ORDER=["slime","wolf","mushroom","goblin","mushroom2","skeleton","slimeking","frostwolf","ember","frostgolem","golem","starghost","ruinguard","ruinguardking","lavaslime","firebat","magmagolem","trueboss","treasuregoblin"].filter(function(k){return MONSTERS[k];});
 var WEAPONS=[{name:"木劍",dmg:1},{name:"鐵劍",dmg:2},{name:"星光劍",dmg:3},{name:"星辰劍",dmg:4}];
+/* ================= equipment =================
+   Three slots (weapon / armor / accessory). Stats are real:
+   atk = sword damage, def = -1 damage per 2 points (min 1),
+   hp = max-hearts bonus (half-hearts), spd = move speed %,
+   crit = crit chance % on top of base 5% (double damage),
+   stam = stamina regen %. Legacy swords live in the weapon slot. */
+var RARITY={common:{name:"普通",color:"#c9ced6"},rare:{name:"稀有",color:"#4da3ff"},
+epic:{name:"史詩",color:"#c77dff"},legendary:{name:"傳說",color:"#ffd60a"}};
+var GEAR=[
+{id:"wood",slot:"weapon",name:"木劍",rarity:"common",atk:1,color:"#c98d4b",desc:"村莊的練習劍。"},
+{id:"iron",slot:"weapon",name:"鐵劍",rarity:"common",atk:2,color:"#d6ddef",desc:"草原寶箱的鐵劍，史萊姆一劍一隻。"},
+{id:"winddagger",slot:"weapon",name:"疾風短劍",rarity:"rare",atk:3,crit:18,spd:8,color:"#8ff5b8",desc:"攻速與暴擊的賭徒之刃。",price:150},
+{id:"starlight",slot:"weapon",name:"星光劍",rarity:"rare",atk:3,crit:6,color:"#8ec5ff",desc:"洞窟寶箱的星光劍。"},
+{id:"starc",slot:"weapon",name:"星辰劍",rarity:"epic",atk:4,crit:8,color:"#ffd60a",desc:"星辰碎片鍛造，魔王城寶箱的傳說之劍。"},
+{id:"ruinblade",slot:"weapon",name:"遺跡星刃",rarity:"epic",atk:5,crit:10,color:"#c77dff",desc:"星空遺跡的守衛之刃，劍身有星圖。"},
+{id:"magmablade",slot:"weapon",name:"熔火大劍",rarity:"epic",atk:6,crit:10,color:"#ff8a5c",desc:"熔岩地心鍛造，揮砍帶著火星。"},
+{id:"skyblade",slot:"weapon",name:"天界星骸劍",rarity:"legendary",atk:7,crit:14,spd:5,color:"#ffe97a",desc:"以墜落星骸鍛造的最終之劍。"},
+{id:"cloth",slot:"armor",name:"布衣",rarity:"common",def:0,color:"#2e9e4f",desc:"出發時的衣服，輕便。"},
+{id:"leather",slot:"armor",name:"皮甲",rarity:"common",def:2,color:"#c98d4b",desc:"獵人的皮甲，少受一點傷。",price:80},
+{id:"ironarmor",slot:"armor",name:"鐵鎧甲",rarity:"rare",def:3,hp:2,color:"#9aa3c7",desc:"沉甸甸的安全感，愛心上限 +1。",price:220},
+{id:"stararmor",slot:"armor",name:"星光鎧",rarity:"rare",def:4,hp:2,crit:3,color:"#5aa7e8",desc:"嵌著星光碎片的鎧甲。",price:380},
+{id:"magmaarmor",slot:"armor",name:"熔岩重鎧",rarity:"epic",def:5,hp:4,color:"#e05244",desc:"熔岩地心的重鎧，愛心上限 +2。"},
+{id:"skyarmor",slot:"armor",name:"天界聖鎧",rarity:"legendary",def:6,hp:4,spd:5,color:"#fff3b0",desc:"雲端鍛造的聖鎧，又硬又輕。"},
+{id:"charm",slot:"accessory",name:"木雕護符",rarity:"common",crit:3,color:"#c98d4b",desc:"村長刻的護符，小小幸運。"},
+{id:"swiftboots",slot:"accessory",name:"疾行靴",rarity:"rare",spd:10,stam:25,color:"#2ec4a6",desc:"跑得快，翻滾體力回得也快。",price:160},
+{id:"heartpendant",slot:"accessory",name:"愛心墜飾",rarity:"rare",hp:2,color:"#ff8fab",desc:"愛心上限 +1。"},
+{id:"starring",slot:"accessory",name:"星光戒指",rarity:"epic",crit:12,color:"#8ec5ff",desc:"暴擊率大幅提升。",price:420},
+{id:"magmacore",slot:"accessory",name:"熔火核心",rarity:"epic",atk:1,crit:6,color:"#ff8a5c",desc:"攻擊 +1，暴擊率提升。"},
+{id:"skyfeather",slot:"accessory",name:"天界之羽",rarity:"legendary",spd:12,stam:40,crit:5,color:"#ffffff",desc:"像雲一樣輕，翻滾幾乎不用等體力。"}
+];
+var GEAR_BY_ID={};GEAR.forEach(function(g){GEAR_BY_ID[g.id]=g;});
+var LEGACY_WEAPONS=["wood","iron","starlight","starc"];
+var SHOP_IDS=["leather","winddagger","swiftboots","ironarmor","stararmor","starring"];
+var SLOT_NAMES={weapon:"武器",armor:"防具",accessory:"飾品"};
+function gearOf(slot){return S&&S.equip?GEAR_BY_ID[S.equip[slot]]:null;}
+function gearStats(){
+var st={atk:0,def:0,hp:0,spd:0,crit:0,stam:0};
+if(!S||!S.equip)return st;
+["weapon","armor","accessory"].forEach(function(slot){
+var g=gearOf(slot);if(!g)return;
+["atk","def","hp","spd","crit","stam"].forEach(function(k){st[k]+=g[k]||0;});
+});
+if(st.atk<1)st.atk=1;
+return st;
+}
+function applyGearStats(){
+if(!S)return;
+ensureGearShape();
+var st=gearStats();
+if(typeof S.baseMaxHearts!=="number"||!isFinite(S.baseMaxHearts))
+S.baseMaxHearts=Math.max(2,S.maxHearts-st.hp);
+var newMax=S.baseMaxHearts+st.hp;
+if(newMax>S.maxHearts)S.hearts+=(newMax-S.maxHearts);
+S.maxHearts=newMax;
+S.hearts=clamp(S.hearts,0,S.maxHearts);
+var li=LEGACY_WEAPONS.indexOf(S.equip.weapon);
+S.weapon=li>=0?li:Math.max(S.weapon||0,3);
+}
+function ensureGearShape(){
+if(!S)return;
+if(!Array.isArray(S.bag))S.bag=null;
+if(!S.bag){
+/* migration: legacy sword tier becomes owned weapons, equipped */
+S.bag=LEGACY_WEAPONS.slice(0,clamp((S.weapon||0)+1,1,4)).concat(["cloth","charm"]);
+S.equip={weapon:LEGACY_WEAPONS[clamp(S.weapon||0,0,3)],armor:"cloth",accessory:"charm"};
+if(typeof S.baseMaxHearts!=="number")S.baseMaxHearts=S.maxHearts;
+}
+S.bag=S.bag.filter(function(id,i){return GEAR_BY_ID[id]&&S.bag.indexOf(id)===i;});
+if(!S.equip||typeof S.equip!=="object")S.equip={};
+["weapon","armor","accessory"].forEach(function(slot){
+var def={weapon:"wood",armor:"cloth",accessory:"charm"}[slot];
+if(!GEAR_BY_ID[S.equip[slot]]||GEAR_BY_ID[S.equip[slot]].slot!==slot){
+var owned=S.bag.filter(function(id){return GEAR_BY_ID[id].slot===slot;});
+S.equip[slot]=owned.length?owned[owned.length-1]:def;
+}
+if(S.bag.indexOf(S.equip[slot])<0)S.bag.push(S.equip[slot]);
+});
+}
+function giveGear(id,quiet){
+var g=GEAR_BY_ID[id];if(!g||!S)return false;
+ensureGearShape();
+if(S.bag.indexOf(id)>=0){
+var val={common:20,rare:60,epic:140,legendary:300}[g.rarity];
+S.gems+=val;
+if(!quiet)toast("重複裝備「"+g.name+"」自動換成寶石 +"+val+"。");
+renderHUD();return false;
+}
+S.bag.push(id);
+sfx(g.rarity==="legendary"||g.rarity==="epic"?"fanfare":"chest");
+playEmote("pickup",1.6,"★");
+burst(S.x,S.y-0.5,RARITY[g.rarity].color,30,3.6,0.9,5);
+if(!quiet)toast("獲得"+RARITY[g.rarity].name+"裝備「"+g.name+"」！按右上角「裝備」配裝。");
+renderHUD();saveGame();
+return true;
+}
+function equipGear(id){
+var g=GEAR_BY_ID[id];if(!g||!S)return;
+ensureGearShape();
+if(S.bag.indexOf(id)<0)return;
+S.equip[g.slot]=id;
+applyGearStats();
+sfx("pickup");
+burst(S.x,S.y-0.4,g.color,18,2.8,0.6,4);
+renderHUD();saveGame();
+}
+function gearDropPool(){
+var map=S?S.map:"world";
+if(map==="sky")return["skyfeather","skyarmor","magmacore","starring"];
+if(map==="magma")return["magmaarmor","magmablade","magmacore","starring","stararmor"];
+if(map==="ruins")return["ruinblade","stararmor","starring","heartpendant"];
+if(map==="castle"||map==="snow")return["stararmor","heartpendant","swiftboots","winddagger","ironarmor"];
+if(map==="cave"||map==="lake")return["ironarmor","swiftboots","heartpendant","leather"];
+return["leather","swiftboots","winddagger","heartpendant"];
+}
+function spawnGearDrop(x,y,id){
+var pool=gearDropPool();
+var gid=id||pool[irand(0,pool.length-1)];
+spawnDrop("gear",x,y,1,gid);
+var g=GEAR_BY_ID[gid];
+floater(x,y-1.1,RARITY[g.rarity].name+"裝備！",RARITY[g.rarity].color,true);
+}
+
 
 /* ================= audio: layered orchestral synth =================
    Every scene has its own original theme (melody, key, tempo, scoring).
@@ -694,6 +873,21 @@ MB(38,[57,62,65],"77:0.5 74:0.5 81:1 77:1 74:1"),MB(46,[58,62,65],"82:2 77:2"),
 MB(43,[55,58,62],"79:1 74:1 70:2"),MB(45,[57,61,64],"81:2 76:2"),
 MB(38,[57,62,65],"86:0.5 81:0.5 77:1 81:2"),MB(46,[58,62,65],"82:1 86:1 82:2"),
 MB(43,[55,58,62],"79:2 74:2"),MB(45,[57,61,64],"85:2 81:2")]},
+ruins:{bpm:72,vol:0.92,lead:"bell",pad:"choir",padVel:0.85,bassStyle:"whole",arp:"sparse",arpInst:"harp",arpVel:0.7,drums:"none",bars:[
+MB(41,[53,57,60],"77:2 72:2"),MB(38,[50,53,57],"74:3 0:1"),
+MB(43,[55,59,62],"79:2 74:2"),MB(36,[48,52,55],"72:2 76:2"),
+MB(41,[53,57,60],"81:2 77:2"),MB(38,[50,53,57],"74:2 69:2"),
+MB(43,[55,59,62],"71:2 74:2"),MB(41,[53,57,60],"77:4")]},
+magma:{bpm:104,vol:0.98,lead:"brassLow",pad:"choir",padVel:0.6,bassStyle:"pulse8",arp:"ostinato",arpVel:0.85,drums:"castle",bars:[
+MB(36,[48,51,55],"60:1 63:1 67:2"),MB(34,[46,50,53],"65:2 62:2"),
+MB(39,[51,55,58],"70:1 67:1 63:2"),MB(38,[50,54,57],"69:2 66:2"),
+MB(36,[48,51,55],"72:1 67:1 63:2"),MB(41,[53,57,60],"77:2 72:2"),
+MB(39,[51,55,58],"70:2 67:2"),MB(38,[50,54,57],"66:3 0:1")]},
+sky:{bpm:96,vol:0.95,lead:"flute",pad:"strings",padVel:0.75,choir:0.6,bassStyle:"half",arp:"arp8",arpInst:"harp",arpVel:0.9,drums:"soft",bars:[
+MB(43,[59,62,67],"83:2 79:2"),MB(40,[59,64,67],"88:2 83:2"),
+MB(36,[60,64,67],"84:2 79:2"),MB(38,[62,66,69],"86:3 0:1"),
+MB(43,[59,62,67],"79:1 83:1 86:2"),MB(45,[57,61,64],"88:2 81:2"),
+MB(36,[60,64,67],"84:2 76:2"),MB(43,[59,62,67],"83:4")]},
 ending:{bpm:84,vol:0.98,lead:"strings",pad:"choir",padVel:0.8,bassStyle:"half",arp:"arp8",arpInst:"harp",arpVel:0.8,drums:"soft",bars:[
 MB(38,[62,66,69],"74:2 78:2"),MB(35,[59,62,66],"81:2 78:2"),
 MB(43,[59,62,67],"79:2 83:2"),MB(45,[57,61,64],"81:3 0:1"),
@@ -714,10 +908,10 @@ if(musicScene)return musicScene;
 if(!playing||!S)return null;
 var i,m;
 for(i=0;i<S.monsters.length;i++){m=S.monsters[i];
-if(m.alive&&m.map===S.map&&m.type==="golem"&&bossMusic)
-return m.phase===2?"boss2":"boss";}
+if(m.alive&&m.map===S.map&&(m.type==="golem"||m.type==="trueboss")&&bossMusic)
+return m.phase>=2?"boss2":"boss";}
 for(i=0;i<S.monsters.length;i++){m=S.monsters[i];
-if(m.alive&&m.map===S.map&&(m.type==="slimeking"||m.type==="frostgolem")&&
+if(m.alive&&m.map===S.map&&(m.type==="slimeking"||m.type==="frostgolem"||m.type==="ruinguardking"||m.type==="magmagolem")&&
 Math.hypot(m.x-S.x,m.y-S.y)<9)return "miniboss";}
 if(S.map==="world"){
 if(S.x<13&&S.y>21)return "village";
@@ -879,6 +1073,10 @@ else if(name==="unlock"){sfxInst("bell",76,0,.8,.6);sfxInst("bell",81,.1,.8,.6);
 else if(name==="switch"){sfxInst("harp",69,0,.5,.8);sfxInst("harp",81,.1,.8,.85);}
 else if(name==="charge")tone(300,.4,"sawtooth",.014,0,900);
 else if(name==="charged"){sfxInst("bell",88,0,.7,.55);sfxInst("bell",93,.08,.9,.5);}
+else if(name==="crit"){sfxInst("bell",96,0,.6,.9);sfxInst("brass",84,.03,.4,.8);noise(.12,.05,0,3600);}
+else if(name==="teleport"){tone(1200,.22,"sine",.03,0,2400);sfxInst("harp",91,.05,.5,.6);}
+else if(name==="laser"){tone(1800,.28,"sawtooth",.035,0,300);noise(.2,.04,0,4200);}
+else if(name==="dash"){noise(.18,.05,0,3200);tone(700,.16,"sawtooth",.02,0,1600);}
 }
 function renderSoundBtn(){$("soundBtn").textContent=soundOn?"音效開":"音效關";$("soundBtn").setAttribute("aria-pressed",String(soundOn));}
 $("soundBtn").addEventListener("click",function(){
@@ -912,7 +1110,7 @@ document.addEventListener("fullscreenchange",renderFullscreenBtn);
 document.addEventListener("webkitfullscreenchange",renderFullscreenBtn);
 renderFullscreenBtn();
 var toastTimer=null;
-function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},2800);}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},2100);}
 
 /* ================= pixel sprites (original) ================= */
 var PAL={K:"#141414",W:"#ffffff",S:"#ffd9b3",H:"#5a3a1a",B:"#2f6fed",b:"#1c3f8f",R:"#ff416c",Y:"#ffd60a",G:"#2ed573",g:"#1e9e4a",T:"#19c2b8",O:"#ff8a5c",P:"#e08aff",p:"#8e2de2",D:"#3a3157",d:"#6b6285",N:"#8a5a24",n:"#c98d4b",C:"#bfe9ff",L:"#9aa3c7",l:"#5c6478",A:"#c9ced6",E:"#2e9e4f"};
@@ -954,6 +1152,16 @@ SPRITES.hermit=recolor(SPRITES.elder,{p:"N",W:"W"});
 SPRITES.miner=recolor(SPRITES.elder,{p:"D",W:"Y"});
 SPRITES.cat=["............","..O......O..","..OO....OO..","..OOOOOOOO..","..OKOOOOKO..","..OOORROOO..","...OOOOOO...",".OOOOOOOOO..","OOOOOOOOOOO.",".OOOOOOOO...","..OO...OO...","............"];
 SPRITES.sheep=["............","...WWWWWW...","..WWWWWWWW..",".WWSSSSSSWW.",".WSKSSKSWW..",".WWSSSSWW...","..WWWWWWWW..",".WWWWWWWWWW.",".WWWWWWWWWW.","..WW....WW..","..KK....KK..","............"];
+SPRITES.starghost=recolor(SPRITES.skeleton,{W:"C"});
+SPRITES.ruinguard=recolor(SPRITES.golem,{d:"D",L:"Y",C:"P"});
+SPRITES.lavaslime=recolor(SPRITES.slime,{G:"O",g:"R"});
+SPRITES.firebat=recolor(SPRITES.wolf,{L:"O",l:"R"});
+SPRITES.magmagolem=recolor(SPRITES.golem,{d:"N",L:"O",C:"Y"});
+SPRITES.trueboss=recolor(SPRITES.golem,{d:"p",L:"D",C:"R"});
+SPRITES.treasuregoblin=recolor(SPRITES.goblin,{G:"Y",N:"R"});
+SPRITES.sage=recolor(SPRITES.elder,{p:"B",W:"C"});
+SPRITES.forger=recolor(SPRITES.elder,{p:"O",W:"K"});
+SPRITES.keeper=recolor(SPRITES.elder,{p:"W",W:"Y"});
 function shade(hex,amt){
 var n=parseInt(hex.slice(1),16);
 var r=clamp((n>>16)+amt,0,255),g=clamp(((n>>8)&255)+amt,0,255),b=clamp((n&255)+amt,0,255);
@@ -1160,6 +1368,7 @@ t.rect(11,1,11,15,"P");t.rect(4,13,19,13,"P");t.rect(4,8,19,8,"P");
 t.set(8,14,"F");t.set(14,14,"S");t.set(3,7,"B");t.set(20,10,"B");
 t.set(2,2,"c");t.set(21,2,"c");t.set(2,14,"c");t.set(21,14,"c");
 t.set(11,15,"C");
+t.set(19,14,"C"); /* portal to ch.8 ruins: always open for testing / post-clear */
 t.scatter("r",6,113);
 sanitizeCastleGrid(g);
 return g;
@@ -1176,15 +1385,60 @@ if(y>=12||(x>=10&&x<=12)||nearKey)
 g[y][x]=(y===8||y===13||x===11)?"P":".";
 }
 }
+
+/* ---- ch.8-10 maps ---- */
+var RUINS_W=28,RUINS_H=19,MAGMA_W=28,MAGMA_H=19,SKY_W=24,SKY_H=17;
+function buildRuins(){
+var g=blankMap(RUINS_W,RUINS_H,"#"),t=mapTools(g,RUINS_W,RUINS_H);
+t.rect(1,9,26,9,"P");t.rect(4,4,4,14,"P");t.rect(14,4,14,14,"P");
+for(var y=1;y<RUINS_H-1;y++)t.set(18,y,"#");
+t.set(18,9,"G"); /* sequence gate */
+t.rect(19,12,26,12,"#"); /* warp alcove wall (south-east treasure) */
+[[8,6],[12,6],[8,12],[12,12],[21,6],[24,6],[6,15],[16,4]].forEach(function(p){t.set(p[0],p[1],"#");});
+t.set(2,2,"c");t.set(16,16,"c");t.set(20,2,"c");t.set(25,16,"c");
+t.set(4,8,"F");t.set(5,10,"S");t.set(3,3,"B");t.set(24,3,"B");t.set(24,15,"B");
+t.set(1,9,"C");t.set(26,9,"C");
+t.set(8,4,"1");t.set(14,14,"2");t.set(15,7,"3"); /* star pads, in order */
+t.set(3,15,"q");t.set(24,14,"Q"); /* warp pair to the treasure alcove */
+t.set(6,7,".");t.set(6,8,".");t.set(5,9,"P");
+return g;
+}
+function buildMagma(){
+var g=blankMap(MAGMA_W,MAGMA_H,"#"),t=mapTools(g,MAGMA_W,MAGMA_H);
+t.rect(1,9,26,9,"P");t.rect(4,4,4,14,"P");t.rect(21,4,21,14,"P");
+t.rect(13,1,16,17,"M"); /* lava river: ride the moving slab at y=9 */
+t.rect(6,3,9,5,"M");t.rect(19,12,22,15,"M");t.rect(20,3,22,4,"M");
+[[8,12],[10,7],[18,7],[24,12],[7,16],[18,16]].forEach(function(p){t.set(p[0],p[1],"r");});
+t.set(2,2,"c");t.set(25,2,"c");t.set(2,16,"c");
+t.set(4,8,"F");t.set(5,10,"S");t.set(3,3,"B");t.set(24,3,"B");t.set(24,16,"B");
+t.set(1,9,"C");t.set(26,9,"C");
+t.set(6,7,".");t.set(6,8,".");
+return g;
+}
+function buildSky(){
+var g=blankMap(SKY_W,SKY_H,"#"),t=mapTools(g,SKY_W,SKY_H);
+t.rect(1,8,22,8,"P");t.rect(11,2,11,14,"P");
+[[8,5],[8,11],[15,5],[15,11],[5,5],[18,12]].forEach(function(p){t.set(p[0],p[1],"#");});
+t.set(2,2,"c");t.set(21,2,"c");t.set(2,14,"c");t.set(21,14,"c");
+t.set(4,13,"F");t.set(5,14,"S");t.set(3,3,"B");t.set(20,3,"B");
+t.set(1,8,"C");
+t.set(6,12,".");t.set(6,13,".");
+return g;
+}
 var MAP_SIZE={world:{w:WORLD_W,h:WORLD_H},cave:{w:CAVE_W,h:CAVE_H},
-lake:{w:LAKE_W,h:LAKE_H},snow:{w:SNOW_W,h:SNOW_H},castle:{w:CASTLE_W,h:CASTLE_H}};
+lake:{w:LAKE_W,h:LAKE_H},snow:{w:SNOW_W,h:SNOW_H},castle:{w:CASTLE_W,h:CASTLE_H},
+ruins:{w:RUINS_W,h:RUINS_H},magma:{w:MAGMA_W,h:MAGMA_H},sky:{w:SKY_W,h:SKY_H}};
 var SHARDS=[
 {id:"grass",map:"world",x:18,y:4},{id:"forest",map:"world",x:36,y:12},
 {id:"cave",map:"cave",x:19,y:12},
 {id:"lake1",map:"lake",x:11,y:4},{id:"lake2",map:"lake",x:21,y:13},{id:"lake3",map:"lake",x:7,y:14},
 {id:"snow1",map:"snow",x:18,y:4},{id:"snow2",map:"snow",x:9,y:13},{id:"snow3",map:"snow",x:25,y:15},
-{id:"castle1",map:"castle",x:3,y:10},{id:"castle2",map:"castle",x:20,y:7},{id:"castle3",map:"castle",x:11,y:3}
+{id:"castle1",map:"castle",x:3,y:10},{id:"castle2",map:"castle",x:20,y:7},{id:"castle3",map:"castle",x:11,y:3},
+{id:"ruins1",map:"ruins",x:16,y:15},{id:"ruins2",map:"ruins",x:21,y:3},
+{id:"magma1",map:"magma",x:10,y:15},{id:"magma2",map:"magma",x:18,y:4},
+{id:"sky1",map:"sky",x:3,y:14},{id:"sky2",map:"sky",x:20,y:13}
 ];
+var SHARD_TOTAL=18;
 var NPCS=[
 {id:"xiaomei",map:"world",x:10.5,y:26.5,sprite:"girl",label:"跟小梅說話",name:"小梅",wander:0.55},
 {id:"shepherd",map:"world",x:15.5,y:10.5,sprite:"shepherd",label:"跟牧羊人阿土說話",name:"牧羊人阿土",wander:0.4},
@@ -1192,7 +1446,10 @@ var NPCS=[
 {id:"miner",map:"cave",x:7.5,y:12.5,sprite:"miner",label:"跟礦工阿石說話",name:"礦工阿石",wander:0.45},
 {id:"fisher",map:"lake",x:6.5,y:7.5,sprite:"fisher",label:"跟漁夫阿海說話",name:"漁夫阿海",wander:0},
 {id:"climber",map:"snow",x:6.5,y:7.5,sprite:"climber",label:"跟登山者小雪說話",name:"登山者小雪",wander:0.3},
-{id:"ghost",map:"castle",x:15.5,y:13.5,sprite:"skeleton",label:"跟守衛之魂說話",name:"守衛之魂",wander:0.35}
+{id:"ghost",map:"castle",x:15.5,y:13.5,sprite:"skeleton",label:"跟守衛之魂說話",name:"守衛之魂",wander:0.35},
+{id:"sage",map:"ruins",x:6.5,y:7.5,sprite:"sage",label:"跟星圖賢者說話",name:"星圖賢者",wander:0.3},
+{id:"forger",map:"magma",x:6.5,y:7.5,sprite:"forger",label:"跟鍛造師熔婆說話",name:"鍛造師熔婆",wander:0.3},
+{id:"keeper",map:"sky",x:6.5,y:12.5,sprite:"keeper",label:"跟天界守門人說話",name:"天界守門人",wander:0.25}
 ];
 function shardCount(){
 var n=0;SHARDS.forEach(function(sh){if(S&&flag("shard_"+sh.id))n++;});return n;
@@ -1208,13 +1465,40 @@ function isSolidTile(map,tx,ty){return !!SOLID[tileAt(map,tx,ty)];}
 
 /* ================= state ================= */
 var S=null,playing=false,gt=0,startedAt=0,dex={},hitstopUntil=0,shake=0;
-var particles=[],floaters=[],projectiles=[],clouds=[],drops=[],bombs=[];
-function makeMonster(type,map,x,y){
+var particles=[],floaters=[],projectiles=[],clouds=[],drops=[],bombs=[],hazards=[];
+function eliteEligible(type){
+var b=MONSTERS[type];
+return b&&!b.boss&&!b.mini&&type!=="captain"&&type!=="treasuregoblin";
+}
+function rollElite(m){
+var base=MONSTERS[m.type];
+m.elite=eliteEligible(m.type)&&Math.random()<0.10;
+m.maxHp=m.elite?Math.ceil(base.hp*2.2):base.hp;
+m.hp=m.maxHp;
+return m;
+}
+function monsterDmg(m){return MONSTERS[m.type].dmg+(m.elite?1:0);}
+function makeMonster(type,map,x,y,noElite){
 var base=MONSTERS[type];
-return{type:type,map:map,x:x+0.5,y:y+0.5,homeX:x+0.5,homeY:y+0.5,hp:base.hp,maxHp:base.hp,
+var m={type:type,map:map,x:x+0.5,y:y+0.5,homeX:x+0.5,homeY:y+0.5,hp:base.hp,maxHp:base.hp,
 alive:true,dir:1,face:Math.PI/2,state:"idle",stateT:rand(0,1),vx:0,vy:0,
 flashUntil:0,stunUntil:0,attackCd:rand(.4,1.2),respawnAt:0,summoned:false,
-phase:1,summonStage:0,slamX:0,slamY:0,seen:false};
+phase:1,summonStage:0,slamX:0,slamY:0,seen:false,elite:false,
+teleportCd:rand(1.2,2.4),barrageCd:2.2,beamUntil:0,beamAng:0,laserAng:0,bornAt:0};
+if(!noElite)rollElite(m);
+return m;
+}
+function spawnNewMonsters(){
+return[
+makeMonster("starghost","ruins",10,10),makeMonster("starghost","ruins",15,11),
+makeMonster("ruinguard","ruins",11,5),makeMonster("skeleton","ruins",7,13),
+makeMonster("starghost","ruins",21,10),makeMonster("ruinguardking","ruins",23,9),
+makeMonster("lavaslime","magma",9,10),makeMonster("firebat","magma",10,6),
+makeMonster("lavaslime","magma",19,10),makeMonster("firebat","magma",20,6),
+makeMonster("ember","magma",18,13),makeMonster("magmagolem","magma",23,9),
+makeMonster("starghost","sky",13,6),makeMonster("firebat","sky",13,10),
+makeMonster("trueboss","sky",18,8)
+];
 }
 function spawnMonsters(){
 return[
@@ -1239,18 +1523,19 @@ makeMonster("skeleton","castle",7,9),makeMonster("skeleton","castle",16,9),
 makeMonster("ember","castle",7,12),makeMonster("ember","castle",16,12),
 makeMonster("mushroom","castle",11,10),
 makeMonster("golem","castle",11,2)
-];
+].concat(spawnNewMonsters());
 }
 function makePots(){
 function p(map,x,y){return{map:map,x:x+0.5,y:y+0.5,alive:true,respawnAt:0};}
 return[p("world",4,26),p("world",10,26),p("world",7,22),p("world",23,16),p("world",28,20),
 p("cave",3,12),p("cave",18,12),p("cave",3,8),p("cave",16,5),
 p("lake",3,8),p("lake",13,10),p("lake",19,8),p("snow",3,8),p("snow",13,10),p("snow",19,8),
-p("castle",6,14),p("castle",17,14),p("castle",11,7)];
+p("castle",6,14),p("castle",17,14),p("castle",11,7),
+p("ruins",5,12),p("ruins",15,9),p("magma",5,12),p("magma",19,8),p("sky",5,10),p("sky",12,13)];
 }
 function newState(){
 return{
-grids:{world:buildWorld(),cave:buildCave(),lake:buildLake(),snow:buildSnow(),castle:buildCastle()},
+grids:{world:buildWorld(),cave:buildCave(),lake:buildLake(),snow:buildSnow(),castle:buildCastle(),ruins:buildRuins(),magma:buildMagma(),sky:buildSky()},
 map:"world",x:6.5,y:26.8,dir:"up",face:-Math.PI/2,moving:false,walkT:0,
 hearts:10,maxHearts:10,stamina:100,staminaDelay:0,
 gems:15,bombs:2,weapon:0,hasKey:false,
@@ -1258,12 +1543,14 @@ kills:0,deaths:0,flags:{},side:{},mini:{fishing:0,archery:0,memory:0},monsters:s
 invulnUntil:0,rollUntil:0,rollDx:0,rollDy:-1,attackCdUntil:0,swing:null,swingAlt:1,
 charging:false,chargeStart:0,chargedReady:false,bombCdUntil:0,
 checkpoint:{map:"world",x:6.5,y:26.8},
+bag:["wood","cloth","charm"],equip:{weapon:"wood",armor:"cloth",accessory:"charm"},baseMaxHearts:10,
+seqRuins:0,combo:0,comboUntil:0,comboBest:0,dashUntil:0,dashCdUntil:0,lavaCdUntil:0,warpCdUntil:0,
 block:{x:13,y:7},pushCdUntil:0,bossActive:false,grassRegrow:{}
 };
 }
 function flag(k){return!!S.flags[k];}
 function setFlag(k){S.flags[k]=true;}
-function swordDmg(){return WEAPONS[S.weapon].dmg;}
+function swordDmg(){return Math.max(1,gearStats().atk);}
 function isRolling(){return gt<S.rollUntil;}
 function isInvuln(){return gt<S.invulnUntil||isRolling();}
 
@@ -1328,7 +1615,8 @@ nearestValidSpot(map,x,y,false,maxR||3.5,false);
 var CAMPFIRES=[
 {map:"world",x:6,y:24},{map:"world",x:24,y:17},
 {map:"lake",x:4,y:8},{map:"snow",x:4,y:8},
-{map:"castle",x:8,y:14}
+{map:"castle",x:8,y:14},
+{map:"ruins",x:4,y:8},{map:"magma",x:4,y:8},{map:"sky",x:4,y:13}
 ];
 var resting=false,restingUntil=0;
 function cancelRest(){
@@ -1494,6 +1782,9 @@ saveGame();
 }
 
 function zoneName(){
+if(S.map==="ruins")return S.x>18?"星空遺跡・東島":"星空遺跡";
+if(S.map==="magma")return S.x>16?"熔岩地心・東岸":"熔岩地心";
+if(S.map==="sky")return S.x>9?"天界・雲端競技場":"天界";
 if(S.map==="cave")return S.y<4.5?"星光洞窟・傳送門":"星光洞窟";
 if(S.map==="lake")return "湖畔沼澤";
 if(S.map==="snow")return "雪山・熔火小徑";
@@ -1505,7 +1796,11 @@ if(S.x>22)return "幽暗森林";
 return "綠草原";
 }
 function chapterInfo(){
-if(flag("bossDefeated"))return{ch:"終章",title:"星光歸來",goal:"拿回<b>星光寶石</b>，把星光帶回村莊。"};
+if(S.map==="sky")return{ch:"第十章",title:"天界決戰",goal:flag("trueBossDown")?"拿起<b>星核</b>，迎接真結局！":"挑戰<b>魔王真身・星骸君王</b>！彈幕與狂暴時翻滾，翻滾中按劍＝突進斬。營火在西南邊。 "};
+if(S.map==="magma")return{ch:"第九章",title:"熔岩地心",goal:flag("magmaDown")?"穿過東邊傳送門，前往<b>天界</b>。":"踩<b>移動石板</b>過岩漿河（岩漿會燙傷），打倒<b>熔岩巨像</b>開啟天界傳送門；噴發紅圈出現就躲開。"};
+if(S.map==="ruins")return{ch:"第八章",title:"星空遺跡",goal:flag("ruinsGateOpen")?"穿過星門，挑戰<b>遺跡守衛長</b>，再進熔岩傳送門。":"依序踩<b>星盤 ①→②→③</b>開星門（賢者在營火旁）；西南星盤可傳送到寶藏島。"};
+if(flag("trueBossDown"))return{ch:"真結局",title:"星光永恆",goal:"你打倒了魔王真身。回天界拿起<b>星核</b>，或自由探索收集裝備。"};
+if(flag("bossDefeated"))return{ch:"終章",title:"星光歸來",goal:"拿回<b>星光寶石</b>回村莊；或進東南邊<b>傳送門</b>前往第八章星空遺跡，追查魔王真身。"};
 if(S.map==="castle")return{ch:"終章",title:"魔王城深處",goal:flag("castleDoorOpen")?"挑戰<b>石頭巨人・魔王</b>！紅圈出現時翻滾躲砸地。":"用<b>魔王城鑰匙</b>打開深處大門（西邊寶箱有星辰劍）。"};
 if(S.map==="snow")return{ch:"第五章",title:"雪山與熔火",goal:flag("frostDown")?"穿過東邊傳送門，闖進<b>魔王城</b>。":"打倒<b>霜石巨像</b>（東邊），奪取魔王城鑰匙。"};
 if(S.map==="lake")return{ch:"第四章",title:"湖畔沼澤的史萊姆王",goal:flag("slimeKingDown")?"穿過東邊傳送門，前往<b>雪山</b>。":"打倒<b>史萊姆王</b>（東邊），開啟雪山傳送門。"};
@@ -1532,14 +1827,14 @@ t:0,life:rand(life*0.5,life),color:color,size:size||4});
 }
 function floater(x,y,text,color,big){
 floaters.push({map:S.map,x:x,y:y,text:text,color:color||"#fff",t:0,big:!!big});
-if(floaters.length>24)floaters.shift();
+if(floaters.length>16)floaters.shift();
 }
 function addShake(n){shake=Math.max(shake,n);}
 function hitstop(ms){hitstopUntil=performance.now()+ms;}
 
 /* ================= drops ================= */
-function spawnDrop(type,x,y,amount){
-drops.push({type:type,map:S.map,x:x,y:y,vx:rand(-1.4,1.4),vy:rand(-2.2,-0.6),z:0,vz:rand(2.4,3.6),t:0,amount:amount||1});
+function spawnDrop(type,x,y,amount,gearId){
+drops.push({type:type,map:S.map,x:x,y:y,vx:rand(-1.4,1.4),vy:rand(-2.2,-0.6),z:0,vz:rand(2.4,3.6),t:0,amount:amount||1,gearId:gearId||null});
 }
 function rollDrop(x,y,chance){
 if(Math.random()>chance)return;
@@ -1566,7 +1861,7 @@ d.x+=(S.x-d.x)*pull;d.y+=(S.y-d.y)*pull;
 if(d.t>0.2&&dd<0.52){
 collectDrop(d);drops.splice(i,1);continue;
 }
-if(d.type!=="key"&&d.type!=="heartContainer"&&d.t>22)drops.splice(i,1);
+if(d.type!=="key"&&d.type!=="heartContainer"&&d.type!=="gear"&&d.t>22)drops.splice(i,1);
 }
 }
 function collectDrop(d){
@@ -1575,8 +1870,12 @@ else if(d.type==="gem"){S.gems+=d.amount;floater(S.x,S.y-0.8,"+"+d.amount+" 寶�
 else if(d.type==="bomb"){S.bombs+=1;floater(S.x,S.y-0.8,"+1 炸彈","#c9ced6");sfx("pickup");}
 else if(d.type==="fruit"){S.stamina=100;floater(S.x,S.y-0.8,"體力全滿","#8ff5b8");sfx("pickup");}
 else if(d.type==="key"){S.hasKey=true;setFlag("hasKey");sfx("fanfare");playEmote("pickup",1.5,"★");toast("拿到洞窟鑰匙！去山腳洞窟開鎖門。");burst(S.x,S.y,"#ffd60a",22,3,0.7,4);}
+else if(d.type==="gear"){
+var gg=GEAR_BY_ID[d.gearId];
+if(gg)giveGear(gg.id);
+}
 else if(d.type==="heartContainer"){
-S.maxHearts+=2;S.hearts=S.maxHearts;sfx("fanfare");playEmote("pickup",1.6,"♥");
+S.baseMaxHearts=(S.baseMaxHearts||S.maxHearts)+2;applyGearStats();S.hearts=S.maxHearts;sfx("fanfare");playEmote("pickup",1.6,"♥");
 toast("愛心容器！最大愛心 +1，生命全回復！");burst(S.x,S.y,"#ff416c",30,3.4,0.9,5);
 }
 renderHUD();
@@ -1586,7 +1885,7 @@ renderHUD();
 
 function objectiveText(){
 var c=chapterInfo();
-return c.ch+"・"+c.title+"｜任務："+c.goal+"（碎片 "+shardCount()+"/12）"+sideQuestTrackerText();
+return c.ch+"・"+c.title+"｜任務："+c.goal+"（碎片 "+shardCount()+"/"+SHARD_TOTAL+"）"+sideQuestTrackerText();
 }
 function renderHUD(){
 if(!S)return;
@@ -1604,19 +1903,45 @@ $("bombBox").textContent="● 炸彈 "+S.bombs;
 $("killBox").textContent="擊殺 "+S.kills;
 $("objective").innerHTML=objectiveText();
 $("placeTag").textContent=zoneName();
-$("weaponTag").textContent=WEAPONS[S.weapon].name+(S.hasKey?"・鑰匙":"");
+var _wg=gearOf("weapon");
+$("weaponTag").textContent=(_wg?_wg.name:WEAPONS[S.weapon].name)+(S.hasKey?"・鑰匙":"");
+var _cb=$("comboBox");
+if(S.combo>=2&&gt<S.comboUntil){_cb.classList.remove("hidden");_cb.textContent="🔥"+S.combo+" 連擊 "+comboGrade(S.combo);}
+else _cb.classList.add("hidden");
 var boss=S.monsters.filter(function(m){
 return m.alive&&m.map===S.map&&(MONSTERS[m.type].boss||MONSTERS[m.type].mini)&&
-(m.type==="golem"?S.bossActive:dist(m.x,m.y,S.x,S.y)<8.5);
+((m.type==="golem"||m.type==="trueboss")?S.bossActive:dist(m.x,m.y,S.x,S.y)<8.5);
 })[0];
 if(boss){
 $("bossBar").classList.remove("hidden");
-$("bossName").textContent=boss.phase===2?"石頭巨人・狂暴":MONSTERS[boss.type].name;
+$("bossName").textContent=boss.type==="trueboss"?(boss.phase>=3?"魔王真身・狂暴":boss.phase===2?"魔王真身・星彈":"魔王真身・星骸君王"):(boss.phase===2?"石頭巨人・狂暴":MONSTERS[boss.type].name);
 $("bossHpFill").style.transform="scaleX("+clamp(boss.hp/boss.maxHp,0,1)+")";
 }else $("bossBar").classList.add("hidden");
 maybeSave();
 }
 
+
+/* ================= combo ================= */
+function comboGrade(n){return n>=35?"S":n>=20?"A":n>=12?"B":n>=6?"C":"D";}
+function registerCombo(){
+S.combo=(gt<S.comboUntil?S.combo:0)+1;
+S.comboUntil=gt+3;
+if(S.combo>S.comboBest)S.comboBest=S.combo;
+var miles=[[10,15,0],[20,30,2],[35,50,2],[50,80,4]];
+for(var i=0;i<miles.length;i++){
+if(S.combo===miles[i][0]){
+S.gems+=miles[i][1];
+if(miles[i][2])S.hearts=clamp(S.hearts+miles[i][2],0,S.maxHearts);
+floater(S.x,S.y-1.3,S.combo+" 連擊 "+comboGrade(S.combo)+"！寶石+"+miles[i][1],"#ffd60a",true);
+sfx("fanfare");burst(S.x,S.y-0.5,"#ffd60a",26,3.6,0.8,4);
+}
+}
+renderHUD();
+}
+function resetCombo(show){
+if(S.combo>=6&&show)floater(S.x,S.y-1.2,S.combo+" 連擊中斷","#ffb3c2");
+S.combo=0;S.comboUntil=0;
+}
 /* ================= dialogue ================= */
 var dialogue=null,typeTimer=null;
 function say(lines,onDone,choices,opts){
@@ -1739,6 +2064,25 @@ add("signCastle","看石碑",14,14);
 add("chestCastle","開寶箱",3,7);
 add("chestCastle2","開寶箱",20,10);
 if(flag("bossDefeated"))add("gem","拿回星光寶石",Math.floor(S.gemX||11),Math.floor(S.gemY||2));
+add("portalRuins","傳送門・第八章星空遺跡",19,14);
+}else if(S.map==="ruins"){
+add("portalBackCastle","傳送門・回魔王城",1,9);
+add("portalMagma",flag("ruinsKingDown")?"傳送門・第九章熔岩地心":"傳送門被遺跡守衛長封印",26,9);
+add("campfireRuins","營火休息（回復＋存檔）",4,8);
+add("signRuins","看星圖石碑",5,10);
+add("chestRuins","開寶箱",3,3);add("chestRuins2","開寶箱",24,3);add("chestRuins3","開寶箱",24,15);
+}else if(S.map==="magma"){
+add("portalBackRuins","傳送門・回星空遺跡",1,9);
+add("portalSky",flag("magmaDown")?"傳送門・第十章天界":"傳送門被熔岩巨像封印",26,9);
+add("campfireMagma","營火休息（回復＋存檔）",4,8);
+add("signMagma","看告示牌",5,10);
+add("chestMagma","開寶箱",3,3);add("chestMagma2","開寶箱",24,3);add("chestMagma3","開寶箱",24,16);
+}else if(S.map==="sky"){
+add("portalBackMagma","傳送門・回熔岩地心",1,8);
+add("campfireSky","營火休息（回復＋存檔）",4,13);
+add("signSky","看天界石碑",5,14);
+add("chestSky","開寶箱",3,3);add("chestSky2","開寶箱",20,3);
+if(flag("trueBossDown"))add("gemSky","拿起星核・真結局",Math.floor(S.gemX||18),Math.floor(S.gemY||8));
 }
 if(S.map==="world"){
 add("mini_archery","射箭打靶（小遊戲）",2,26);
@@ -1803,24 +2147,32 @@ S.gems-=15;S.hearts=clamp(S.hearts+6,0,S.maxHearts);sfx("heart");toast("回復 3
 function openChest(id){
 var pos={chestGrass:[14,8],chestForest:[27,21],chestCave:[2,6],
 chestLake:[24,3],chestLake2:[3,3],chestSnow:[3,3],chestSnow2:[24,15],
-chestCastle:[3,7],chestCastle2:[20,10]}[id];
+chestCastle:[3,7],chestCastle2:[20,10],
+chestRuins:[3,3],chestRuins2:[24,3],chestRuins3:[24,15],
+chestMagma:[3,3],chestMagma2:[24,3],chestMagma3:[24,16],
+chestSky:[3,3],chestSky2:[20,3]}[id];
 if(pos)setFlag("chest_"+S.map+"_"+pos[0]+"_"+pos[1]);
 if(flag(id)){say([sysSay("寶箱已經空了。")]);return;}
 setFlag(id);sfx("chest");playEmote("pickup",1.7,"★");
 burst(S.x,S.y-0.5,"#ffd60a",26,3,0.8,4);
 function heartUp(msg){
 say([sysSay(msg)],function(){
-S.maxHearts+=2;S.hearts=S.maxHearts;sfx("fanfare");renderHUD();});
+S.baseMaxHearts=(S.baseMaxHearts||S.maxHearts)+2;applyGearStats();S.hearts=S.maxHearts;sfx("fanfare");renderHUD();});
+}
+function gearChest(gearId,msg){
+giveGear(gearId,true);
+say([sysSay(msg),{name:"小星",text:"按右上角「裝備」就能換上，數值比較都寫在上面喔！"}],
+function(){renderHUD();});
 }
 if(id==="chestGrass"){
-S.weapon=Math.max(S.weapon,1);
+S.weapon=Math.max(S.weapon,1);giveGear("iron",true);equipGear("iron");
 say([sysSay("打開寶箱——拿到鐵劍！攻擊力提升，史萊姆一劍一隻。"),
 {name:"小星",text:"好耶！有鐵劍就能去森林找哥布林隊長了。"}],
 function(){renderHUD();});
 }else if(id==="chestForest"){
 heartUp("打開寶箱——愛心容器！最大愛心 +1，生命全回復。");
 }else if(id==="chestCave"){
-S.weapon=Math.max(S.weapon,2);
+S.weapon=Math.max(S.weapon,2);giveGear("starlight",true);equipGear("starlight");
 say([sysSay("打開寶箱——拿到星光劍！劍身閃著星光，旋風斬威力大增。"),
 {name:"小星",text:"這把劍沾著星光寶石的氣息……寶石一定被帶去更深的地方了。"}],
 function(){renderHUD();});
@@ -1835,13 +2187,30 @@ say([sysSay("打開寶箱——炸彈 +5、寶石 +40！雪地補給箱。")],fu
 }else if(id==="chestSnow2"){
 heartUp("打開隱藏寶箱——愛心容器！最大愛心 +1，生命全回復。");
 }else if(id==="chestCastle"){
-S.weapon=3;
+S.weapon=3;giveGear("starc",true);equipGear("starc");
 say([sysSay("打開寶箱——拿到星辰劍！傳說中以星辰碎片鍛造的劍，攻擊力大增。"),
 {name:"小星",text:"就是這把！拿著它，去把星光奪回來！"}],
 function(){renderHUD();});
 }else if(id==="chestCastle2"){
 S.gems+=100;S.hearts=S.maxHearts;
 say([sysSay("打開寶箱——寶石 +100，生命全回復！決戰前的補給。")],function(){renderHUD();});
+}else if(id==="chestRuins"){
+gearChest("heartpendant","打開寶箱——稀有飾品「愛心墜飾」！愛心上限 +1。");
+}else if(id==="chestRuins2"){
+gearChest("ruinblade","打開寶箱——史詩武器「遺跡星刃」！攻擊 5，暴擊率 +10%。");
+}else if(id==="chestRuins3"){
+S.gems+=150;gearChest("starring","寶藏島寶箱——寶石 +150，還有史詩飾品「星光戒指」！暴擊率 +12%。");
+}else if(id==="chestMagma"){
+gearChest("magmaarmor","打開寶箱——史詩防具「熔岩重鎧」！防禦 5，愛心上限 +2。");
+}else if(id==="chestMagma2"){
+gearChest("magmablade","打開寶箱——史詩武器「熔火大劍」！攻擊 6，暴擊率 +10%。");
+}else if(id==="chestMagma3"){
+S.gems+=180;S.bombs+=5;
+say([sysSay("打開寶箱——寶石 +180、炸彈 +5！熔岩地心的寶藏。")],function(){renderHUD();});
+}else if(id==="chestSky"){
+gearChest("skyarmor","打開寶箱——傳說防具「天界聖鎧」！防禦 6，愛心上限 +2，移速 +5%。");
+}else if(id==="chestSky2"){
+gearChest("skyblade","打開寶箱——傳說武器「天界星骸劍」！攻擊 7，暴擊率 +14%。決戰就靠它了！");
 }
 renderHUD();saveGame();
 }
@@ -1851,7 +2220,7 @@ function talkNPC(id){
 if(sideQuestTalk(id))return;
 if(id==="fisher"){
 if(flag("fisherDone")){
-say([{name:"漁夫阿海",text:"沼澤最近安靜多了，都是你的功勞。碎片收集得怎麼樣？（目前 "+shardCount()+"/12）",npc:true}]);
+say([{name:"漁夫阿海",text:"沼澤最近安靜多了，都是你的功勞。碎片收集得怎麼樣？（目前 "+shardCount()+"/"+SHARD_TOTAL+"）",npc:true}]);
 return;
 }
 if(!flag("fisherQuest")){
@@ -1898,6 +2267,39 @@ starSay("謝謝你，守衛先生。我們會把星光帶回去的。")
 return;
 }
 say([{name:"守衛之魂",text:"西邊寶箱裡有星辰劍，別忘了拿。星光與你同在。",npc:true}]);
+}
+if(id==="sage"){
+if(flag("ruinsGateOpen")&&!flag("sageReward")){
+setFlag("sageReward");giveGear("starring",true);
+say([{name:"星圖賢者",text:"星盤依序亮起……你解開了三百年的星圖。這枚星光戒指，送給你。",npc:true},
+starSay("暴擊率大提升！按右上角「裝備」戴上它。")],function(){saveGame();renderHUD();});
+return;
+}
+say([{name:"星圖賢者",text:"星空遺跡的星門，要依序踩亮星盤：① 北邊、② 南邊、③ 東邊。踩錯順序會熄滅重來。",npc:true},
+{name:"星圖賢者",text:"西南邊的星盤是傳送陣，通往寶藏島。星塵幽靈會瞬移，遺跡守衛的紅線是雷射預警——線出現就橫移！",npc:true},
+starSay("東邊寶箱有遺跡星刃，先拿再打守衛長喔。")]);
+return;
+}
+if(id==="forger"){
+say([{name:"鍛造師熔婆",text:"熔岩地心的岩漿會燙傷，踩移動石板過河，噴發紅圈出現就跑。裝備不夠強？老婆子這裡能用寶石兌換。",npc:true}],null,[
+{label:"看裝備／寶石兌換商店",sub:"目前寶石 "+S.gems,cls:"primary",run:function(){openEquip();}},
+{label:"買炸彈 ×3（20 寶石）",sub:"目前寶石 "+S.gems,disabled:S.gems<20,run:function(){
+S.gems-=20;S.bombs+=3;sfx("pickup");toast("買了炸彈 ×3！");saveGame();renderHUD();}},
+{label:"喝熔岩湯（15 寶石，回復 3 心）",disabled:S.gems<15||S.hearts>=S.maxHearts,run:function(){
+S.gems-=15;S.hearts=clamp(S.hearts+6,0,S.maxHearts);sfx("heart");toast("回復 3 顆愛心！");saveGame();renderHUD();}},
+{label:"先不用，繼續前進",run:function(){}}]);
+return;
+}
+if(id==="keeper"){
+S.hearts=S.maxHearts;S.stamina=100;sfx("heart");
+if(flag("trueBossDown")){
+say([{name:"天界守門人",text:"星骸君王倒下了……星核就在競技場中央，拿起它，迎接真結局吧。",npc:true}]);
+}else{
+say([{name:"天界守門人",text:"勇者，我先幫你回復。東邊競技場就是魔王真身・星骸君王——石頭巨人只是牠的影子。",npc:true},
+{name:"天界守門人",text:"牠會召喚、放星彈彈幕，血少時狂暴。北邊兩個寶箱有天界聖鎧與星骸劍，配好裝備再上。翻滾中按劍是突進斬！",npc:true},
+starSay("最後一戰了，我們一起把星光帶回家！")],function(){saveGame();renderHUD();});
+}
+return;
 }
 }
 /* ================= side quests =================
@@ -2727,7 +3129,13 @@ castle:[villainSay("呵呵呵……小勇者，你竟然追到魔王城來了。
 starSay("星光寶石就在大門後面！我們一路走來，就是為了這一刻。"),
 {name:"小星",text:"先拿西邊寶箱的星辰劍，在營火休息存檔，再開門決戰！"}],
 cave:[starSay("星光洞窟……寶石的氣息比之前更淡了，巨人應該已經離開這裡。"),
-{name:"小星",text:"推石塊壓機關、炸開裂牆，穿過深處的傳送門追上去！"}]
+{name:"小星",text:"推石塊壓機關、炸開裂牆，穿過深處的傳送門追上去！"}],
+ruins:[starSay("哇……漂浮島！這裡是第八章・星空遺跡，星光的源頭就在前方。"),
+{name:"小星",text:"依序踩星盤 ①→②→③ 開星門。營火旁的賢者知道更多，先去打聽吧！"}],
+magma:[starSay("好熱好熱！第九章・熔岩地心，岩漿河擋住了去路。"),
+{name:"小星",text:"踩移動石板過河，噴發紅圈出現就躲開。熔岩史萊姆會分裂，旋風斬清場！"}],
+sky:[starSay("雲端之上……第十章・天界。魔王真身就在東邊競技場。"),
+{name:"小星",text:"先在營火休息、找守門人回復，北邊寶箱有傳說裝備。配好裝備，我們上！"}]
 };
 function showChapterBanner(){
 var c=chapterInfo();
@@ -2737,12 +3145,12 @@ var b=$("chapterBanner");
 b.classList.remove("hidden");
 b.style.animation="none";void b.offsetWidth;b.style.animation="";
 clearTimeout(showChapterBanner._t);
-showChapterBanner._t=setTimeout(function(){b.classList.add("hidden");},2800);
+showChapterBanner._t=setTimeout(function(){b.classList.add("hidden");},2100);
 }
 function enterMap(map,x,y,dir,face,msg){
 placePlayer(map,x,y);S.dir=dir;S.face=face;
 S.bossActive=false;bossMusic=false;
-projectiles=[];clouds=[];bombs=[];
+projectiles=[];clouds=[];bombs=[];hazards=[];resetCombo(false);
 camPos=null;
 if(msg)toast(msg);
 var seenKey="seen_"+map;
@@ -2806,7 +3214,7 @@ if(id.indexOf("npc_")===0){talkNPC(id.slice(4));return;}
 if(id.indexOf("shard_")===0){
 setFlag(id);sfx("fanfare");playEmote("pickup",1.5,"★");
 burst(S.x,S.y,"#8ec5ff",26,3.4,0.8,4);
-toast("星光碎片 "+shardCount()+" / 12！"+(shardCount()>=12?"全部收集完成，傳說勇者的證明！":"小星感覺星光變亮了一點。"));
+toast("星光碎片 "+shardCount()+" / "+SHARD_TOTAL+"！"+(shardCount()>=SHARD_TOTAL?"全部收集完成，傳說勇者的證明！":"小星感覺星光變亮了一點。"));
 saveGame();renderHUD();return;
 }
 if(id==="campfireLake")return restCampfire(4,8);
@@ -2860,11 +3268,34 @@ toast("石塊回到原位。站到石塊南邊，往北推到機關上。");
 return;
 }
 if(id==="gem")return finishGame();
+if(id==="gemSky")return finishGame(true);
+if(id==="campfireRuins")return restCampfire(4,8);
+if(id==="campfireMagma")return restCampfire(4,8);
+if(id==="campfireSky")return restCampfire(4,13);
+if(id==="signRuins"){say([sysSay("星圖石碑：『星盤依序 ①北 ②南 ③東，星門自開。西南星盤通寶藏島。雷射紅線出現，橫移避之。』")]);return;}
+if(id==="signMagma"){say([sysSay("告示牌：『岩漿燙傷，踩移動石板過河。噴發紅圈是預警，圈滿就爆。熔岩史萊姆會分裂！』")]);return;}
+if(id==="signSky"){say([sysSay("天界石碑：『星骸君王三階段：召喚、星彈、狂暴。翻滾中按劍＝突進斬，連擊不斷有獎勵。』")]);return;}
+if(id.indexOf("chestRuins")===0||id.indexOf("chestMagma")===0||id.indexOf("chestSky")===0)return openChest(id);
+if(id==="portalRuins"){enterMap("ruins",2.5,9.5,"right",0,"穿過傳送門——第八章・星空遺跡。");return;}
+if(id==="portalBackCastle"){enterMap("castle",18.5,14.5,"left",Math.PI,"回到魔王城。");return;}
+if(id==="portalMagma"){
+if(!flag("ruinsKingDown")){sfx("block");say([sysSay("傳送門被遺跡守衛長封印著。先踩星盤開星門，打倒東邊的守衛長！")]);return;}
+enterMap("magma",2.5,9.5,"right",0,"穿過傳送門——第九章・熔岩地心，熱浪撲面。");return;
+}
+if(id==="portalBackRuins"){enterMap("ruins",24.5,9.5,"left",Math.PI,"回到星空遺跡。");return;}
+if(id==="portalSky"){
+if(!flag("magmaDown")){sfx("block");say([sysSay("傳送門被熔岩巨像封印著。打倒東邊的熔岩巨像！")]);return;}
+enterMap("sky",2.5,8.5,"right",0,"穿過傳送門——第十章・天界，雲端競技場就在東邊。");return;
+}
+if(id==="portalBackMagma"){enterMap("magma",24.5,9.5,"left",Math.PI,"回到熔岩地心。");return;}
 }
 
 /* ================= combat ================= */
 function hurtPlayer(dmg,fromX,fromY){
 if(!playing||dialogue||isInvuln()||S.hearts<=0)return false;
+var defRed=Math.floor(gearStats().def/2);
+if(dmg>1)dmg=Math.max(1,dmg-defRed);
+resetCombo(true);
 S.hearts-=dmg;
 S.invulnUntil=gt+1.1;
 var a=Math.atan2(S.y-fromY,S.x-fromX);
@@ -2908,21 +3339,34 @@ if(!flag("hintShield")){setFlag("hintShield");toast("骷髏兵的盾擋住正面
 return;
 }
 }
+var crit=false;
+if(source==="sword"||source==="spin"||source==="dash"){
+registerCombo();
+if(Math.random()*100<5+gearStats().crit){crit=true;dmg*=2;}
+}
 m.hp-=dmg;m.flashUntil=gt+0.14;m.stunUntil=gt+(base.boss?0.12:0.28);
+if(crit){
+sfx("crit");burst(m.x,m.y-0.4,"#ffd60a",22,4.4,0.6,5);
+floater(m.x,m.y-1.45,"暴擊！","#ffd60a",true);
+}
+if(m.type==="treasuregoblin"&&m.hp>0){
+spawnDrop("gem",m.x,m.y,5);spawnDrop("gem",m.x,m.y,1);
+floater(m.x,m.y-1.2,"寶石掉出來了！","#8ff5b8",true);
+}
 var kb=base.boss?0.7:(source==="spin"?6.5:4.2);
 m.vx+=Math.cos(angle)*kb;m.vy+=Math.sin(angle)*kb;
 burst(m.x,m.y,base.boss?"#ffb3c2":"#ffffff",12,3.2,0.45,4);
-floater(m.x+rand(-0.2,0.2),m.y-0.9,String(dmg),dmg>=3?"#ffd60a":"#fff",dmg>=3);
-sfx("hit");hitstop(base.boss?35:55);addShake(base.boss?3:2);
+floater(m.x+rand(-0.2,0.2),m.y-0.9,String(dmg),crit?"#ffd60a":(dmg>=3?"#ffd60a":"#fff"),crit||dmg>=3);
+sfx("hit");hitstop(crit?80:(base.boss?35:55));addShake(crit?5:(base.boss?3:2));
 dex[m.type]=true;
-if(m.type==="golem"){S.bossActive=true;bossMusic=true;renderHUD();}
+if(m.type==="golem"||m.type==="trueboss"){S.bossActive=true;bossMusic=true;renderHUD();}
 if(m.hp<=0)killMonster(m);
-else if(m.type==="golem")checkBossPhase(m);
+else if(m.type==="golem"||m.type==="trueboss")checkBossPhase(m);
 if(m.type==="slimeking"&&!m.summonedMinions&&m.hp<=m.maxHp/2){
 m.summonedMinions=true;sfx("roar");
 toast("史萊姆王召喚了小史萊姆！用旋風斬一次掃掉。");
 [-1.6,1.6].forEach(function(off){
-var sm=makeMonster("slime","lake",Math.floor(m.x+off),Math.floor(m.y)+1);
+var sm=makeMonster("slime","lake",Math.floor(m.x+off),Math.floor(m.y)+1,true);
 sm.summoned=true;sm.seen=true;resolveMonsterOverlap(sm);S.monsters.push(sm);
 burst(sm.x,sm.y,"#8ff5b8",14,3,0.5,4);
 });
@@ -2934,6 +3378,30 @@ var base=MONSTERS[m.type];
 burst(m.x,m.y,"#8ff5b8",26,3.6,0.7,5);
 burst(m.x,m.y,"#ffffff",14,2.6,0.5,4);
 sfx("hit");tone(880,.16,"square",.03,.05);tone(1174,.2,"square",.03,.14);
+if(m.type==="treasuregoblin"){
+var bobT=Math.sin(time/220)*2.4;
+ctx.fillStyle="#8a5a24";ctx.beginPath();ctx.arc(x+17,y-16+bobT,11,0,7);ctx.fill();
+ctx.fillStyle="#ffd60a";ctx.beginPath();ctx.arc(x+13,y-22+bobT,4.6,0,7);ctx.arc(x+20,y-20+bobT,4,0,7);ctx.fill();
+ctx.fillStyle="#c0392b";ctx.font="900 12px sans-serif";ctx.textAlign="center";
+ctx.fillText("$",x+17,y-12+bobT);ctx.textAlign="left";
+}
+if((m.type==="ruinguard"||m.type==="ruinguardking")&&(m.state==="laserWarn"||gt<m.beamUntil)){
+var firing=gt<m.beamUntil;
+var la=firing?m.beamAng:m.laserAng;
+var lx2=x+Math.cos(la)*6.5*TILE,ly2=y+Math.sin(la)*6.5*TILE;
+ctx.save();
+ctx.strokeStyle=firing?"#ffffff":"rgba(255,65,108,.85)";
+ctx.lineWidth=firing?7:2.6;ctx.lineCap="round";
+if(!firing)ctx.setLineDash([8,7]);
+ctx.beginPath();ctx.moveTo(x,y-8);ctx.lineTo(lx2,ly2-8);ctx.stroke();
+if(firing){
+ctx.strokeStyle="rgba(255,65,108,.85)";ctx.lineWidth=13;
+ctx.beginPath();ctx.moveTo(x,y-8);ctx.lineTo(lx2,ly2-8);ctx.stroke();
+glowDot(ctx,x,y-8,30,"rgba(255,65,108,.95)",0.8);
+}
+ctx.restore();ctx.setLineDash([]);ctx.lineCap="butt";
+if(!firing)warnMark(x,y,time);
+}
 if(m.type==="captain"){
 spawnDrop("key",m.x,m.y);
 spawnDrop("gem",m.x,m.y,5);
@@ -2957,16 +3425,76 @@ setFlag("bossDefeated");S.bossActive=false;bossMusic=false;
 S.gemX=m.x;S.gemY=Math.max(1.6,m.y-0.6);
 addShake(10);hitstop(120);sfx("boom");sfx("fanfare");
 burst(m.x,m.y,"#8ec5ff",50,5,1.1,5);
-toast("石頭巨人倒下了！星光寶石就在前方，過去拿回它！");
+spawnGearDrop(m.x,m.y,"starring");
+say([starSay("石頭巨人倒下了！但星光的源頭還在更深處——東南邊傳送門通往第八章星空遺跡，魔王真身在等我們。"),
+starSay("想先回村莊也行，拿星光寶石就能結算；之後還能從結算頁繼續第八章！")],
+function(){saveGame();renderHUD();});
+}else if(m.type==="ruinguardking"){
+setFlag("ruinsKingDown");sfx("fanfare");addShake(7);
+spawnDrop("heartContainer",m.x,m.y);spawnGearDrop(m.x,m.y,"ruinblade");
+say([starSay("遺跡守衛長倒下了！熔岩傳送門的封印解開了，第九章在等我們。")],
+function(){saveGame();renderHUD();});
+}else if(m.type==="magmagolem"){
+setFlag("magmaDown");sfx("fanfare");addShake(7);
+spawnDrop("heartContainer",m.x,m.y);spawnGearDrop(m.x,m.y,"magmacore");
+say([starSay("熔岩巨像碎裂了！天界傳送門開啟——最後一章，魔王真身就在雲端競技場。")],
+function(){saveGame();renderHUD();});
+}else if(m.type==="trueboss"){
+setFlag("trueBossDown");S.bossActive=false;bossMusic=false;
+S.gemX=m.x;S.gemY=m.y;
+addShake(12);hitstop(140);sfx("boom");sfx("fanfare");
+burst(m.x,m.y,"#ffe97a",70,5.6,1.3,6);
+spawnGearDrop(m.x,m.y,"skyfeather");spawnDrop("heart",m.x,m.y);
+say([{name:"魔王真身",text:"不可能……星光……竟然回來了……",npc:true,mood:"angry"},
+starSay("我們做到了！星核就在前方，拿起它，迎接真結局！")],
+function(){saveGame();renderHUD();});
+}else if(m.type==="treasuregoblin"){
+spawnGearDrop(m.x,m.y);
+spawnDrop("gem",m.x,m.y,5);spawnDrop("gem",m.x,m.y,5);
+toast("打倒寶藏哥布林！裝備和寶石大爆發！");
+m.respawnAt=0;
 }else{
+if(m.type==="lavaslime"&&!m.summoned){
+[-0.8,0.8].forEach(function(off){
+var sm=makeMonster("lavaslime",m.map,Math.floor(m.x+off),Math.floor(m.y),true);
+sm.maxHp=6;sm.hp=6;sm.summoned=true;sm.seen=true;resolveMonsterOverlap(sm);
+S.monsters.push(sm);burst(sm.x,sm.y,"#ff8a5c",14,3,0.5,4);
+});
+toast("熔岩史萊姆分裂了！旋風斬一次清掉。");
+}
+if(m.elite){
+spawnGearDrop(m.x,m.y);
+spawnDrop("gem",m.x,m.y,5);
+floater(m.x,m.y-1.2,"精英怪掉落裝備！","#ffd60a",true);
+}else if(Math.random()<0.06){
+spawnGearDrop(m.x,m.y);
+}
 rollDrop(m.x,m.y,0.78);
 if(Math.random()<0.3)spawnDrop("gem",m.x,m.y,1);
-m.respawnAt=gt+50;
+m.respawnAt=m.summoned?0:gt+50;
 }
 if(S.kills===3&&!flag("hintCharge")){setFlag("hintCharge");toast("小技巧：長按「劍」蓄力，放開就是範圍旋風斬！");}
 renderHUD();
 }
 function checkBossPhase(m){
+if(m.type==="trueboss"){
+var frac=m.hp/m.maxHp;
+if(m.phase===1&&frac<=0.66){
+m.phase=2;sfx("roar");addShake(8);
+burst(m.x,m.y,"#c77dff",40,4.4,0.9,5);
+floater(m.x,m.y-1.6,"星彈彈幕！","#c77dff",true);
+toast("魔王真身第二階段：星彈彈幕！看準空隙翻滾穿過去。");
+renderHUD();return;
+}
+if(m.phase===2&&frac<=0.33){
+m.phase=3;sfx("roar");addShake(10);
+burst(m.x,m.y,"#ff416c",50,5,1,6);
+floater(m.x,m.y-1.6,"狂暴！","#ff416c",true);
+toast("魔王真身狂暴：速度與彈幕全開，撐住！");
+renderHUD();return;
+}
+return;
+}
 if(m.phase===1&&m.hp<=m.maxHp/2){
 m.phase=2;sfx("roar");addShake(8);
 burst(m.x,m.y,"#ff416c",34,4,0.8,5);
@@ -2988,9 +3516,9 @@ burst(p.x,p.y,"#c98d4b",16,3,0.55,4);
 sfx("pot");
 rollDrop(p.x,p.y,0.72);
 }
-function swingHitCheck(spin){
-var range=spin?2.0:1.45;
-var dmg=swordDmg()+(spin?1:0);
+function swingHitCheck(spin,source){
+var range=spin?2.0:(source==="dash"?1.75:1.45);
+var dmg=swordDmg()+(spin?1:0)+(source==="dash"?1:0);
 var hitAny=false;
 S.monsters.forEach(function(m){
 if(!m.alive||m.map!==S.map)return;
@@ -2999,7 +3527,7 @@ var reach=range+((MONSTERS[m.type].boss||MONSTERS[m.type].mini)?0.55:0.25);
 if(d>reach)return;
 var a=Math.atan2(m.y-S.y,m.x-S.x);
 if(!spin&&Math.abs(angDiff(a,S.face))>1.15)return;
-damageMonster(m,dmg,a,spin?"spin":"sword");
+damageMonster(m,dmg,a,spin?"spin":(source||"sword"));
 hitAny=true;
 });
 /* cut grass / bushes in arc */
@@ -3041,9 +3569,25 @@ S.swing={t:0,dur:0.2,spin:false,alt:S.swingAlt,face:S.face};
 sfx("swing");
 swingHitCheck(false);
 }
+function doDashSlash(){
+if(gt<S.dashCdUntil)return;
+S.dashCdUntil=gt+0.55;
+S.dashUntil=gt+0.26;
+S.rollUntil=Math.max(S.rollUntil,gt+0.24);
+S.invulnUntil=Math.max(S.invulnUntil,gt+0.3);
+S.face=Math.atan2(S.rollDy,S.rollDx);
+S.swing={t:0,dur:0.28,spin:false,dash:true,alt:S.swingAlt*=-1,face:S.face};
+S.attackCdUntil=gt+0.34;
+sfx("dash");addShake(3);
+burst(S.x,S.y,"#8ff5b8",20,4.2,0.45,4);
+floater(S.x,S.y-1.1,"突進斬！","#8ff5b8",true);
+swingHitCheck(false,"dash");
+renderHUD();
+}
 function startCharge(){
 if(!playing||dialogue)return;
 cancelRest();
+if(isRolling()){doDashSlash();return;}
 startSwing();
 S.charging=true;S.chargeStart=gt;S.chargedReady=false;
 }
@@ -3155,16 +3699,22 @@ function enemyContact(m){
 var base=MONSTERS[m.type];
 var r=base.boss?0.95:(base.mini?0.88:0.62);
 if(dist(m.x,m.y,S.x,S.y)<r)
-hurtPlayer(base.dmg,m.x,m.y);
+hurtPlayer(monsterDmg(m),m.x,m.y);
 }
 function updateMonster(m,dt){
 var base=MONSTERS[m.type];
 if(!m.alive){
 if(m.respawnAt&&gt>m.respawnAt&&dist(m.homeX,m.homeY,S.x,S.y)>6&&m.map===S.map){
-m.alive=true;m.hp=m.maxHp;m.x=m.homeX;m.y=m.homeY;m.state="idle";m.stateT=0;
+rollElite(m);m.alive=true;m.x=m.homeX;m.y=m.homeY;m.state="idle";m.stateT=0;m.phase=1;
 }else if(m.respawnAt&&gt>m.respawnAt&&m.map!==S.map){
-m.alive=true;m.hp=m.maxHp;m.x=m.homeX;m.y=m.homeY;
+rollElite(m);m.alive=true;m.x=m.homeX;m.y=m.homeY;m.phase=1;
 }
+return;
+}
+if(m.type==="treasuregoblin"&&m.bornAt&&gt-m.bornAt>26){
+m.alive=false;m.respawnAt=0;
+burst(m.x,m.y,"#ffd60a",24,3.6,0.7,4);sfx("teleport");
+toast("寶藏哥布林跑掉了……下次看到金色哥布林要追緊！");
 return;
 }
 if(m.map!==S.map)return;
@@ -3191,10 +3741,10 @@ m.vx*=Math.pow(0.001,dt);m.vy*=Math.pow(0.001,dt);
 if(gt<m.stunUntil){enemyContact(m);return;}
 m.attackCd-=dt;m.stateT-=dt;
 
-if(m.type==="slime"||m.type==="slimeking"){
+if(m.type==="slime"||m.type==="slimeking"||m.type==="lavaslime"){
 if(m.state==="idle"){
 m.face=toPlayer;
-if(m.stateT<=0){m.state="hop";m.stateT=0.42;var hopSp=m.type==="slimeking"?3.6:4.6;m.vx=Math.cos(toPlayer)*hopSp;m.vy=Math.sin(toPlayer)*hopSp;}
+if(m.stateT<=0){m.state="hop";m.stateT=0.42;var hopSp=m.type==="slimeking"?3.6:(m.type==="lavaslime"?4.0:4.6);m.vx=Math.cos(toPlayer)*hopSp;m.vy=Math.sin(toPlayer)*hopSp;}
 }else if(m.state==="hop"){
 if(m.stateT<=0){m.state="idle";m.stateT=rand(0.35,0.8);}
 }
@@ -3247,7 +3797,7 @@ if(m.state==="windup"){
 if(m.stateT<=0){
 m.state="idle";m.attackCd=rand(1.2,1.8);
 sfx("swing");
-if(d<1.55&&Math.abs(angDiff(toPlayer,m.face))<1.1)hurtPlayer(2,m.x,m.y);
+if(d<1.55&&Math.abs(angDiff(toPlayer,m.face))<1.1)hurtPlayer(monsterDmg(m),m.x,m.y);
 burst(m.x+Math.cos(m.face)*0.9,m.y+Math.sin(m.face)*0.9,"#e8ecf5",8,2.4,0.3,3);
 }
 }else{
@@ -3255,25 +3805,96 @@ if(d>1.25)moveMonster(m,Math.cos(m.face)*base.speed,Math.sin(m.face)*base.speed,
 else if(m.attackCd<=0){m.state="windup";m.stateT=0.5;}
 }
 }
-else if(m.type==="golem"||m.type==="frostgolem"){
+else if(m.type==="treasuregoblin"){
+m.face=toPlayer+Math.PI;
+var flee=toPlayer+Math.PI+Math.sin(gt*5+m.homeX)*0.55;
+moveMonster(m,Math.cos(flee)*base.speed,Math.sin(flee)*base.speed,dt);
+if(Math.random()<dt*2)burst(m.x,m.y-0.3,"#ffd60a",2,1.6,0.4,3);
+}
+else if(m.type==="starghost"){
+m.face=toPlayer;
+m.teleportCd-=dt;
+if(d>1.25)moveMonster(m,Math.cos(toPlayer)*base.speed,Math.sin(toPlayer)*base.speed,dt);
+if(m.teleportCd<=0&&d>1.6&&d<8){
+m.teleportCd=rand(2.2,3.2);
+burst(m.x,m.y,"#8ec5ff",20,3.2,0.55,4);sfx("teleport");
+var ta=rand(0,Math.PI*2);
+var spot=nearestValidSpot(m.map,S.x+Math.cos(ta)*2.1,S.y+Math.sin(ta)*2.1,true,2.5,false);
+if(spot){m.x=spot.x;m.y=spot.y;}
+burst(m.x,m.y,"#c77dff",20,3.2,0.55,4);
+floater(m.x,m.y-1,"瞬移！","#8ec5ff");
+}
+}
+else if(m.type==="ruinguard"||m.type==="ruinguardking"){
+m.face=toPlayer;
+if(m.state==="laserWarn"){
+m.laserAng+=clamp(angDiff(toPlayer,m.laserAng),-1.1*dt,1.1*dt);
+if(m.stateT<=0){
+m.state="idle";m.attackCd=m.type==="ruinguardking"?rand(1.7,2.3):rand(2.3,3);
+m.beamUntil=gt+0.2;m.beamAng=m.laserAng;
+sfx("laser");addShake(3);
+var pa=Math.atan2(S.y-m.y,S.x-m.x);
+if(d<6.5&&Math.abs(angDiff(pa,m.laserAng))<0.17&&!isRolling())
+hurtPlayer(monsterDmg(m),m.x,m.y);
+burst(m.x+Math.cos(m.laserAng)*3,m.y+Math.sin(m.laserAng)*3,"#ff416c",16,3.4,0.45,4);
+}
+}else{
+var wantG=3.6;
+if(d<wantG-0.8)moveMonster(m,-Math.cos(toPlayer)*base.speed,-Math.sin(toPlayer)*base.speed,dt);
+else if(d>wantG+1)moveMonster(m,Math.cos(toPlayer)*base.speed,Math.sin(toPlayer)*base.speed,dt);
+if(m.attackCd<=0&&d<6.5){
+m.state="laserWarn";m.stateT=m.type==="ruinguardking"?0.7:0.9;m.laserAng=toPlayer;
+sfx("throw");
+}
+}
+}
+else if(m.type==="firebat"){
+m.face=toPlayer;
+var strafeB=toPlayer+Math.PI/2;
+var approach=d>2.6?1:(d<1.7?-0.7:0.15);
+moveMonster(m,(Math.cos(toPlayer)*approach+Math.cos(strafeB)*Math.sin(gt*4+m.homeX)*0.8)*base.speed,
+(Math.sin(toPlayer)*approach+Math.sin(strafeB)*Math.sin(gt*4+m.homeX)*0.8)*base.speed,dt);
+if(m.attackCd<=0&&d<6){
+m.attackCd=rand(1.9,2.7);
+projectiles.push({map:m.map,x:m.x,y:m.y,vx:Math.cos(toPlayer)*5.2,vy:Math.sin(toPlayer)*5.2,t:0,kind:"fire",dmg:2});
+sfx("throw");
+}
+}
+else if(m.type==="golem"||m.type==="frostgolem"||m.type==="magmagolem"||m.type==="trueboss"){
 updateBoss(m,dt,d,toPlayer);
 }
 enemyContact(m);
 }
 function updateBoss(m,dt,d,toPlayer){
-var base=MONSTERS.golem;
-if(m.type==="frostgolem"){
+var base=MONSTERS[m.type];
+if(m.type==="frostgolem"||m.type==="magmagolem"){
 if(d>8.5)return;
 m.face=toPlayer;
 }else if(!S.bossActive){
-if(S.y<5.6&&S.map==="castle"){
+var awake=(m.type==="golem"&&S.y<5.6&&S.map==="castle")||(m.type==="trueboss"&&S.x>8.5&&S.map==="sky");
+if(awake){
 S.bossActive=true;bossMusic=true;sfx("roar");addShake(7);
-toast("石頭巨人醒了！看準紅圈，翻滾躲開砸地衝擊波！");
+toast(m.type==="trueboss"?"魔王真身・星骸君王現身！看準預警翻滾，連擊別斷！":"石頭巨人醒了！看準紅圈，翻滾躲開砸地衝擊波！");
 renderHUD();
 }else return;
 }
+if(m.type==="trueboss"){
+m.barrageCd-=dt;
+var barrageEvery=m.phase>=3?2.4:(m.phase===2?3.2:4.6);
+if(m.barrageCd<=0&&m.state!=="slamWindup"){
+m.barrageCd=barrageEvery;
+var nB=m.phase>=3?14:(m.phase===2?12:8);
+var offB=rand(0,Math.PI*2);
+for(var bi=0;bi<nB;bi++){
+var ba=offB+bi/nB*Math.PI*2;
+projectiles.push({map:m.map,x:m.x,y:m.y,vx:Math.cos(ba)*3.6,vy:Math.sin(ba)*3.6,t:0,kind:"orb",dmg:2});
+}
+sfx("laser");
+floater(m.x,m.y-1.7,"星彈！","#c77dff",true);
+}
+}
 m.face=toPlayer;
-var speed=base.speed*(m.phase===2?1.55:1);
+var speed=base.speed*(m.phase>=3?1.8:(m.phase===2?1.55:1));
 if(m.state==="slamWindup"){
 if(m.stateT<=0){
 m.state="idle";m.attackCd=m.phase===2?rand(1.4,2):rand(2.2,3);
@@ -3292,13 +3913,14 @@ if(m.stateT<=0){m.state="idle";m.attackCd=2;}
 return;
 }
 var hpFrac=m.hp/m.maxHp;
-var wantSummon=m.type==="golem"&&((m.summonStage===0&&hpFrac<0.72)||(m.summonStage===1&&hpFrac<0.38));
+var wantSummon=(m.type==="golem"||m.type==="magmagolem"||m.type==="trueboss")&&((m.summonStage===0&&hpFrac<0.72)||(m.summonStage===1&&hpFrac<0.38));
 if(wantSummon){
 m.summonStage++;m.state="summon";m.stateT=0.8;
 sfx("roar");addShake(6);
-toast("石頭巨人召喚了小怪！先清小怪，或用旋風斬一次掃掉。");
-[-1.8,1.8].forEach(function(off){
-var s=makeMonster("slime",m.map,Math.floor(m.x+off),Math.floor(m.y)+1);
+toast(MONSTERS[m.type].name+"召喚了小怪！先清小怪，或用旋風斬一次掃掉。");
+[-1.8,1.8].forEach(function(off,idx){
+var summonType=m.type==="magmagolem"?"lavaslime":(m.type==="trueboss"?(idx?"firebat":"starghost"):"slime");
+var s=makeMonster(summonType,m.map,Math.floor(m.x+off),Math.floor(m.y)+1,true);
 s.summoned=true;s.seen=true;resolveMonsterOverlap(s);
 S.monsters.push(s);
 burst(s.x,s.y,"#8ec5ff",16,3,0.6,4);
@@ -3405,6 +4027,24 @@ g.save();g.globalAlpha=alpha;g.globalCompositeOperation="lighter";
 g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.restore();
 }
 function drawBackdropTile(tx,ty,X,Y){
+if(S.map==="sky"){
+var sg=ctx.createLinearGradient(X,Y,X,Y+TILE);
+sg.addColorStop(0,"#8fd0f7");sg.addColorStop(1,"#d8f2ff");
+ctx.fillStyle=sg;ctx.fillRect(X,Y,TILE,TILE);
+ctx.fillStyle="rgba(255,255,255,.9)";
+ctx.beginPath();ctx.ellipse(X+16,Y+18+hash(tx,ty)%8,17,7,0,0,7);ctx.fill();
+return;
+}
+if(S.map==="magma"){
+R(ctx,X,Y,TILE,TILE,(tx+ty)%2?"#2a0f0c":"#331410");
+if(hash(tx,ty)%3===0)R(ctx,X+6,Y+10,14,5,"rgba(255,110,20,.55)");
+return;
+}
+if(S.map==="ruins"){
+R(ctx,X,Y,TILE,TILE,(tx+ty)%2?"#0d1230":"#11183d");
+if(hash(tx*3,ty*7)%4===0){ctx.fillStyle="#fff";ctx.fillRect(X+8+hash(tx,ty)%16,Y+7+hash(ty,tx)%17,2.4,2.4);}
+return;
+}
 if(S.map==="snow"){
 R(ctx,X,Y,TILE,TILE,(tx+ty)%2?"#dceefb":"#cfe6f7");
 if(hash(tx,ty)%3===0)R(ctx,X+5,Y+9,15,9,"#ffffff");
@@ -3436,7 +4076,33 @@ ctx.beginPath();ctx.arc(X+10,Y+1,5,0,7);ctx.fill();
 }
 }
 function groundBase(g,ch,tx,ty,X,Y){
-var cave=S.map==="cave"||S.map==="castle";
+var cave=S.map==="cave"||S.map==="castle"||S.map==="ruins";
+if(S.map==="sky"){
+var kg=g.createLinearGradient(X,Y,X,Y+TILE);
+kg.addColorStop(0,(tx+ty)%2?"#ffffff":"#eaf6ff");
+kg.addColorStop(1,(tx+ty)%2?"#d8ecfb":"#c9e2f5");
+g.fillStyle=kg;g.fillRect(X,Y,TILE,TILE);
+var kh=hash(tx*13+3,ty*17+7);
+g.fillStyle="rgba(255,255,255,.95)";
+g.beginPath();g.ellipse(X+9+kh%15,Y+11+kh%12,10,4.6,0.2,0,7);g.fill();
+g.fillStyle="rgba(150,200,240,.45)";
+g.beginPath();g.ellipse(X+12+kh%12,Y+24,9,3.4,0,0,7);g.fill();
+if(kh%9===0){g.fillStyle="rgba(255,214,10,.8)";g.fillRect(X+8+kh%16,Y+8+kh%14,3,3);}
+return;
+}
+if(S.map==="magma"){
+var mg2=g.createLinearGradient(X,Y,X+TILE,Y+TILE);
+mg2.addColorStop(0,(tx+ty)%2?"#4a2118":"#54271b");
+mg2.addColorStop(1,(tx+ty)%2?"#381812":"#40201a");
+g.fillStyle=mg2;g.fillRect(X,Y,TILE,TILE);
+g.strokeStyle="rgba(10,4,2,.6)";g.lineWidth=1.4;
+g.strokeRect(X+0.7,Y+0.7,TILE-1.4,TILE-1.4);
+var mh2=hash(tx*7+5,ty*11+3);
+if(mh2%4===0){g.strokeStyle="rgba(255,110,20,.75)";g.lineWidth=1.8;g.beginPath();
+g.moveTo(X+5,Y+26);g.lineTo(X+14,Y+17);g.lineTo(X+12,Y+8);g.stroke();}
+if(mh2%7===0){g.fillStyle="rgba(255,170,60,.8)";g.beginPath();g.arc(X+9+mh2%14,Y+10+mh2%12,2,0,7);g.fill();}
+return;
+}
 if(S.map==="snow"){
 var sg2=g.createLinearGradient(X,Y,X,Y+TILE);
 sg2.addColorStop(0,(tx+ty)%2?"#f2f9ff":"#e2f0fc");
@@ -3527,7 +4193,7 @@ if(dirs[d][1]===-1)g.fillRect(X,Y,TILE,5);
 if(forest){g.fillStyle="rgba(8,50,28,.14)";g.fillRect(X,Y,TILE,TILE);}
 }
 function drawTile(g,ch,tx,ty,X,Y,time){
-var cave=S.map==="cave"||S.map==="castle";
+var cave=S.map==="cave"||S.map==="castle"||S.map==="ruins"||S.map==="magma"||S.map==="sky";
 groundBase(g,ch,tx,ty,X,Y);
 if(ch===","){
 var fl=[["#ff8ac2",8,11],["#ffd60a",21,21],["#ffffff",15,7],["#c77dff",24,12]];
@@ -3575,6 +4241,17 @@ g.strokeStyle="rgba(255,214,10,.55)";g.lineWidth=1.8;
 g.strokeRect(X+3.4,Y+3.4,TILE-6.8,TILE-6.8);
 g.fillStyle="rgba(255,214,10,.5)";
 g.beginPath();g.moveTo(X+16,Y+9);g.lineTo(X+21,Y+16);g.lineTo(X+16,Y+23);g.lineTo(X+11,Y+16);g.closePath();g.fill();
+}
+else if(ch==="P"&&(S.map==="ruins"||S.map==="magma"||S.map==="sky")){
+var pp=g.createLinearGradient(X,Y,X+TILE,Y+TILE);
+if(S.map==="ruins"){pp.addColorStop(0,"#3d3480");pp.addColorStop(1,"#2c2560");}
+else if(S.map==="magma"){pp.addColorStop(0,"#6e3423");pp.addColorStop(1,"#4f2418");}
+else{pp.addColorStop(0,"#ffe9a8");pp.addColorStop(1,"#f5d67a");}
+g.fillStyle=pp;g.fillRect(X,Y,TILE,TILE);
+g.strokeStyle=S.map==="sky"?"rgba(184,134,11,.6)":"rgba(255,255,255,.35)";g.lineWidth=1.8;
+g.strokeRect(X+3.4,Y+3.4,TILE-6.8,TILE-6.8);
+g.fillStyle=S.map==="magma"?"rgba(255,170,60,.75)":(S.map==="sky"?"rgba(184,134,11,.65)":"rgba(190,220,255,.8)");
+g.beginPath();g.moveTo(X+16,Y+10);g.lineTo(X+20,Y+16);g.lineTo(X+16,Y+22);g.lineTo(X+12,Y+16);g.closePath();g.fill();
 }
 else if(ch==="P"&&S.map==="snow"){
 var sp=g.createLinearGradient(X,Y,X,Y+TILE);
@@ -3715,7 +4392,10 @@ g.beginPath();g.ellipse(X+10,Y+25,5,2.6,0.3,0,7);g.fill();
 else if(ch==="#"){
 if(cave){
 var wg3=g.createLinearGradient(X,Y,X,Y+TILE);
-wg3.addColorStop(0,"#332a55");wg3.addColorStop(1,"#1a1433");
+if(S.map==="magma"){wg3.addColorStop(0,"#5a2c1e");wg3.addColorStop(1,"#2a120c");}
+else if(S.map==="sky"){wg3.addColorStop(0,"#ffffff");wg3.addColorStop(1,"#bcd9ee");}
+else if(S.map==="ruins"){wg3.addColorStop(0,"#3d3480");wg3.addColorStop(1,"#1c1745");}
+else{wg3.addColorStop(0,"#332a55");wg3.addColorStop(1,"#1a1433");}
 g.fillStyle=wg3;g.fillRect(X,Y,TILE,TILE);
 var bh2=hash(tx*9+1,ty*7+2);
 g.strokeStyle="rgba(8,5,20,.7)";g.lineWidth=1.6;
@@ -3980,8 +4660,43 @@ var lg=g.createRadialGradient(X+19.5,Y+4,1,X+21.5,Y+6,6.5);
 lg.addColorStop(0,"#ffb3c2");lg.addColorStop(1,"#d61c4e");
 g.fillStyle=lg;g.beginPath();g.arc(X+21.5,Y+6,6,0,7);g.fill();
 }
+else if(ch==="M"){
+var lav=g.createLinearGradient(X,Y,X,Y+TILE);
+lav.addColorStop(0,"#ff8a1e");lav.addColorStop(0.55,"#f06423");lav.addColorStop(1,"#c21807");
+g.fillStyle=lav;g.fillRect(X,Y,TILE,TILE);
+for(var li2=0;li2<3;li2++){
+var lx=X+5+((hash(tx*7+li2,ty*11)%20)+time/60*(li2+1))%24;
+var ly=Y+7+li2*9+Math.sin(time/420+tx+li2*2)*2;
+g.fillStyle="rgba(255,214,10,.9)";
+g.beginPath();g.ellipse(lx,ly,5.4,2.6,0,0,7);g.fill();
 }
-var ANIM_TILES={"w":1,"~":1,"F":1,"c":1,"o":1,"B":1,"C":1,"H":1,"X":1};
+var bub=0.5+0.5*Math.sin(time/300+tx*2.3+ty*1.7);
+g.fillStyle="rgba(255,240,170,"+(0.35+bub*0.5)+")";
+g.beginPath();g.arc(X+9+hash(tx,ty)%15,Y+9+hash(ty,tx)%15,2.6+bub*2,0,7);g.fill();
+glowDot(g,X+16,Y+16,24,"rgba(255,110,20,.9)",0.32);
+}
+else if(ch==="1"||ch==="2"||ch==="3"){
+var num=+ch,done=flag("ruinsGateOpen")||(S.seqRuins||0)>=num;
+glowDot(g,X+16,Y+16,30,done?"rgba(61,220,110,.95)":"rgba(142,197,255,.95)",0.45+Math.sin(time/340+num)*0.14);
+g.fillStyle=done?"#14532d":"#2c2560";
+g.beginPath();g.arc(X+16,Y+16,13,0,7);g.fill();
+g.strokeStyle=done?"#3ddc6e":"#8ec5ff";g.lineWidth=2.6;g.stroke();
+g.fillStyle="#fff";g.font="900 16px sans-serif";g.textAlign="center";
+g.fillText(["①","②","③"][num-1],X+16,Y+22);g.textAlign="left";
+}
+else if(ch==="q"||ch==="Q"){
+glowDot(g,X+16,Y+16,34,"rgba(199,125,255,.95)",0.55+Math.sin(time/300)*0.15);
+g.strokeStyle="#c77dff";g.lineWidth=3.4;g.lineCap="round";
+for(var qi=0;qi<3;qi++){
+var qa=time/420+qi*2.1;
+g.beginPath();g.arc(X+16,Y+16,11-qi*3,qa,qa+2.2);g.stroke();
+}
+g.lineCap="butt";
+g.fillStyle="#fff";g.font="900 13px sans-serif";g.textAlign="center";
+g.fillText("✦",X+16,Y+21);g.textAlign="left";
+}
+}
+var ANIM_TILES={"w":1,"~":1,"F":1,"c":1,"o":1,"B":1,"C":1,"H":1,"X":1,"M":1,"1":1,"2":1,"3":1,"q":1,"Q":1};
 function buildTileCache(){
 var s=MAP_SIZE[S.map],SS=2;
 var cv=document.createElement("canvas");
@@ -4052,6 +4767,38 @@ ctx.beginPath();ctx.ellipse(x+7,y-11,5.4,2.8,-0.5,0,7);ctx.fill();
 ctx.fillStyle="rgba(255,255,255,.8)";
 ctx.beginPath();ctx.ellipse(x-3.6,y-1.6,3,1.9,-0.6,0,7);ctx.fill();
 }
+else if(d.type==="gear"){
+var gg2=GEAR_BY_ID[d.gearId]||GEAR[0];
+var rc=RARITY[gg2.rarity].color;
+glowDot(ctx,x,y,34,rc,0.65+Math.sin(time/260)*0.2);
+ctx.strokeStyle=rc;ctx.lineWidth=2.6;
+ctx.beginPath();ctx.arc(x,y+4,15+Math.sin(time/300)*2,0,7);ctx.stroke();
+if(gg2.slot==="weapon"){
+ctx.save();ctx.translate(x,y);ctx.rotate(-0.7);
+drawBlade(ctx,-14,30,S.weapon,gg2);
+ctx.restore();
+}else if(gg2.slot==="armor"){
+ctx.fillStyle=gg2.color;
+ctx.beginPath();
+ctx.moveTo(x-11,y-12);ctx.lineTo(x+11,y-12);ctx.lineTo(x+13,y+2);
+ctx.quadraticCurveTo(x+13,y+13,x,y+16);
+ctx.quadraticCurveTo(x-13,y+13,x-13,y+2);
+ctx.closePath();ctx.fill();
+ctx.strokeStyle="rgba(20,20,20,.6)";ctx.lineWidth=1.8;ctx.stroke();
+ctx.fillStyle="#ffd60a";ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fill();
+}else{
+ctx.strokeStyle=gg2.color;ctx.lineWidth=3.4;
+ctx.beginPath();ctx.arc(x,y-3,9,0,7);ctx.stroke();
+glowDot(ctx,x,y+9,16,rc,0.8);
+ctx.fillStyle=rc;ctx.beginPath();ctx.arc(x,y+9,5.4,0,7);ctx.fill();
+ctx.fillStyle="#fff";ctx.fillRect(x-1.6,y+5.4,3.2,3.2);
+}
+ctx.font="900 11px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+ctx.lineWidth=3.6;ctx.strokeStyle="rgba(12,20,14,.9)";ctx.lineJoin="round";
+ctx.strokeText(gg2.name,x,y+30);
+ctx.fillStyle=rc;ctx.fillText(gg2.name,x,y+30);
+ctx.textAlign="left";
+}
 else if(d.type==="key"){
 ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(time/340)*0.14);
 ctx.strokeStyle="#b8860b";ctx.lineWidth=7;
@@ -4084,7 +4831,9 @@ ctx.setTransform(canvas.width/VW*viewScale,0,0,canvas.height/VH*viewScale,0,0);
 var shx=shake?rand(-shake,shake):0,shy=shake?rand(-shake,shake):0;
 ctx.save();ctx.translate(shx,shy);
 var skyG=ctx.createLinearGradient(0,0,0,VH);
-if(S.map==="cave"){skyG.addColorStop(0,"#17122b");skyG.addColorStop(1,"#0d0920");}
+if(S.map==="cave"||S.map==="castle"||S.map==="ruins"){skyG.addColorStop(0,"#17122b");skyG.addColorStop(1,"#0d0920");}
+else if(S.map==="magma"){skyG.addColorStop(0,"#331410");skyG.addColorStop(1,"#1c0a08");}
+else if(S.map==="sky"){skyG.addColorStop(0,"#7ec8f7");skyG.addColorStop(1,"#d8f2ff");}
 else{skyG.addColorStop(0,"#2e7a3a");skyG.addColorStop(1,"#226332");}
 ctx.fillStyle=skyG;ctx.fillRect(-VW,-VH,VW*3,VH*3);
 var visW=VW/viewScale,visH=VH/viewScale;
@@ -4134,9 +4883,38 @@ ctx.beginPath();ctx.arc(x+Math.cos(a)*c.r*19,y+Math.sin(a)*c.r*13.4,12+Math.sin(
 }
 }
 });
+/* eruption hazards (magma) */
+hazards.forEach(function(h){
+if(h.map!==S.map)return;
+var hx=h.x*TILE-cam.x,hy=h.y*TILE-cam.y;
+var frac=clamp(h.t/h.warn,0,1);
+ctx.fillStyle="rgba(255,65,108,.20)";
+ctx.beginPath();ctx.arc(hx,hy,h.r*TILE,0,7);ctx.fill();
+ctx.strokeStyle="#ff416c";ctx.lineWidth=3;
+ctx.setLineDash([9,7]);ctx.lineDashOffset=-time/28;
+ctx.beginPath();ctx.arc(hx,hy,h.r*TILE,0,7);ctx.stroke();
+ctx.setLineDash([]);
+ctx.fillStyle="rgba(255,110,20,.55)";
+ctx.beginPath();ctx.arc(hx,hy,h.r*TILE*frac,0,7);ctx.fill();
+ctx.fillStyle="#fff";ctx.font="900 16px sans-serif";ctx.textAlign="center";
+ctx.fillText("!",hx,hy+6);ctx.textAlign="left";
+});
+/* moving slab over the lava river */
+if(S.map==="magma"){
+var px3=magmaPlatformX()*TILE-cam.x,py3=9.5*TILE-cam.y;
+softShadow(ctx,px3,py3+18,34,8,0.4);
+var slabG=ctx.createLinearGradient(px3-32,py3-16,px3+32,py3+16);
+slabG.addColorStop(0,"#8d97a5");slabG.addColorStop(1,"#4e5663");
+ctx.fillStyle=slabG;
+ctx.beginPath();ctx.roundRect(px3-32,py3-16,64,32,7);ctx.fill();
+ctx.strokeStyle="rgba(20,28,38,.7)";ctx.lineWidth=2.4;ctx.stroke();
+ctx.strokeStyle="rgba(255,255,255,.45)";ctx.lineWidth=1.8;
+ctx.beginPath();ctx.roundRect(px3-25,py3-10,50,20,5);ctx.stroke();
+glowDot(ctx,px3,py3,40,"rgba(255,170,60,.9)",0.3);
+}
 /* boss slam telegraph */
 S.monsters.forEach(function(m){
-if(m.type!=="golem"||!m.alive||m.state!=="slamWindup"||m.map!==S.map)return;
+if((m.type!=="golem"&&m.type!=="frostgolem"&&m.type!=="magmagolem"&&m.type!=="trueboss")||!m.alive||m.state!=="slamWindup"||m.map!==S.map)return;
 var x=m.slamX*TILE-cam.x,y=m.slamY*TILE-cam.y;
 var frac=1-clamp(m.stateT/0.85,0,1);
 ctx.fillStyle="rgba(255,65,108,.22)";
@@ -4181,7 +4959,8 @@ SHARDS.forEach(function(sh){
 if(sh.map===S.map&&!flag("shard_"+sh.id))list.push({y:sh.y+0.5,kind:"shard",sh:sh});});
 if(S.map==="cave")list.push({y:S.block.y+0.9,kind:"block"});
 S.monsters.forEach(function(m){if(m.alive&&m.map===S.map)list.push({y:m.y+0.5,kind:"monster",m:m});});
-if(flag("bossDefeated")&&S.map==="cave")list.push({y:(S.gemY||2)+0.5,kind:"gem"});
+if(flag("bossDefeated")&&S.map==="castle")list.push({y:(S.gemY||2)+0.5,kind:"gem"});
+if(flag("trueBossDown")&&S.map==="sky")list.push({y:(S.gemY||8)+0.5,kind:"gem"});
 list.push({y:S.y+0.5,kind:"player"});
 list.sort(function(a,b){return a.y-b.y;});
 list.forEach(function(d){
@@ -4273,6 +5052,15 @@ projectiles.forEach(function(p){
 if(p.map!==S.map)return;
 var x=p.x*TILE-cam.x,y=p.y*TILE-cam.y;
 var a=Math.atan2(p.vy,p.vx);
+if(p.kind==="fire"||p.kind==="orb"){
+var pc=p.kind==="fire"?"rgba(255,140,60,.95)":"rgba(199,125,255,.95)";
+glowDot(ctx,x,y,26,pc,0.75);
+var pg2=ctx.createRadialGradient(x-3,y-3,1,x,y,10);
+pg2.addColorStop(0,"#ffffff");pg2.addColorStop(0.45,p.kind==="fire"?"#ffb35c":"#e0aaff");
+pg2.addColorStop(1,p.kind==="fire"?"#e05244":"#8e2de2");
+ctx.fillStyle=pg2;ctx.beginPath();ctx.arc(x,y,8.6,0,7);ctx.fill();
+return;
+}
 ctx.save();ctx.translate(x,y);ctx.rotate(a);
 ctx.strokeStyle="rgba(255,255,255,.4)";ctx.lineWidth=3;ctx.lineCap="round";
 ctx.beginPath();ctx.moveTo(-24,0);ctx.lineTo(-13,0);ctx.stroke();ctx.lineCap="butt";
@@ -4317,7 +5105,7 @@ if(f.map!==S.map)return;
 var a=clamp(1-f.t/0.85,0,1);
 var pop=1+Math.max(0,0.32-f.t)*1.5;
 ctx.globalAlpha=a;
-ctx.font="900 "+Math.round((f.big?21:16)*pop)+"px 'Noto Sans TC',sans-serif";
+ctx.font="900 "+Math.round((f.big?18:14)*pop)+"px 'Noto Sans TC',sans-serif";
 ctx.textAlign="center";
 var x=f.x*TILE-cam.x,y=f.y*TILE-cam.y-f.t*46;
 ctx.lineWidth=4.4;ctx.strokeStyle="rgba(12,20,14,.9)";ctx.lineJoin="round";
@@ -4329,7 +5117,11 @@ ctx.globalAlpha=1;
 ctx.restore();
 ctx.setTransform(canvas.width/VW,0,0,canvas.height/VH,0,0);
 /* lighting grade */
-if(S.map==="cave"){
+if(S.map==="sky"){
+var sun2=ctx.createRadialGradient(VW*0.82,-VH*0.2,40,VW*0.82,-VH*0.2,Math.max(VW,VH)*1.05);
+sun2.addColorStop(0,"rgba(255,240,180,.28)");sun2.addColorStop(1,"rgba(255,240,180,0)");
+ctx.fillStyle=sun2;ctx.fillRect(0,0,VW,VH);
+}else if(S.map==="cave"||S.map==="ruins"||S.map==="magma"||S.map==="castle"){
 var pxp=S.x*TILE-cam.x,pyp=S.y*TILE-cam.y;
 var grad=ctx.createRadialGradient(pxp,pyp,Math.min(VW,VH)*0.3,pxp,pyp,Math.max(VW,VH)*0.74);
 grad.addColorStop(0,"rgba(0,0,0,0)");
@@ -4355,13 +5147,34 @@ var base=MONSTERS[m.type];
 var x=m.x*TILE-cam.x,y=m.y*TILE-cam.y;
 var scale=base.scale||(base.boss?4.7:3.1);
 var hop=0,squash=1,breathe=1+Math.sin(time/420+m.homeX*2.1)*0.025;
-if(m.type==="slime"||m.type==="slimeking"){
+if(m.type==="slime"||m.type==="slimeking"||m.type==="lavaslime"){
 if(m.state==="hop")hop=-9*Math.sin(clamp(1-m.stateT/0.42,0,1)*Math.PI);
 else squash=1+Math.sin(time/240+m.homeX)*0.07;
 }
 if((m.type==="wolf"||m.type==="frostwolf")&&m.state==="windup"){x+=rand(-2,2);y+=3;}
-if((m.type==="golem"||m.type==="frostgolem")&&m.state==="slamWindup")y-=6;
+if((m.type==="golem"||m.type==="frostgolem"||m.type==="magmagolem"||m.type==="trueboss")&&m.state==="slamWindup")y-=6;
 softShadow(ctx,x,y+16,base.boss||base.mini?24:14,base.boss||base.mini?7:5.4,0.36);
+if(m.elite){
+glowDot(ctx,x,y-4,44,"rgba(255,214,10,.95)",0.55);
+ctx.strokeStyle="#ffd60a";ctx.lineWidth=3.4;
+ctx.beginPath();ctx.ellipse(x,y+15,21,7.5,0,0,7);ctx.stroke();
+ctx.fillStyle="#ffd60a";ctx.font="900 12px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+ctx.lineWidth=3.4;ctx.strokeStyle="rgba(12,20,14,.9)";ctx.lineJoin="round";
+ctx.strokeText("★精英",x,y-scale*6-24);ctx.fillText("★精英",x,y-scale*6-24);
+ctx.textAlign="left";
+}
+if(m.type==="treasuregoblin")glowDot(ctx,x,y-6,42,"rgba(255,214,10,.95)",0.7);
+if(m.type==="starghost")glowDot(ctx,x,y-6,36,"rgba(142,197,255,.95)",0.5);
+if(m.type==="lavaslime"||m.type==="firebat"||m.type==="magmagolem")glowDot(ctx,x,y-6,38,"rgba(255,140,60,.95)",0.5);
+if(m.type==="trueboss"){
+ctx.fillStyle=m.phase>=3?"#ff416c":"#8e2de2";
+ctx.beginPath();
+ctx.moveTo(x-16,y-22);ctx.quadraticCurveTo(x-58,y-52+Math.sin(time/300)*6,x-66,y-8);
+ctx.quadraticCurveTo(x-40,y-14,x-16,y-2);ctx.closePath();ctx.fill();
+ctx.beginPath();
+ctx.moveTo(x+16,y-22);ctx.quadraticCurveTo(x+58,y-52+Math.cos(time/300)*6,x+66,y-8);
+ctx.quadraticCurveTo(x+40,y-14,x+16,y-2);ctx.closePath();ctx.fill();
+}
 if(base.boss||base.mini){
 glowDot(ctx,x,y-4,base.boss?58:46,m.phase===2?"rgba(255,65,108,.95)":"rgba(255,120,140,.9)",0.4);
 }
@@ -4402,12 +5215,13 @@ ctx.restore();
 if(m.state==="windup")warnMark(x,y,time);
 }
 if((m.type==="wolf"||m.type==="frostwolf")&&m.state==="windup")warnMark(x,y,time);
+if(m.type==="starghost"&&m.teleportCd<0.35)warnMark(x,y,time);
 if(m.type==="mushroom"&&m.attackCd<0.35&&dist(m.x,m.y,S.x,S.y)<2.6){
 glowDot(ctx,x,y-25,17,"rgba(199,125,255,.95)",0.7);
 ctx.fillStyle="rgba(199,125,255,.65)";
 ctx.beginPath();ctx.arc(x,y-25,8.4+Math.sin(time/60)*2,0,7);ctx.fill();
 }
-if((!base.boss&&m.hp<m.maxHp)||base.mini){
+if((!base.boss&&m.hp<m.maxHp)||base.mini||m.elite){
 var bw=base.mini?52:36,by=y-scale*6-16;
 ctx.fillStyle="rgba(8,16,10,.72)";
 ctx.beginPath();ctx.roundRect(x-bw/2-1.6,by-1.6,bw+3.2,8.2,4);ctx.fill();
@@ -4479,7 +5293,7 @@ ctx.strokeStyle="rgba(255,255,255,.92)";ctx.lineWidth=3.4;ctx.lineCap="round";
 ctx.beginPath();ctx.arc(0,0,47,Math.min(start,cur),Math.max(start,cur));ctx.stroke();
 ctx.lineCap="butt";
 ctx.rotate(cur);
-drawBlade(ctx,10,38,S.weapon);
+drawBlade(ctx,10,38,S.weapon,gearOf("weapon"));
 }
 ctx.restore();
 }
@@ -4508,6 +5322,23 @@ else if(emo.type==="heart")bob-=Math.sin(emo.p*Math.PI)*5;
 if(gt<S.invulnUntil&&!isRolling()&&Math.floor(time/110)%2===0)ctx.globalAlpha=0.42;
 ctx.save();ctx.translate(x,y+bob);ctx.rotate(tilt);ctx.scale(1,squashP);
 drawSprite(ctx,rows,-18.6,-22.6,3.1,S.dir==="left");
+var _armor=gearOf("armor");
+if(_armor&&_armor.id!=="cloth"){
+ctx.fillStyle=_armor.color;
+ctx.beginPath();
+ctx.moveTo(-13,-8);ctx.lineTo(13,-8);ctx.lineTo(11,9);ctx.lineTo(-11,9);ctx.closePath();ctx.fill();
+ctx.strokeStyle="rgba(20,20,20,.55)";ctx.lineWidth=1.8;ctx.stroke();
+ctx.fillStyle="rgba(255,255,255,.5)";ctx.fillRect(-13,-8,26,3.4);
+ctx.fillStyle="#ffd60a";ctx.beginPath();ctx.arc(0,0,3.6,0,7);ctx.fill();
+ctx.fillStyle=_armor.color;
+ctx.beginPath();ctx.arc(-14,-7,5.6,0,7);ctx.arc(14,-7,5.6,0,7);ctx.fill();
+ctx.strokeStyle="rgba(20,20,20,.55)";ctx.stroke();
+}
+var _acc=gearOf("accessory");
+if(_acc&&(_acc.rarity==="epic"||_acc.rarity==="legendary")){
+glowDot(ctx,0,-14,22,RARITY[_acc.rarity].color,0.5);
+ctx.fillStyle=_acc.color;ctx.beginPath();ctx.arc(0,-13,3.4,0,7);ctx.fill();
+}
 ctx.restore();
 ctx.globalAlpha=1;
 drawBlink(x,y+bob,time,0.7);
@@ -4543,13 +5374,15 @@ ctx.fillText("z Z",x+22,y-26+Math.sin(time/420)*2.4);ctx.textAlign="left";
 if(!S.swing&&!isRolling()){
 var hx=x+Math.cos(S.face)*17,hy=y+Math.sin(S.face)*11+3+bob*0.6;
 ctx.save();ctx.translate(hx,hy);ctx.rotate(S.face+0.72);
-drawBlade(ctx,0,27,S.weapon);
+drawBlade(ctx,0,27,S.weapon,gearOf("weapon"));
 ctx.restore();
 }
 }
-function drawBlade(g,ox,len,weapon){
+function drawBlade(g,ox,len,weapon,gear){
 var cols=weapon>=3?["#fff3b0","#ffd60a","#e08aff"]:weapon===2?["#ffffff","#bfe9ff","#5aa7e8"]:weapon===1?["#ffffff","#d6ddef","#8d97a5"]:["#e8c48a","#c98d4b","#8a5a24"];
-if(weapon>=2)glowDot(g,ox+len*0.62,0,len*0.72,weapon>=3?"rgba(255,214,10,.95)":"rgba(150,215,255,.95)",0.5);
+if(gear){cols=["#ffffff",gear.color,gear.color];len=len*(0.82+Math.min(7,gear.atk||1)*0.055);}
+if(weapon>=2||(gear&&(gear.rarity==="epic"||gear.rarity==="legendary")))
+glowDot(g,ox+len*0.62,0,len*0.72,gear?gear.color:"rgba(150,215,255,.95)",0.5);
 var bg=g.createLinearGradient(ox,-3.4,ox,3.4);
 bg.addColorStop(0,cols[0]);bg.addColorStop(0.52,cols[1]);bg.addColorStop(1,cols[2]);
 g.fillStyle=bg;
@@ -4572,7 +5405,9 @@ if(!S)return;
 var s=MAP_SIZE[S.map],sx=84/s.w,sy=60/s.h;
 g.setTransform(3,0,0,3,0,0);
 var bgm=g.createLinearGradient(0,0,0,60);
-if(S.map==="cave"||S.map==="castle"){bgm.addColorStop(0,"#2b2349");bgm.addColorStop(1,"#17122b");}
+if(S.map==="cave"||S.map==="castle"||S.map==="ruins"){bgm.addColorStop(0,"#2b2349");bgm.addColorStop(1,"#17122b");}
+else if(S.map==="magma"){bgm.addColorStop(0,"#54271b");bgm.addColorStop(1,"#2a120c");}
+else if(S.map==="sky"){bgm.addColorStop(0,"#bfe9ff");bgm.addColorStop(1,"#7ec8f7");}
 else if(S.map==="snow"){bgm.addColorStop(0,"#eaf6ff");bgm.addColorStop(1,"#bcd9ee");}
 else if(S.map==="lake"){bgm.addColorStop(0,"#3f9e8d");bgm.addColorStop(1,"#25685e");}
 else{bgm.addColorStop(0,"#3f9e4d");bgm.addColorStop(1,"#276f36");}
@@ -4588,6 +5423,10 @@ else if(c==="C")col="#ffd60a";
 else if(c==="w")col="#2e9e4f";
 else if(c==="B")col="#ffb020";
 else if(c==="F")col="#ff8a1e";
+else if(c==="M")col="#f06423";
+else if(c==="1"||c==="2"||c==="3")col="#8ec5ff";
+else if(c==="q"||c==="Q")col="#c77dff";
+else if(c==="G")col="#c77dff";
 if(col)R(g,xx*sx,yy*sy,Math.ceil(sx),Math.ceil(sy),col);
 }
 if(typeof SHARDS!=="undefined")SHARDS.forEach(function(sh){
@@ -4595,7 +5434,7 @@ if(sh.map===S.map&&!flag("shard_"+sh.id))R(g,sh.x*sx-1.2,sh.y*sy-1.2,2.4,2.4,"#8
 });
 S.monsters.forEach(function(m){
 if(m.alive&&m.map===S.map)
-R(g,m.x*sx-1.5,m.y*sy-1.5,3,3,(MONSTERS[m.type].boss||MONSTERS[m.type].mini||m.type==="captain")?"#ff416c":"#ffb3bf");
+R(g,m.x*sx-1.5,m.y*sy-1.5,3,3,(MONSTERS[m.type].boss||MONSTERS[m.type].mini||m.type==="captain")?"#ff416c":(m.elite||m.type==="treasuregoblin")?"#ffd60a":"#ffb3bf");
 });
 var aq=activeSideQuest();
 if(aq){
@@ -4735,6 +5574,9 @@ ArrowLeft:"left",KeyA:"left",ArrowRight:"right",KeyD:"right"
 };
 document.addEventListener("keydown",function(e){
 if(e.code==="KeyF"&&!e.repeat){e.preventDefault();toggleFullscreen();return;}
+if((e.code==="KeyI"||e.code==="KeyB")&&!e.repeat){e.preventDefault();if(equipOpen)closeEquip();else openEquip();return;}
+if(e.code==="Escape"&&equipOpen){e.preventDefault();closeEquip();return;}
+if(equipOpen)return;
 if(miniGame){
 e.preventDefault();
 if(e.repeat)return;
@@ -4832,13 +5674,14 @@ if(resting&&(v.x||v.y||gt>=restingUntil))cancelRest();
 else if(!resting&&heroEmote&&heroEmote.type==="sit"&&(v.x||v.y))cancelRest();
 S.moving=!!(v.x||v.y);
 if(isRolling()){
-movePlayerBy(S.rollDx*9.2*dt,S.rollDy*9.2*dt);
+var rollSp=(gt<S.dashUntil?12.4:9.2)*(1+gearStats().spd/200);
+movePlayerBy(S.rollDx*rollSp*dt,S.rollDy*rollSp*dt);
 if(Math.random()<0.5)burst(S.x,S.y+0.35,"#d9e8c9",1,0.7,0.35,3);
 }else if(S.moving){
 S.face=Math.atan2(v.y,v.x);
 if(Math.abs(v.x)>Math.abs(v.y))S.dir=v.x<0?"left":"right";
 else S.dir=v.y<0?"up":"down";
-var speed=S.charging?2.1:4.35;
+var speed=(S.charging?2.1:4.35)*(1+gearStats().spd/100);
 var mx=v.x*speed*dt,my=v.y*speed*dt;
 if(!canStand(S.map,S.x+mx,S.y)){
 if(Math.abs(v.x)>0.6)tryPushBlock(v.x>0?1:-1,0);
@@ -4854,7 +5697,7 @@ S.walkT+=dt;
 updateStuckWatch(dt,v);
 /* stamina regen */
 if(gt>S.staminaDelay&&S.stamina<100){
-S.stamina=clamp(S.stamina+38*dt,0,100);
+S.stamina=clamp(S.stamina+38*(1+gearStats().stam/100)*dt,0,100);
 renderHUD();
 }
 /* charge ready */
@@ -4876,8 +5719,117 @@ toast("回到山腳。營火在森林小路旁，可以回復存檔。");
 renderHUD();
 }
 /* gem walk-over */
-if(flag("bossDefeated")&&S.map==="cave"&&dist(S.x,S.y,S.gemX||10.5,S.gemY||2)<0.65)
+if(flag("bossDefeated")&&S.map==="castle"&&dist(S.x,S.y,S.gemX||11,S.gemY||2)<0.65)
 finishGame();
+if(flag("trueBossDown")&&S.map==="sky"&&dist(S.x,S.y,S.gemX||18,S.gemY||8)<0.7)
+finishGame(true);
+updateNewMapTiles(dt);
+}
+/* ---- ch.8-10 tile mechanics: star pads, warp, lava, moving slab ---- */
+var prevPlatX=null,hazardTimer=2,treasureTimer=38;
+function magmaPlatformX(){return 14.5+Math.sin(gt*0.55)*2.3;}
+function onMagmaPlatform(){
+return S.map==="magma"&&Math.abs(S.x-magmaPlatformX())<1.05&&Math.abs(S.y-9.5)<0.85;
+}
+function updateNewMapTiles(dt){
+if(S.map==="ruins"){
+var tx=Math.floor(S.x),ty=Math.floor(S.y);
+var ch=tileAt("ruins",tx,ty);
+if(ch==="1"||ch==="2"||ch==="3"){
+var key=tx+","+ty;
+if(S._lastPad!==key&&!flag("ruinsGateOpen")){
+S._lastPad=key;
+var num=+ch,expect=(S.seqRuins||0)+1;
+if(num===expect){
+S.seqRuins=num;sfx("switch");
+burst(tx+0.5,ty+0.5,"#3ddc6e",24,3.2,0.7,4);
+if(num>=3){
+setFlag("ruinsGateOpen");S.seqRuins=3;
+S.grids.ruins[9][18]="P";gridVersion++;
+sfx("unlock");addShake(5);
+toast("星盤全亮——星門打開了！東邊是遺跡守衛長。");
+}else toast("星盤 "+["①","②","③"][num-1]+" 亮起（"+num+" / 3），下一座是 "+["①","②","③"][num]+"。");
+}else{
+S.seqRuins=num===1?1:0;sfx("block");
+toast("順序不對，星盤熄滅了……從 ① 北邊星盤重新開始。");
+}
+saveGame();renderHUD();
+}
+}else S._lastPad=null;
+if((ch==="q"||ch==="Q")&&gt>S.warpCdUntil){
+S.warpCdUntil=gt+1.2;
+sfx("teleport");burst(S.x,S.y,"#c77dff",30,3.8,0.8,5);
+if(ch==="q")placePlayer("ruins",23.5,14.5);
+else placePlayer("ruins",4.5,15.5);
+burst(S.x,S.y,"#8ec5ff",30,3.8,0.8,5);
+toast(ch==="q"?"傳送到寶藏島！寶箱和碎片在這裡。":"傳送回遺跡西島。");
+renderHUD();updatePrompt();
+}
+}
+if(S.map==="magma"){
+var px=magmaPlatformX();
+if(prevPlatX!==null&&onMagmaPlatform()){
+movePlayerBy(px-prevPlatX,0);
+}
+prevPlatX=px;
+var onLava=tileAt("magma",Math.floor(S.x),Math.floor(S.y))==="M";
+if(onLava&&!onMagmaPlatform()&&!isRolling()&&gt>S.lavaCdUntil&&S.hearts>0){
+S.lavaCdUntil=gt+0.95;
+resetCombo(true);
+S.hearts-=1;
+S.invulnUntil=Math.max(S.invulnUntil,gt+0.45);
+burst(S.x,S.y,"#ff8a1e",18,3.4,0.55,5);
+floater(S.x,S.y-0.9,"岩漿燙傷 -0.5 ♥","#ff8a5c",true);
+sfx("hurt");addShake(4);
+if(!flag("hintLava")){setFlag("hintLava");toast("岩漿會持續燙傷！踩移動石板過河，或翻滾快速通過。");}
+renderHUD();
+if(S.hearts<=0)playerDie();
+}
+}else prevPlatX=null;
+}
+function updateHazards(dt){
+for(var i=hazards.length-1;i>=0;i--){
+var h=hazards[i];
+if(h.map!==S.map){hazards.splice(i,1);continue;}
+h.t+=dt;
+if(h.t>=h.warn){
+sfx("boom");addShake(6);
+burst(h.x,h.y,"#ff8a1e",36,5,0.75,6);
+burst(h.x,h.y,"#ffd60a",22,4,0.55,5);
+clouds.push({map:h.map,x:h.x,y:h.y,t:0,life:0.38,r:0.4,shockwave:true,hitDone:false});
+if(dist(h.x,h.y,S.x,S.y)<h.r&&!isRolling())hurtPlayer(2,h.x,h.y);
+hazards.splice(i,1);
+}
+}
+if(S.map==="magma"&&playing&&!dialogue){
+hazardTimer-=dt;
+if(hazardTimer<=0){
+hazardTimer=rand(2.4,3.6);
+var hx=clamp(S.x+rand(-3.4,3.4),1.5,MAGMA_W-1.5);
+var hy=clamp(S.y+rand(-2.8,2.8),1.5,MAGMA_H-1.5);
+hazards.push({map:"magma",x:hx,y:hy,t:0,warn:1.15,r:1.55});
+sfx("throw");
+}
+}
+}
+function updateTreasureGoblin(dt){
+if(!playing||dialogue)return;
+if(S.map==="sky")return;
+var exists=S.monsters.some(function(m){return m.alive&&m.type==="treasuregoblin";});
+if(exists)return;
+treasureTimer-=dt;
+if(treasureTimer>0)return;
+treasureTimer=rand(55,90);
+var a=rand(0,Math.PI*2);
+var spot=nearestValidSpot(S.map,S.x+Math.cos(a)*5,S.y+Math.sin(a)*4,true,3,false);
+if(!spot)return;
+var tg=makeMonster("treasuregoblin",S.map,Math.floor(spot.x),Math.floor(spot.y),true);
+tg.x=spot.x;tg.y=spot.y;tg.summoned=true;tg.seen=true;tg.bornAt=gt;
+S.monsters.push(tg);
+dex.treasuregoblin=true;
+sfx("fanfare");
+burst(tg.x,tg.y,"#ffd60a",30,3.8,0.8,5);
+toast("✦ 寶藏哥布林出現了！金色那隻，追上牠——打中掉寶石，打倒掉裝備！");
 }
 function updatePrompt(){
 var o=playing&&!dialogue?nearestObject():null;
@@ -4906,6 +5858,9 @@ separateMonstersFromPlayer();
 updateProjectiles(dt);
 updateClouds(dt);
 updateBombs(dt);
+updateHazards(dt);
+updateTreasureGoblin(dt);
+if(S.combo>0&&gt>S.comboUntil){resetCombo(false);renderHUD();}
 updateDrops(dt);
 particles.forEach(function(p){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=Math.pow(0.01,dt);p.vy=p.vy*Math.pow(0.01,dt)+3.5*dt;});
 particles=particles.filter(function(p){return p.t<p.life;});
@@ -4951,11 +5906,12 @@ var data={
 v:1,map:S.map,x:S.x,y:S.y,dir:S.dir,face:S.face,
 hearts:S.hearts,maxHearts:S.maxHearts,gems:S.gems,bombs:S.bombs,
 weapon:S.weapon,hasKey:S.hasKey,kills:S.kills,deaths:S.deaths,
+bag:S.bag,equip:S.equip,baseMaxHearts:S.baseMaxHearts,seqRuins:S.seqRuins||0,comboBest:S.comboBest||0,
 flags:S.flags,side:S.side,mini:S.mini,checkpoint:S.checkpoint,block:S.block,
 gemX:S.gemX,gemY:S.gemY,dex:dex,
 elapsed:startedAt?(Date.now()-startedAt)/1000:0,
 grids:{},monsters:S.monsters.filter(function(m){return !m.summoned;}).map(function(m){
-return{type:m.type,map:m.map,x:m.x,y:m.y,hp:m.hp,alive:m.alive,phase:m.phase,summonStage:m.summonStage};
+return{type:m.type,map:m.map,x:m.x,y:m.y,hp:m.hp,maxHp:m.maxHp,elite:!!m.elite,alive:m.alive,phase:m.phase,summonStage:m.summonStage};
 })
 };
 Object.keys(S.grids).forEach(function(k){
@@ -4979,7 +5935,11 @@ return d&&d.v===1?d:null;
 function restoreSave(d){
 S=newState();
 Object.keys(d.grids||{}).forEach(function(k){
-if(S.grids[k])S.grids[k]=d.grids[k].map(function(row){return row.split("");});
+if(!S.grids[k]||!Array.isArray(d.grids[k]))return;
+var size=MAP_SIZE[k];
+if(d.grids[k].length!==size.h)return;
+var ok=d.grids[k].every(function(row){return typeof row==="string"&&row.length===size.w;});
+if(ok)S.grids[k]=d.grids[k].map(function(row){return row.split("");});
 });
 S.map=d.map||"world";S.x=d.x;S.y=d.y;S.dir=d.dir||"down";S.face=d.face||Math.PI/2;
 S.hearts=d.hearts;S.maxHearts=d.maxHearts;S.gems=d.gems;S.bombs=d.bombs;
@@ -4987,16 +5947,42 @@ S.weapon=d.weapon;S.hasKey=!!d.hasKey;S.kills=d.kills;S.deaths=d.deaths;
 S.flags=d.flags||{};S.side=d.side||{};S.mini=d.mini||{fishing:0,archery:0,memory:0};
 S.checkpoint=d.checkpoint||{map:"world",x:6.5,y:26.8};
 S.block=d.block||{x:13,y:7};S.gemX=d.gemX;S.gemY=d.gemY;
+S.bag=Array.isArray(d.bag)?d.bag:null;
+S.equip=d.equip||null;
+S.baseMaxHearts=(typeof d.baseMaxHearts==="number")?d.baseMaxHearts:null;
+S.seqRuins=d.seqRuins||0;S.comboBest=d.comboBest||0;S.combo=0;S.comboUntil=0;
+ensureGearShape();
+if(S.baseMaxHearts===null)S.baseMaxHearts=Math.max(2,S.maxHearts-gearStats().hp);
+applyGearStats();
 dex=d.dex||{};
 if(d.monsters&&d.monsters.length){
 S.monsters=d.monsters.map(function(m){
 var mm=makeMonster(m.type,m.map,Math.floor(m.x),Math.floor(m.y));
-mm.x=m.x;mm.y=m.y;mm.hp=m.hp;mm.alive=m.alive;
+mm.x=m.x;mm.y=m.y;mm.alive=m.alive;
+mm.elite=!!m.elite;
+if(typeof m.maxHp==="number"&&m.maxHp>0)mm.maxHp=m.maxHp;
+else mm.maxHp=mm.elite?Math.ceil(MONSTERS[m.type].hp*2.2):MONSTERS[m.type].hp;
+mm.hp=clamp(typeof m.hp==="number"?m.hp:mm.maxHp,0,mm.maxHp);
 mm.phase=m.phase||1;mm.summonStage=m.summonStage||0;
 return mm;
 });
 }
-if(S.grids.castle)sanitizeCastleGrid(S.grids.castle);
+if(S.grids.castle){
+sanitizeCastleGrid(S.grids.castle);
+S.grids.castle[14][19]="C"; /* ch.8 portal exists in old saves too */
+}
+if(flag("ruinsGateOpen")&&S.grids.ruins)S.grids.ruins[9][18]="P";
+/* old saves have no ch.8-10 monsters: merge them in, keep everything else */
+["ruins","magma","sky"].forEach(function(mp){
+if(!S.monsters.some(function(m){return m.map===mp;})){
+spawnNewMonsters().filter(function(m){return m.map===mp;}).forEach(function(m){
+if(mp==="sky"&&flag("trueBossDown")&&m.type==="trueboss"){m.alive=false;m.hp=0;}
+if(mp==="magma"&&flag("magmaDown")&&m.type==="magmagolem"){m.alive=false;m.hp=0;}
+if(mp==="ruins"&&flag("ruinsKingDown")&&m.type==="ruinguardking"){m.alive=false;m.hp=0;}
+S.monsters.push(m);
+});
+}
+});
 /* Campfires are permanent fixtures: restore their tiles in case an old
    save's grid lost one, so the fire is visible, solid, and seatable. */
 CAMPFIRES.forEach(function(f){
@@ -5021,7 +6007,7 @@ if(loadSpot){S.x=loadSpot.x;S.y=loadSpot.y;}
 }
 S.monsters.forEach(function(m){resolveMonsterOverlap(m);});
 resetStuckTracker();
-gt=0;particles=[];floaters=[];projectiles=[];clouds=[];drops=[];bombs=[];
+gt=0;particles=[];floaters=[];projectiles=[];clouds=[];drops=[];bombs=[];hazards=[];
 shake=0;bossMusic=false;dialogue=null;camPos=null;gridVersion++;
 startedAt=Date.now()-(d.elapsed||0)*1000;
 }
@@ -5142,7 +6128,7 @@ drawSprite(g,SPRITES.playerDown,206,150,5.6,false);
 glowDot(g,300,150+Math.sin(t*3)*7,42,"rgba(255,240,170,.95)",0.85);
 drawSprite(g,SPRITES.fairy,282,126+Math.sin(t*3)*7,3,false);
 }},
-{dur:4.6,sub:"草原、森林、洞窟、湖畔沼澤、雪山……一路打到<b>魔王城</b>。這是一趟很長的冒險，進度會自動存檔。",
+{dur:4.6,sub:"草原、森林、洞窟、湖畔沼澤、雪山、魔王城……之後還有<b>星空遺跡、熔岩地心與天界決戰</b>。進度會自動存檔，裝備可以配裝。",
 draw:function(g,p,t){
 var sky=g.createLinearGradient(0,0,0,270);
 sky.addColorStop(0,"#7ec8f7");sky.addColorStop(1,"#d8f2ff");
@@ -5174,6 +6160,73 @@ glowDot(g,240,118,120,"rgba(255,214,10,.9)",0.55);
 drawSprite(g,SPRITES.sword,196,66,7.4,false);
 g.fillStyle="#ffffff";g.font="900 34px 'Noto Sans TC',sans-serif";g.textAlign="center";
 g.fillText("像素野外大冒險",240,222);
+g.textAlign="left";
+}}
+];
+}
+function trueEndingScenes(statsLine){
+return[
+{dur:4.4,sub:"星核在勇者手中亮起——<b>星骸君王</b>化作星塵，雲端競技場下起了光的雨。",
+draw:function(g,p,t){
+g.fillStyle="#0a1430";g.fillRect(0,0,480,270);
+cineStars(g,t,110,270);
+glowDot(g,240,120,60+p*220,"rgba(255,240,190,.98)",0.95);
+drawSprite(g,SPRITES.gem,214,84-p*24,4.4,false);
+for(var i=0;i<44;i++){
+var a=i*2.4+t*1.8,r=26+p*200*(0.4+(i%5)/6);
+g.fillStyle=i%2?"#ffe97a":"#bfe9ff";
+g.beginPath();g.arc(240+Math.cos(a)*r,124+Math.sin(a)*r*0.6,2.8,0,7);g.fill();
+}
+}},
+{dur:4.4,sub:"星光流過熔岩地心、星空遺跡、魔王城、雪山與沼澤——一路回到村莊，<b>每一盞燈都亮了</b>。",
+draw:function(g,p,t){
+var sky=g.createLinearGradient(0,0,0,270);
+sky.addColorStop(0,"#0a2a4a");sky.addColorStop(1,"#3d7ab8");
+g.fillStyle=sky;g.fillRect(0,0,480,270);
+cineStars(g,t,100,170);
+glowDot(g,240,70,100,"rgba(142,197,255,.95)",0.9);
+drawSprite(g,SPRITES.gem,222,42+Math.sin(t*2)*4,3,false);
+cineVillage(g,216,true);
+softShadow(g,120+p*220,240,34,8,0.4);
+drawSprite(g,SPRITES.playerDown,96+p*220,178,4.4,false);
+drawSprite(g,SPRITES.fairy,150+p*220,160+Math.sin(t*3)*6,2.6,false);
+}},
+{dur:4.8,sub:"小星坐在勇者肩上：「星光回來了，<b>而且比以前更亮</b>。」全村慶祝到天亮，故事要講一整個冬天——這次是十章的長篇。",
+draw:function(g,p,t){
+var sky=g.createLinearGradient(0,0,0,270);
+sky.addColorStop(0,"#101c3d");sky.addColorStop(1,"#274a7a");
+g.fillStyle=sky;g.fillRect(0,0,480,270);
+cineStars(g,t,80,150);
+for(var f=0;f<5;f++){
+var fx=60+f*92,fy=54+(f%2)*30,fp=(t*0.55+f*0.22)%1;
+for(var i=0;i<18;i++){
+var a=i/18*Math.PI*2,r=fp*44;
+g.globalAlpha=1-fp;
+g.fillStyle=["#ffd60a","#ff8ac2","#8ec5ff","#8ff5b8","#c77dff"][f];
+g.beginPath();g.arc(fx+Math.cos(a)*r,fy+Math.sin(a)*r,2.7,0,7);g.fill();
+}
+g.globalAlpha=1;
+}
+cineVillage(g,224,true);
+drawSprite(g,SPRITES.elder,130,176,4,false);
+drawSprite(g,SPRITES.playerDown,214,170,4.6,false);
+drawSprite(g,SPRITES.fairy,288,154+Math.sin(t*3)*6,2.9,false);
+drawSprite(g,SPRITES.sage,338,178,3.8,false);
+}},
+{dur:5.2,sub:"<b>— 真結局・完 —</b>　"+statsLine,
+draw:function(g,p,t){
+var sky=g.createLinearGradient(0,0,0,270);
+sky.addColorStop(0,"#0a1430");sky.addColorStop(1,"#274a7a");
+g.fillStyle=sky;g.fillRect(0,0,480,270);
+cineStars(g,t,90,270);
+var lines=["像素野外大冒險","十大章節・真結局","演出：勇者、小星、星圖賢者、鍛造師熔婆、天界守門人","特別感謝：打倒魔王真身的你"];
+g.textAlign="center";
+lines.forEach(function(line,i){
+var y=252-p*190+i*34;
+g.fillStyle=i===0?"#ffd60a":"#e8f5e2";
+g.font=(i===0?"900 30px":"700 16px")+" 'Noto Sans TC',sans-serif";
+g.fillText(line,240,y);
+});
 g.textAlign="left";
 }}
 ];
@@ -5272,7 +6325,7 @@ lastTs=ts;
    flames or inside an object is freed on the very next frame. A legal
    position is never touched. */
 resolvePlayerOverlap();
-if(playing&&!dialogue&&!miniGame&&performance.now()>=hitstopUntil)updateWorld(dt);
+if(playing&&!dialogue&&!miniGame&&!equipOpen&&performance.now()>=hitstopUntil)updateWorld(dt);
 else{
 particles.forEach(function(p){p.t+=dt;});
 particles=particles.filter(function(p){return p.t<p.life;});
@@ -5332,6 +6385,10 @@ startGame();
 });
 $("continueBtn").addEventListener("click",continueGame);
 $("replayBtn").addEventListener("click",startGame);
+$("continueChapterBtn").addEventListener("click",function(){
+beginPlay("繼續冒險——第八章・星空遺跡！");
+enterMap("ruins",2.5,9.5,"right",0,"穿過傳送門——第八章・星空遺跡。先找營火旁的賢者！");
+});
 
 var resultData=null;
 var resultPhotoFile=null,resultPhotoUrl=null,resultPhotoPromise=null;
@@ -5339,7 +6396,7 @@ function fmtTime(sec){
 var m=Math.floor(sec/60),s=Math.floor(sec%60);
 return m+" 分 "+(s<10?"0":"")+s+" 秒";
 }
-function finishGame(){
+function finishGame(trueEnding){
 if(!playing)return;
 playing=false;bossMusic=false;
 musicScene="ending";startMusic();
@@ -5348,11 +6405,17 @@ burst(S.x,S.y,"#8ec5ff",44,4.6,1,5);
 var elapsed=(Date.now()-startedAt)/1000;
 var dexCount=MONSTER_ORDER.filter(function(k){return dex[k];}).length;
 var shards=shardCount();
-var chestIds=["chestGrass","chestForest","chestCave","chestLake","chestLake2","chestSnow","chestSnow2","chestCastle","chestCastle2"];
+var chestIds=["chestGrass","chestForest","chestCave","chestLake","chestLake2","chestSnow","chestSnow2","chestCastle","chestCastle2","chestRuins","chestRuins2","chestRuins3","chestMagma","chestMagma2","chestMagma3","chestSky","chestSky2"];
 var chests=chestIds.filter(function(k){return flag(k);}).length;
-var collect=Math.round((shards/12*0.5+chests/chestIds.length*0.3+dexCount/MONSTER_ORDER.length*0.2)*100);
+var collect=Math.round((shards/SHARD_TOTAL*0.5+chests/chestIds.length*0.3+dexCount/MONSTER_ORDER.length*0.2)*100);
 var title,desc,ssr=false,bg;
-if(S.deaths===0&&elapsed<420){title="傳說勇者";ssr=true;bg="linear-gradient(160deg,#b8860b,#ffd60a 55%,#ff8a5c)";
+if(trueEnding&&S.deaths===0){title="天界傳說";ssr=true;bg="linear-gradient(160deg,#8e2de2,#ffd60a 55%,#ff8a5c)";
+desc="零倒下打倒魔王真身，星核的光照亮十個章節。村莊的傳說，從今晚起是你的名字。";}
+else if(trueEnding&&S.comboBest>=20){title="星骸連擊王";ssr=true;bg="linear-gradient(160deg,#1c3f8f,#c77dff 55%,#ffd60a)";
+desc="連擊不斷、暴擊連發，魔王真身在星彈之間被你斬落。這是屬於連擊王的真結局。";}
+else if(trueEnding){title="真・星光勇者";bg="linear-gradient(160deg,#274a7a,#2ec4a6 60%,#ffd60a)";
+desc="穿越星空遺跡與熔岩地心，在雲端打倒魔王真身。星光回來了，而且比以前更亮。";}
+else if(S.deaths===0&&elapsed<420){title="傳說勇者";ssr=true;bg="linear-gradient(160deg,#b8860b,#ffd60a 55%,#ff8a5c)";
 desc="零倒下、快如疾風，石頭巨人連你的衣角都沒碰到。村莊的傳說，今晚就要改寫。";}
 else if(S.deaths<=1){title="星光劍士";bg="linear-gradient(160deg,#1c3f8f,#2ec4a6)";
 desc="劍光與星光一起閃耀。翻滾、旋風斬、炸彈全用上了，寶石回到村莊的那一刻，全村都在歡呼。";}
@@ -5360,7 +6423,7 @@ else if(S.kills>=18){title="野外獵手";bg="linear-gradient(160deg,#14532d,#3d
 desc="草原到森林的怪物都被你清了一輪，哥布林聽到你的腳步聲就先跑。";}
 else{title="村莊守護者";bg="linear-gradient(160deg,#5a3a1a,#c98d4b)";
 desc="跌跌撞撞也沒關係，你還是把星光寶石帶回來了。營火旁的位置，永遠留給你。";}
-resultData={title:title,desc:desc,elapsed:elapsed,kills:S.kills,deaths:S.deaths,gems:S.gems,dex:dexCount,ssr:ssr,shards:shards,collect:collect,side:sideDoneCount(),sideTotal:Object.keys(SIDE_QUESTS).length,finishedAt:Date.now()};
+resultData={title:title,desc:desc,elapsed:elapsed,kills:S.kills,deaths:S.deaths,gems:S.gems,dex:dexCount,ssr:ssr,shards:shards,collect:collect,side:sideDoneCount(),sideTotal:Object.keys(SIDE_QUESTS).length,finishedAt:Date.now(),trueEnding:!!trueEnding,comboBest:S.comboBest||0};
 resultPhotoFile=null;resultPhotoUrl=null;resultPhotoPromise=null;
 $("exportPreview").classList.add("hidden");
 $("resultCard").style.background=bg;
@@ -5373,18 +6436,24 @@ $("rcKills").textContent=S.kills;
 $("rcDeaths").textContent=S.deaths;
 $("rcGems").textContent=S.gems;
 $("rcGallery").textContent=dexCount+" / "+MONSTER_ORDER.length;
-$("rcShards").textContent=shards+" / 12";
+$("rcShards").textContent=shards+" / "+SHARD_TOTAL;
 $("rcCollect").textContent=collect+"%";
 $("rcSide").textContent=sideDoneCount()+" / "+Object.keys(SIDE_QUESTS).length;
 $("rcMini").textContent="釣"+miniBest("fishing")+"・射"+miniBest("archery")+"・牌"+miniBest("memory");
-$("rcFoot").textContent="你能零倒下通關嗎？留言區見真章";
-$("endingStory").innerHTML=
+$("resultBadge").textContent=trueEnding?"真結局達成":"冒險完成";
+$("resultHead").textContent=trueEnding?"魔王真身倒下了，星光永恆！":"星光寶石奪回來了！";
+$("rcFoot").textContent=trueEnding?"十大章節真結局，你能零倒下嗎？留言區見真章":"你能零倒下通關嗎？留言區見真章";
+$("continueChapterBtn").classList.toggle("hidden",!!trueEnding);
+$("endingStory").innerHTML=trueEnding?
+"<p>星核的光流過熔岩地心、星空遺跡與魔王城，一路回到村莊。每一盞燈都亮了，比以前更亮。</p>"+
+"<p>小星坐在你的肩上說：這次的故事有十章，要講一整個冬天。</p>":
 "<p>星光寶石回到村莊廣場，夜裡的光比以前更亮。村長在營火旁烤了野菇，說你的故事要講一整個冬天。</p>"+
-"<p>森林恢復安靜，洞窟深處只剩巨人的鼾聲——這次，牠睡得很安穩。</p>";
+"<p>不過星光的源頭還在更深處——魔王城東南邊的傳送門，通往第八章星空遺跡。魔王真身在等你。</p>";
 saveGame();
 prepareResultPhoto().catch(function(){});
 setTimeout(function(){
-playCine(endingScenes("通關時間 "+fmtTime(elapsed)+"・擊殺 "+S.kills+"・碎片 "+shards+"/12・收集率 "+collect+"%"),function(){
+var statsLine="通關時間 "+fmtTime(elapsed)+"・擊殺 "+S.kills+"・碎片 "+shards+"/"+SHARD_TOTAL+"・收集率 "+collect+"%";
+playCine(trueEnding?trueEndingScenes(statsLine):endingScenes(statsLine),function(){
 $("screenGame").classList.add("idle");
 $("screenResult").classList.remove("hidden");
 $("screenResult").classList.add("fade-in");
@@ -5395,10 +6464,10 @@ refreshContinueBtn();
 }
 function resultText(){
 if(!resultData)return "";
-return "我玩了像素野外大冒險，揮劍打怪奪回星光寶石！\n\n"+
+return "我玩了像素野外大冒險，"+(resultData.trueEnding?"打倒魔王真身，達成真結局！":"揮劍打怪奪回星光寶石！")+"\n\n"+
 "稱號："+resultData.title+(resultData.ssr?"（傳說稱號）":"")+"\n"+
-"通關時間 "+fmtTime(resultData.elapsed)+"・擊殺 "+resultData.kills+" 隻・倒下 "+resultData.deaths+" 次・星光碎片 "+resultData.shards+"/12・收集率 "+resultData.collect+"%\n\n"+
-"七大章節從村莊打到魔王城：即時揮劍、翻滾閃避、蓄力旋風斬、推石解機關、打小 Boss 與魔王，還有支線任務與釣魚／射箭／記憶翻牌小遊戲。\n"+
+"通關時間 "+fmtTime(resultData.elapsed)+"・擊殺 "+resultData.kills+" 隻・倒下 "+resultData.deaths+" 次・星光碎片 "+resultData.shards+"/"+SHARD_TOTAL+"・收集率 "+resultData.collect+"%\n\n"+
+"十大章節從村莊打到天界決戰：裝備配裝、連擊暴擊、翻滾突進斬、精英怪與寶藏哥布林，還有支線任務與釣魚／射箭／記憶翻牌小遊戲。\n"+
 "支線完成 "+sideDoneCount()+" / "+Object.keys(SIDE_QUESTS).length+"・小遊戲最高分 釣魚"+miniBest("fishing")+" 射箭"+miniBest("archery")+" 翻牌"+miniBest("memory")+"\n"+
 "你能零倒下通關嗎？玩完把你的稱號丟留言區";
 }
@@ -5490,8 +6559,8 @@ centerText("PIXEL WILDERNESS ADVENTURE",540,108,"#8ff5b8","rgba(0,0,0,.65)",4);
 try{g.letterSpacing="0px";}catch(e){}
 fitText("《像素野外大冒險》",900,66,920);
 centerText("《像素野外大冒險》",540,182,"#ffffff","#14532d",6);
-fitText("通關！",900,142,760);
-centerText("通關！",540,322,"#ffd60a","#7a5b00",9);
+fitText(r.trueEnding?"真結局！":"通關！",900,142,760);
+centerText(r.trueEnding?"真結局！":"通關！",540,322,"#ffd60a","#7a5b00",9);
 /* hero, fairy and the starlight gem */
 var glow=g.createRadialGradient(540,455,30,540,455,300);
 glow.addColorStop(0,"rgba(255,214,10,.34)");glow.addColorStop(1,"rgba(255,214,10,0)");
@@ -5531,7 +6600,7 @@ var sideTotal=r.sideTotal||Object.keys(SIDE_QUESTS).length;
 var stats=[
 ["通關時間",fmtTime(r.elapsed)],
 ["擊殺怪物",r.kills+" 隻"],
-["星光碎片",r.shards+" / 12"],
+["星光碎片",r.shards+" / "+SHARD_TOTAL],
 ["收集率",r.collect+"%"],
 ["支線任務",side+" / "+sideTotal],
 ["倒下次數",r.deaths+" 次"]
@@ -5646,6 +6715,122 @@ else done("照片產生失敗，請截圖這張結算卡分享");
 $("exportBtn").addEventListener("click",exportResultPhoto);
 $("exportClose").addEventListener("click",function(){$("exportPreview").classList.add("hidden");});
 
+
+/* ================= equipment UI (pauses the game) ================= */
+var equipOpen=false;
+function gearStatText(g){
+var parts=[];
+if(g.atk)parts.push("攻擊 "+g.atk);
+if(g.def)parts.push("防禦 "+g.def);
+if(g.hp)parts.push("愛心上限 +"+(g.hp/2));
+if(g.spd)parts.push("移速 +"+g.spd+"%");
+if(g.crit)parts.push("暴擊 +"+g.crit+"%");
+if(g.stam)parts.push("體力回復 +"+g.stam+"%");
+return parts.length?parts.join("・"):"無加成";
+}
+function gearDiffHtml(g){
+var cur=gearOf(g.slot);
+if(!cur||cur.id===g.id)return "";
+var labels={atk:"攻擊",def:"防禦",hp:"愛心上限",spd:"移速%",crit:"暴擊%",stam:"體力回復%"};
+var out=[];
+["atk","def","hp","spd","crit","stam"].forEach(function(k){
+var d=(g[k]||0)-(cur[k]||0);
+if(!d)return;
+var shown=k==="hp"?d/2:d;
+out.push('<span class="'+(d>0?"up":"down")+'">'+labels[k]+" "+(shown>0?"▲+":"▼")+shown+"</span>");
+});
+return out.length?out.join(" "):'<span class="up">與目前裝備數值相同</span>';
+}
+function gearCard(g,mode){
+var card=document.createElement("div");
+var equipped=S.equip[g.slot]===g.id;
+card.className="gear-card"+(equipped?" equipped":"");
+card.style.borderColor=equipped?"#fff":RARITY[g.rarity].color;
+var rar=document.createElement("div");rar.className="gear-rarity";
+rar.style.color=RARITY[g.rarity].color;
+rar.textContent=RARITY[g.rarity].name+"・"+SLOT_NAMES[g.slot]+(equipped?"・裝備中":"");
+var name=document.createElement("div");name.className="gear-name";name.textContent=g.name;
+var desc=document.createElement("div");desc.className="gear-desc";desc.textContent=g.desc;
+var stat=document.createElement("div");stat.className="gear-stat";stat.textContent=gearStatText(g);
+card.appendChild(rar);card.appendChild(name);card.appendChild(desc);card.appendChild(stat);
+if(mode==="bag"&&!equipped){
+var diff=document.createElement("div");diff.className="gear-diff";
+diff.innerHTML="換上後："+gearDiffHtml(g);
+card.appendChild(diff);
+}
+var btn=document.createElement("button");btn.type="button";
+if(mode==="shop"){
+var owned=S.bag.indexOf(g.id)>=0;
+btn.className="gear-act"+(owned?" unequip":"");
+btn.textContent=owned?"已擁有":"兌換（"+g.price+" 寶石）";
+btn.disabled=owned||S.gems<g.price;
+btn.addEventListener("click",function(){
+if(S.gems<g.price||S.bag.indexOf(g.id)>=0)return;
+S.gems-=g.price;
+giveGear(g.id,true);
+toast("兌換成功：「"+g.name+"」已放入背包，點裝備換上。");
+renderEquip();renderHUD();saveGame();
+});
+}else if(equipped){
+btn.className="gear-act unequip";btn.textContent="卸下";
+btn.addEventListener("click",function(){
+var def={weapon:"wood",armor:"cloth",accessory:"charm"}[g.slot];
+if(g.id===def){toast("這是基礎裝備，卸下就沒得穿啦。");return;}
+equipGear(def);renderEquip();
+});
+}else{
+btn.className="gear-act";btn.textContent="裝備";
+btn.addEventListener("click",function(){equipGear(g.id);renderEquip();});
+}
+card.appendChild(btn);
+return card;
+}
+function renderEquip(){
+if(!S)return;
+ensureGearShape();
+var st=gearStats();
+$("equipStats").innerHTML=
+"<span>攻擊 <b>"+st.atk+"</b></span>"+
+"<span>防禦 <b>"+st.def+"</b>（少受 "+Math.floor(st.def/2)+" 傷害）</span>"+
+"<span>愛心上限 <b>"+(S.maxHearts/2)+"</b></span>"+
+"<span>暴擊率 <b>"+(5+st.crit)+"%</b></span>"+
+"<span>移速 <b>+"+st.spd+"%</b></span>"+
+"<span>體力回復 <b>+"+st.stam+"%</b></span>"+
+"<span>寶石 <b>"+S.gems+"</b></span>"+
+"<span>最高連擊 <b>"+(S.comboBest||0)+"</b></span>";
+var slots=$("equipSlots");slots.innerHTML="";
+["weapon","armor","accessory"].forEach(function(slot){
+var g=gearOf(slot);
+var div=document.createElement("div");div.className="equip-slot";
+div.style.borderColor=RARITY[g.rarity].color;
+var small=document.createElement("small");small.textContent=SLOT_NAMES[slot];
+var b=document.createElement("b");b.textContent=g.name;b.style.color=RARITY[g.rarity].color;
+var span=document.createElement("span");span.textContent=gearStatText(g);
+div.appendChild(small);div.appendChild(b);div.appendChild(span);
+slots.appendChild(div);
+});
+var grid=$("equipGrid");grid.innerHTML="";
+var order={weapon:0,armor:1,accessory:2};
+S.bag.slice().sort(function(a,b){
+return order[GEAR_BY_ID[a].slot]-order[GEAR_BY_ID[b].slot];
+}).forEach(function(id){grid.appendChild(gearCard(GEAR_BY_ID[id],"bag"));});
+var shop=$("shopGrid");shop.innerHTML="";
+SHOP_IDS.forEach(function(id){shop.appendChild(gearCard(GEAR_BY_ID[id],"shop"));});
+}
+function openEquip(){
+if(!S)return;
+renderEquip();
+equipOpen=true;
+$("equipOverlay").classList.remove("hidden");
+}
+function closeEquip(){
+equipOpen=false;
+$("equipOverlay").classList.add("hidden");
+if(S){renderHUD();saveGame();}
+}
+$("equipBtn").addEventListener("click",openEquip);
+$("equipClose").addEventListener("click",closeEquip);
+$("equipOverlay").addEventListener("click",function(e){if(e.target===$("equipOverlay"))closeEquip();});
 /* ================= gallery ================= */
 function renderGallery(){
 var count=MONSTER_ORDER.filter(function(k){return dex[k];}).length;
@@ -5689,6 +6874,7 @@ warp:function(map,x,y){enterMap(map,x,y,"down",Math.PI/2);},
 playing:function(){return playing;},
 save:saveGame,load:continueGame,shards:shardCount,
 skipCine:function(){if(cine)cine.end();},
+dialogue:function(){return !!dialogue;},skipDialogue:skipDialogue,
 finish:finishGame,
 result:function(){return resultData;},
 exportPhoto:function(){var cv=buildResultPhoto();return{width:cv.width,height:cv.height,dataUrlLength:cv.toDataURL("image/png").length};},
@@ -5699,6 +6885,12 @@ resting:function(){return resting;},
 campfires:function(){return CAMPFIRES;},
 hurt:function(dmg,fx,fy){S.invulnUntil=0;return hurtPlayer(dmg,fx,fy);},
 music:function(){return musicState();},
+gear:function(){return{stats:gearStats(),bag:S.bag.slice(),equip:Object.assign({},S.equip)};},
+giveGear:giveGear,equipGear:equipGear,openEquip:openEquip,closeEquip:closeEquip,
+equipOpen:function(){return equipOpen;},
+combo:function(){return{combo:S.combo,best:S.comboBest};},
+spawnTreasure:function(){treasureTimer=0;updateTreasureGoblin(0.01);},
+hazards:function(){return hazards.length;},tick:function(dt){if(playing&&!dialogue)updateWorld(dt||0.016);},
 setMusic:function(name){musicScene=name;startMusic();}
 };
 })();
